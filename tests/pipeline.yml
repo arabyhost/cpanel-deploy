@@ -1,0 +1,17 @@
+steps:
+  - name: build
+    image: alpine:3
+    commands:
+      - mkdir -p dist/assets
+      - echo new > dist/index.html
+      - echo app > dist/assets/app.js
+      - echo map > dist/assets/app.js.map
+
+  - name: deploy
+    image: cpanel-deploy:test
+    settings:
+      host: cpanel.test
+      username: demo
+      token: TESTTOKEN
+      source: dist
+      exclude: ['*.map', docs/]

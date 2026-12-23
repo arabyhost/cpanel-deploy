@@ -1,0 +1,28 @@
+name: cPanel Deploy
+description: Deploy a built site to cPanel hosting with an API token. No SSH and no FTP.
+author: ArabyHost
+branding:
+  icon: upload-cloud
+  color: green
+inputs:
+  host:
+    description: The server's name, the one in the address of your cPanel, such as server.example.com
+    required: true
+  username:
+    description: The cPanel username
+    required: true
+  token:
+    description: An API token of the account, from Security › Manage API Tokens in cPanel. Keep it in a secret.
+    required: true
+  source:
+    description: The folder to deploy, such as dist
+    default: .
+  target:
+    description: The folder that receives it, inside the account's home
+    default: public_html
+  exclude:
+    description: Names or paths to leave out, separated by commas or lines, such as *.map
+    default: ''
+runs:
+  using: docker
+  image: docker://ghcr.io/arabyhost/cpanel-deploy:1
