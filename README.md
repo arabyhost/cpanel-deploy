@@ -34,6 +34,8 @@ jobs:
           source: dist
 ```
 
+Ready to copy: [VitePress, Jekyll and Eleventy sites](https://github.com/arabyhost/cpanel-deploy-examples) that deploy this way, each with the `.htaccess` it needs. They are built and checked every week.
+
 ## Woodpecker CI
 
 ```yaml
