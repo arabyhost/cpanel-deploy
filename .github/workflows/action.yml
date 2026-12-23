@@ -1,0 +1,37 @@
+name: Action
+
+# Uses the published action the way a project does, against the stand-in for cPanel.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+          cache: false
+      - name: Start the stand-in
+        run: |
+          mkdir -p dist /tmp/home/public_html
+          echo new > dist/index.html
+          echo photo > /tmp/home/public_html/photo.jpg
+          openssl req -x509 -newkey rsa:2048 -nodes -days 2 -subj /CN=cpanel.test -addext subjectAltName=IP:172.17.0.1 -keyout key.pem -out cert.pem
+          go build -o /tmp/serve ./internal/standin/serve
+          nohup /tmp/serve :2083 cert.pem key.pem /tmp/home > /tmp/serve.log 2>&1 &
+      - uses: arabyhost/cpanel-deploy@v1
+        with:
+          host: 172.17.0.1
+          username: demo
+          token: TESTTOKEN
+          source: dist
+        env:
+          SSL_CERT_FILE: /github/workspace/cert.pem
+      - run: test "$(cat /tmp/home/public_html/index.html)" = new && test "$(cat /tmp/home/public_html/photo.jpg)" = photo
