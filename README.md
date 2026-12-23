@@ -73,6 +73,11 @@ On your own computer, the same image does it too:
 docker run --rm -v "$PWD:/work" -w /work -e CPANEL_HOST -e CPANEL_USERNAME -e CPANEL_TOKEN -e CPANEL_SOURCE=dist ghcr.io/arabyhost/cpanel-deploy:1
 ```
 
+## Buildkite and Tekton
+
+- [cpanel-deploy-buildkite-plugin](https://github.com/arabyhost/cpanel-deploy-buildkite-plugin): a line in the step that builds the site.
+- [tekton-cpanel-deploy](https://github.com/arabyhost/tekton-cpanel-deploy): a Tekton task for a Kubernetes cluster.
+
 ## Get the token
 
 1. In cPanel open **Security › Manage API Tokens** and choose **Create**.
