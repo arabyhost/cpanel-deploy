@@ -1,0 +1,32 @@
+name: Slackware
+on:
+  push:
+    branches: [slackbuild]
+permissions:
+  contents: write
+jobs:
+  slackware:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: try it
+        run: |
+          mkdir -p /tmp/r && set +e
+          P=$(ls -d */*/ | grep -v '^\.' | head -1); P=${P%/}; N=$(basename $P); echo "$P" > /tmp/r/report.txt
+          ( echo "== sbolint"; docker run --rm -v "$PWD:/work" -w /work aclemons/sbo-maintainer-tools:0.9.11 sbolint "$P"; echo "sbolint exit $?" ) >> /tmp/r/report.txt 2>&1
+          cat > /tmp/r/in.sh <<'S'
+          cd /work/$P; cat /etc/slackware-version; python3 --version; node --version; . ./*.info
+          wget -q $DOWNLOAD; echo "$MD5SUM  $(ls *.tar.gz)" | md5sum -c
+          OUTPUT=/out ./$N.SlackBuild > /out/build.log 2>&1; echo "build exit $?"
+          ls -la /out/*.tgz; tar tzvf /out/*.tgz
+          /sbin/installpkg /out/*.tgz | tail -14
+          cd /; bash /work/try.sh; echo "try exit $?"
+          /sbin/removepkg $N > /dev/null; ls /usr/bin/$N /usr/share/$N 2>&1
+          S
+          mkdir -p /tmp/out
+          docker run --rm -e P="$P" -e N="$N" -e LANG=en_US.UTF-8 -v "$PWD:/work" -v /tmp/out:/out -v /tmp/r/in.sh:/in.sh aclemons/slackware:15.0-full bash /in.sh >> /tmp/r/report.txt 2>&1
+          ( echo "== sbopkglint"; docker run --rm -v /tmp/out:/out aclemons/sbo-maintainer-tools:0.9.11 bash -c 'sbopkglint /out/*.tgz'; echo "sbopkglint exit $?" ) >> /tmp/r/report.txt 2>&1
+          tail -5 /tmp/out/build.log >> /tmp/r/report.txt; cat /tmp/r/report.txt
+      - run: |
+          cd /tmp/r && git init -q -b p && git add report.txt && git -c user.name=t -c user.email=t@example.com commit -q -m report
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" p:slackbuild-report
