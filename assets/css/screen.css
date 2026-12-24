@@ -262,7 +262,7 @@ figcaption { margin-top: .6rem; color: var(--soft); font-size: 1rem; line-height
 .subscribe h2 { color: var(--rubric); font-size: 2.1rem; }
 .subscribe > p { margin-top: .3rem; }
 .subscribe-form { position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; width: min(100%, 32rem); margin: 1.4rem auto 0; }
-.subscribe-form input { flex: 1 1 15rem; min-width: 0; padding: .6rem 1rem; border: 1px solid var(--rule); border-radius: 0; background: var(--paper); font-size: 1.0625rem; line-height: 1.6; }
+.subscribe-form input { flex: 1 1 11rem; min-width: 0; padding: .6rem 1rem; border: 1px solid var(--rule); border-radius: 0; background: var(--paper); font-size: 1.0625rem; line-height: 1.6; }
 [dir="rtl"] .subscribe-form input:not(:placeholder-shown) { direction: ltr; text-align: right; }
 .form-note { flex-basis: 100%; font-size: 1rem; }
 .form-sent { display: none; }

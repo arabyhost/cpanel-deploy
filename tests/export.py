@@ -30,11 +30,17 @@ while queue:
             if full.startswith(PUBLIC) and '/ghost/api/' not in full and not full.endswith('/webmentions/receive/') and '/ghost/' not in full: queue.append(full)
         for m in re.finditer(r'srcset="([^"]+)"', text):
             for one in html.unescape(m[1]).split(','): queue.append(quote(urljoin(url, one.strip().split(' ')[0]), safe=":/%?=&#+,;@"))
+        for m in re.finditer(r'data-post-id="([0-9a-f]+)"', text): extra.add((lang, 'comments/post/' + m[1] + '/'))
         for m in re.finditer(r'data-key="([0-9a-f]+)"', text): extra.add((lang, m[1]))
     open(to, 'wb').write(data)
 
 # what the search and the subscription window read
 for lang, key in extra:
+    if key.startswith('comments/'):
+        status, _, data = call(lang, 'GET', f'/members/api/{key}?limit=20&page=1')
+        if status == 200:
+            to = f'{out}{SITES[lang][1]}/members/api/{key}index.json'; os.makedirs(os.path.dirname(to), exist_ok=True); open(to, 'wb').write(data)
+        continue
     for what, ask in (('posts', 'limit=100&fields=id,slug,title,excerpt,url,updated_at,visibility'), ('tags', 'limit=100'), ('authors', 'limit=100'), ('settings', ''), ('tiers', 'include=monthly_price,yearly_price,benefits&limit=100'),
                       ('newsletters', 'limit=100'), ('offers', ''), ('search-index/posts', 'limit=100'), ('search-index/tags', 'limit=100'), ('search-index/authors', 'limit=100')):
         status, _, data = call(lang, 'GET', f'/ghost/api/content/{what}/?key={key}&{ask}')

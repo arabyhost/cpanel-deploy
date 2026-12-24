@@ -91,7 +91,7 @@ _, me = ask('GET', '/users/me/')
 me = me['users'][0]
 ask('PUT', f'/users/{me["id"]}/', {'users': [{**me, 'name': site['author'], 'bio': site['bio'], 'slug': 'warraq'}]})
 ask('PUT', '/settings/', {'settings': [{'key': k, 'value': v} for k, v in {
-    'title': site['title'], 'description': site['description'], 'locale': lang, 'timezone': 'Africa/Cairo', 'accent_color': '#234d8c',
+    'title': site['title'], 'meta_title': site['meta_title'], 'meta_description': site['meta_description'], 'description': site['description'], 'locale': lang, 'timezone': 'Africa/Cairo', 'accent_color': '#234d8c',
     'navigation': menu(site['nav']), 'secondary_navigation': menu(site['nav2']), 'comments_enabled': 'all',
     'cover_image': pictures['binding.jpg'], 'facebook': None, 'twitter': None}.items()]})
 ask('PUT', '/themes/warraq/activate/', {})
