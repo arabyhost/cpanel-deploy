@@ -93,12 +93,14 @@ export class ArabyHostTrigger implements INodeType {
 function expiring(domains: IDataObject[], days: number, memory: IDataObject, manual: boolean): IDataObject[] {
 	const told = (memory.told ?? {}) as Record<string, string>;
 	const now = Date.now();
-	const near = domains
+	const active = domains
 		.filter((d) => d.status === 'active' && d.expires_at)
 		.map((d): IDataObject => ({ ...d, days_left: daysUntil(String(d.expires_at), now) }))
-		.filter((d) => Number(d.days_left) <= days && Number(d.days_left) >= 0)
+		.filter((d) => Number(d.days_left) >= 0)
 		.sort((a, b) => Number(a.days_left) - Number(b.days_left));
-	if (manual) return near.slice(0, 1);
+	// A test shows the domain that expires first, however far that is
+	if (manual) return active.slice(0, 1);
+	const near = active.filter((d) => Number(d.days_left) <= days);
 	const fresh = near.filter((d) => told[String(d.domain)] !== d.expires_at);
 	// Only what is near is remembered: a renewed domain leaves the list and is told about again next time
 	memory.told = Object.fromEntries(near.map((d) => [String(d.domain), String(d.expires_at)]));

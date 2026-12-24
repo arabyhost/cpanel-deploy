@@ -11,8 +11,8 @@ jobs:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
         with: { node-version: 'lts/*', cache: npm }
-      - run: npm ci && npm run lint && npm run build
-      - run: mkdir /tmp/p && npm pack --pack-destination /tmp/p && sha256sum /tmp/p/*
+      - run: npm ci && npm run lint && npm run build && npm test
+      - run: mkdir /tmp/p && npm version 0.9.0 --no-git-tag-version && npm pack --pack-destination /tmp/p && sha256sum /tmp/p/*
       - run: |
           cd /tmp/p && git init -q -b p && git add -A && git -c user.name=t -c user.email=t@example.com commit -q -m pack
           git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" p:n8n-node-pack

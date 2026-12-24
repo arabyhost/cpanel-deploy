@@ -59,7 +59,7 @@ export class ArabyHost implements INodeType {
 				const rows = (res.data as IDataObject[] | undefined) ?? [];
 				return {
 					results: rows.map((o) => ({
-						name: `${String(o.domain)} (${String(o.action)}, ${String(o.status)})`,
+						name: `#${String(o.id)} ${String(o.domain)} (${String(o.action)}, ${String(o.status)})`,
 						value: String(o.id),
 					})),
 					paginationToken: next(res),

@@ -172,7 +172,7 @@ test('the lists of the pickers', async () => {
   assert.equal((await pick('searchRecords', { domain: 'nile-studio.net' })).results[0].name, 'A @ → 203.0.113.7');
   assert.deepEqual((await pick('searchRecords', { domain: '' })).results, []);
   await run(context({ resource: 'domain', operation: 'renew', domain: 'cedar-books.com', years: 1 }, { api }));
-  assert.equal((await pick('searchOrders', {})).results[0].name, 'cedar-books.com (renew, done)');
+  assert.equal((await pick('searchOrders', {})).results[0].name.replace(/\d+/, 'N'), '#N cedar-books.com (renew, done)');
 });
 
 test('trigger: a domain near its date is told about once, and again only for its next date', async () => {
@@ -187,6 +187,14 @@ test('trigger: a domain near its date is told about once, and again only for its
   assert.deepEqual(await poll(), []);
   api.db.domains[0].expires_at = near;
   assert.equal((await poll()).length, 1);
+});
+
+test('trigger: a test shows the domain that expires first, however far that is, and remembers nothing', async () => {
+  const api = create();
+  const memory = {};
+  const [items] = await trigger.poll.call(pollContext({ event: 'domainExpiring', days: 1 }, { api, memory, mode: 'manual' }));
+  assert.deepEqual(items.map((x) => [x.json.domain, x.json.days_left]), [['cedar-books.com', 12]]);
+  assert.deepEqual(memory, {});
 });
 
 test('trigger: a changed status with the one before it, nothing on the first look', async () => {
