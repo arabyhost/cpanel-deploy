@@ -227,7 +227,7 @@ with sync_playwright() as p:
     page.wait_for_load_state("networkidle")
     page.click("[data-do=scan]")
     said = state()
-    check("900 texts, in Arabic", "900" in said and "النصوص التالفة" in said and page.locator("[data-item]").count() == 200, (said, page.locator("[data-item]").count()))
+    check("900 texts, in Arabic", "900" in said and "النصوص التالفة" in said and page.locator("#ahtr [data-item]").count() == 200, said)
     check("and how many are shown", "200" in page.locator(".ahtr-rest").inner_text() and "900" in page.locator(".ahtr-rest").inner_text())
     page.screenshot(path=SHOTS / "4-arabic.png")
     page.set_viewport_size({"width": 390, "height": 800})
