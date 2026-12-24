@@ -92,7 +92,8 @@ me = me['users'][0]
 ask('PUT', f'/users/{me["id"]}/', {'users': [{**me, 'name': site['author'], 'bio': site['bio'], 'slug': 'warraq'}]})
 ask('PUT', '/settings/', {'settings': [{'key': k, 'value': v} for k, v in {
     'title': site['title'], 'description': site['description'], 'locale': lang, 'timezone': 'Africa/Cairo', 'accent_color': '#234d8c',
-    'navigation': menu(site['nav']), 'secondary_navigation': menu(site['nav2']), 'comments_enabled': 'all'}.items()]})
+    'navigation': menu(site['nav']), 'secondary_navigation': menu(site['nav2']), 'comments_enabled': 'all',
+    'cover_image': pictures['binding.jpg'], 'facebook': None, 'twitter': None}.items()]})
 ask('PUT', '/themes/warraq/activate/', {})
 _, now = ask('GET', '/custom_theme_settings/')
 mine = {'colophon': site['colophon'], 'subscribe_text': site['subscribe_text']}
