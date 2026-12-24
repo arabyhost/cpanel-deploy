@@ -1,0 +1,56 @@
+name: dns-zone-check
+title: DNS Zone Check
+summary: Find the mistakes in a DNS zone file before they are live
+description: |
+  Reads a DNS zone file and names the line of each mistake: the dot that is missing at the end of a
+  name, the DMARC record that a semicolon cut in two, the second SPF record that switches off the first,
+  a CNAME beside other records.
+
+      dns-zone-check example.com.zone
+      dig @ns1.example.com example.com AXFR | dns-zone-check -
+
+      example.com.zone:4:8: error: A name with a CNAME can have no other record, and this one also has A.
+
+  * Reads the files of BIND, NSD, Knot and PowerDNS, the exports of cPanel and Cloudflare, and the
+    answer of `dig AXFR`
+  * Leaves with 1 when there is an error, so a pipeline can stop before the zone goes out
+  * Works offline: it reads the text and asks no server, not even DNS
+
+  The same checks work in Sublime Text and on ArabyHost's zone file page.
+license: MIT
+icon: snap/local/icon.png
+website: https://arabyhost.com/en/tools/zone-file-checker/
+contact:
+  - https://arabyhost.com/en/contact/
+  - support@arabyhost.com
+source-code: https://github.com/arabyhost/dns-zone-check
+issues: https://github.com/arabyhost/dns-zone-check/issues
+
+base: core24
+version: '1.0.1'
+grade: stable
+confinement: strict
+platforms:
+  amd64:
+  arm64:
+
+parts:
+  dns-zone-check:
+    plugin: dump
+    source: .
+    stage-packages: [python3-minimal, libpython3-stdlib]
+    organize:
+      dnszone: lib/dnszone
+      snap/local/dns-zone-check: bin/dns-zone-check
+    prime:
+      - bin/dns-zone-check
+      - lib/dnszone/*.py
+      - usr/bin/python3*
+      - usr/lib/python3*
+      - usr/lib/*-linux-gnu/lib*
+      - lib/*-linux-gnu
+
+apps:
+  dns-zone-check:
+    command: bin/dns-zone-check
+    plugs: [home]

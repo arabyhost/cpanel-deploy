@@ -1,0 +1,16 @@
+$ORIGIN example.com.
+$TTL 3600
+
+@       IN  SOA   ns1.example.net. hostmaster.example.com. 42 2h 1h 2w 1h
+        IN  NS    ns1.example.net.
+        IN  NS    ns2.example.net.
+
+@       IN  A     203.0.113.10
+@       IN  MX    10 mail.example.com
+@       IN  TXT   "v=spf1 mx include:_spf.example.net ~all"
+@       IN  TXT   "v=spf1 include:newsletter.example.org ~all"
+_dmarc  IN  TXT   v=DMARC1; p=quarantine
+
+mail    IN  A     203.0.113.300
+www     IN  CNAME @
+www     IN  A     203.0.113.10

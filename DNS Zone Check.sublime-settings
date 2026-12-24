@@ -1,0 +1,7 @@
+{
+    // Check a zone file each time it is saved.
+    "check_on_save": false,
+
+    // Which files that applies to.
+    "files": [".zone", ".db", ".dns"],
+}

@@ -1,0 +1,12 @@
+[
+    { "caption": "DNS Zone Check: Check This File", "command": "dns_zone_check" },
+    { "caption": "DNS Zone Check: Clear", "command": "dns_zone_check_clear" },
+    {
+        "caption": "Preferences: DNS Zone Check Settings",
+        "command": "edit_settings",
+        "args": {
+            "base_file": "${packages}/DNS Zone Check/DNS Zone Check.sublime-settings",
+            "default": "{\n\t$0\n}\n"
+        }
+    }
+]

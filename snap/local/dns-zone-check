@@ -1,0 +1,2 @@
+#!/bin/sh
+PYTHONPATH=$SNAP/lib PYTHONDONTWRITEBYTECODE=1 exec "$SNAP/usr/bin/python3" -m dnszone "$@"

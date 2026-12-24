@@ -1,0 +1,24 @@
+; Everything here is as it should be.
+$ORIGIN example.com.
+$TTL 1h
+@           IN  SOA   ns1.example.net. hostmaster.example.com. (
+                      2026122301 ; serial
+                      4h         ; refresh
+                      1h 2w 1h ) ; retry, expire, negative answers
+            IN  NS    ns1.example.net.
+            IN  NS    ns2.example.net.
+            IN  A     203.0.113.10
+            IN  AAAA  2001:db8::10
+            IN  MX    10 mail
+            IN  MX    20 mail.example.net.
+            IN  TXT   "v=spf1 mx include:_spf.example.net ~all"
+            IN  CAA   0 issue "letsencrypt.org"
+mail        300 IN A  203.0.113.11
+www         IN 300 CNAME @
+*.shop      IN  CNAME shops.example.net.
+_sip._tcp   IN  SRV   10 60 5060 sip.example.net.
+_dmarc      IN  TXT   "v=DMARC1; p=quarantine; rua=mailto:dmarc@example.com"
+key._domainkey IN CNAME key.dkim.example.net.
+note        IN  TXT   "a semicolon ; inside a text" "and a \"second\" piece"
+office      IN  NS    ns1.office
+ns1.office  IN  A     203.0.113.12
