@@ -223,6 +223,22 @@ test('the package holds what it names, and every picker has its list', () => {
   }
 });
 
+test('what is optional sits in a collection, and each text field shows an example', () => {
+  const free = (p) => ['resource', 'operation', 'event', 'simplify', 'returnAll', 'limit'].includes(p.name) || p.type === 'collection';
+  for (const { description } of [node, trigger]) {
+    for (const p of description.properties) {
+      assert.ok(p.required || free(p), `${description.displayName}: ${p.displayName} is optional and stands on its own`);
+      assert.ok(p.type !== 'notice', p.displayName);
+      for (const f of p.type === 'collection' ? p.options : [p]) {
+        if (f.type === 'string' && !f.typeOptions?.password) assert.match(f.placeholder ?? '', /^e\.g\. /, f.displayName);
+      }
+    }
+    for (const op of description.properties.filter((p) => p.name === 'operation')) {
+      for (const o of op.options) assert.ok(o.description && o.action && !/ an? /.test(` ${o.action}`), o.name);
+    }
+  }
+});
+
 test('every operation on the list does something', async () => {
   const params = { ...owner, domains: 'a.com', newDomain: 'x.com', transferCode: 'c', nameservers: ['a.b', 'c.d'], privacy: true, type: 'A', host: '@', value: '203.0.113.9' };
   for (const p of node.description.properties.filter((x) => x.name === 'operation')) {

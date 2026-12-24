@@ -1,5 +1,7 @@
 import {
+	NodeApiError,
 	NodeConnectionTypes,
+	NodeOperationError,
 	type IDataObject,
 	type IExecuteFunctions,
 	type ILoadOptionsFunctions,
@@ -7,6 +9,7 @@ import {
 	type INodeListSearchResult,
 	type INodeType,
 	type INodeTypeDescription,
+	type JsonObject,
 } from 'n8n-workflow';
 import { call, CREDENTIAL } from './api';
 import { properties, type Resource } from './fields';
@@ -91,8 +94,13 @@ export class ArabyHost implements INodeType {
 				const result = await run(this, resource, operation, i);
 				for (const json of ([] as IDataObject[]).concat(result)) out.push({ json, pairedItem: { item: i } });
 			} catch (error) {
-				if (!this.continueOnFail()) throw error;
-				out.push({ json: { error: (error as Error).message }, pairedItem: { item: i } });
+				if (this.continueOnFail()) {
+					out.push({ json: { error: (error as Error).message }, pairedItem: { item: i } });
+					continue;
+				}
+				// The API's refusals are wrapped already: wrapping them again hands back the same error
+				if (error instanceof NodeApiError) throw new NodeApiError(this.getNode(), error as unknown as JsonObject);
+				throw new NodeOperationError(this.getNode(), error as Error, { itemIndex: i });
 			}
 		}
 		return [out];

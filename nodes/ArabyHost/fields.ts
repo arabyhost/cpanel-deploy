@@ -95,9 +95,7 @@ const owner = (operation: string[]): INodeProperties[] => {
 	});
 	return [
 		field('Owner Name', 'ownerName', 'e.g. Nathan Smith', 'The person or company that owns the domain: your customer, not you'),
-		{
-			...field('Owner Email', 'ownerEmail', 'e.g. nathan@example.com', 'An address the owner really opens. The registries require it to be confirmed.'),
-		},
+		field('Owner Email', 'ownerEmail', 'e.g. nathan@example.com', 'An address the owner really opens. The registries require it to be confirmed.'),
 		field('Phone Country Code', 'ownerPhoneCode', 'e.g. +20'),
 		field('Phone Number', 'ownerPhone', 'e.g. 1001234567', 'Without the country code'),
 		field('Address', 'ownerAddress', 'e.g. 12 Tahrir St', 'Street and building'),
@@ -141,6 +139,7 @@ const years = (operation: string): INodeProperties => ({
 	name: 'years',
 	type: 'number',
 	typeOptions: { minValue: 1, maxValue: 10 },
+	required: true,
 	default: 1,
 	description: 'How many years to pay for',
 	displayOptions: show('domain', operation),
@@ -184,6 +183,7 @@ const dnsRecord: INodeProperties[] = [
 		displayName: 'Type',
 		name: 'type',
 		type: 'options',
+		required: true,
 		options: ['A', 'AAAA', 'CNAME', 'MX', 'TXT'].map((t) => ({ name: t, value: t })),
 		default: 'A',
 		displayOptions: show('dnsRecord', 'create'),
@@ -213,6 +213,7 @@ const dnsRecord: INodeProperties[] = [
 		name: 'priority',
 		type: 'number',
 		typeOptions: { minValue: 0, maxValue: 65535 },
+		required: true,
 		default: 10,
 		description: 'The mail server with the lowest number is tried first',
 		displayOptions: { show: { resource: ['dnsRecord'], operation: ['create'], type: ['MX'] } },
@@ -315,6 +316,7 @@ const domain: INodeProperties[] = [
 		displayName: 'Privacy',
 		name: 'privacy',
 		type: 'boolean',
+		required: true,
 		default: true,
 		description: 'Whether the owner’s details are hidden in WHOIS',
 		displayOptions: show('domain', 'updatePrivacy'),
