@@ -24,8 +24,13 @@ def sql(query):
         raise SystemExit(done.stderr)
     return done.stdout.strip()
 
-def clean_cache():
-    subprocess.run(["sudo", "-u", "www-data", "php", "cli/joomla.php", "cache:clean"], cwd="/srv/site", check=True, capture_output=True)
+def make_arabic(page, client):
+    """The default language of the site (0) or of the administrator (1), chosen where an owner chooses it."""
+    page.goto(f"{SITE}/administrator/index.php?option=com_languages&view=installed&client={client}")
+    page.wait_for_load_state("networkidle")
+    page.locator("input[type=radio][name=cid][value='ar-AA']").check()
+    page.evaluate("Joomla.submitbutton('installed.setDefault')")
+    page.wait_for_selector("joomla-alert")
 
 
 def quoted(text):
@@ -208,8 +213,7 @@ with sync_playwright() as p:
     # many texts, and Arabic and phone screens
     sql("INSERT INTO j_tags (parent_id, lft, rgt, level, path, title, alias, description, params, metadesc, metakey, metadata, images, urls, created_time, modified_time, language) WITH RECURSIVE n AS (SELECT 1 i UNION ALL SELECT i + 1 FROM n WHERE i < 900) SELECT 1, 1, 2, 1, 't', CONCAT("
         + read_as(quoted("قسم الآلات "), "latin1") + ", i), CONCAT('m', i), '', '{}', '', '', '{}', '{}', '{}', NOW(), NOW(), '*' FROM n")
-    sql("""UPDATE j_extensions SET params = JSON_SET(params, '$.administrator', 'ar-AA') WHERE element = 'com_languages'""")
-    clean_cache()
+    make_arabic(page, 1)
     page.goto(SITE + "/administrator/index.php?option=com_login&task=logout")
     page = browser.new_page(viewport={"width": 1280, "height": 900})
     page.on("pageerror", lambda e: errors.append(str(e)))
