@@ -1,0 +1,51 @@
+{
+  "name": "@arabyhost/domain-reseller",
+  "version": "1.0.0",
+  "description": "Official Node.js client of the ArabyHost domain reseller API: check, register, transfer and renew domain names, and manage their DNS, nameservers, owner and privacy.",
+  "keywords": [
+    "domain",
+    "domains",
+    "domain-registration",
+    "domain-reseller",
+    "registrar",
+    "dns",
+    "nameservers",
+    "whois",
+    "arabyhost",
+    "hosting",
+    "egypt",
+    "api-client"
+  ],
+  "homepage": "https://arabyhost.com/en/domain-reseller/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/arabyhost/domain-reseller-node.git"
+  },
+  "bugs": {
+    "url": "https://github.com/arabyhost/domain-reseller-node/issues",
+    "email": "support@arabyhost.com"
+  },
+  "license": "MIT",
+  "author": "ArabyHost <support@arabyhost.com> (https://arabyhost.com/en/)",
+  "type": "commonjs",
+  "main": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.mjs",
+      "require": "./src/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "sideEffects": false,
+  "scripts": {
+    "test": "node --test test/client.test.js"
+  }
+}
