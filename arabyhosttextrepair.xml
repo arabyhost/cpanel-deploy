@@ -28,19 +28,12 @@
 	<administration>
 		<menu img="class:language">COM_ARABYHOSTTEXTREPAIR</menu>
 		<files folder="admin">
+			<folder>language</folder>
 			<folder>services</folder>
 			<folder>sql</folder>
 			<folder>src</folder>
 			<folder>tmpl</folder>
 		</files>
-		<languages folder="admin/language">
-			<language tag="en-GB">en-GB/com_arabyhosttextrepair.ini</language>
-			<language tag="en-GB">en-GB/com_arabyhosttextrepair.sys.ini</language>
-			<language tag="ar-AA">ar-AA/com_arabyhosttextrepair.ini</language>
-			<language tag="ar-AA">ar-AA/com_arabyhosttextrepair.sys.ini</language>
-			<language tag="fr-FR">fr-FR/com_arabyhosttextrepair.ini</language>
-			<language tag="fr-FR">fr-FR/com_arabyhosttextrepair.sys.ini</language>
-		</languages>
 	</administration>
 	<updateservers>
 		<server type="extension" name="ArabyHost Text Repair">https://raw.githubusercontent.com/arabyhost/joomla-text-repair/main/updates.xml</server>
