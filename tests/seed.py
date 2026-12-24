@@ -48,7 +48,7 @@ def local(link):
 
 
 def menu(line):
-    return json.dumps([{'label': a.strip(), 'url': local(b.strip())} for a, b in (x.rsplit('=', 1) for x in line.split('|'))])
+    return json.dumps([{'label': a.strip(), 'url': local(b.strip())} for a, b in (x.split('=', 1) for x in line.split('|'))])
 
 
 # what a new Ghost brings with it goes away
@@ -91,7 +91,7 @@ for kind, meta, html in zip(parts[::3], parts[1::3], parts[2::3]):
 
 _, me = ask('GET', '/users/me/')
 me = me['users'][0]
-ask('PUT', f'/users/{me["id"]}/', {'users': [{**me, 'name': site['author'], 'bio': site['bio'], 'slug': theme}]})
+ask('PUT', f'/users/{me["id"]}/', {'users': [{**me, 'name': site['author'], 'bio': site['bio'], 'slug': site.get('author_slug', theme)}]})
 ask('PUT', '/settings/', {'settings': [{'key': k, 'value': v} for k, v in {
     'title': site['title'], 'meta_title': site['meta_title'], 'meta_description': site['meta_description'], 'description': site['description'], 'locale': lang, 'timezone': 'Africa/Cairo', 'accent_color': site['accent'],
     'navigation': menu(site['nav']), 'secondary_navigation': menu(site['nav2']), 'comments_enabled': 'all',

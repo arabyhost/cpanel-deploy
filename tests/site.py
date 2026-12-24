@@ -104,7 +104,31 @@ with sync_playwright() as p:
             q = page(1366, 'ar', path, scheme)
             low = q.evaluate(contrast); check(f'contrast of {path} in the {scheme}', not low, low[:8])
             if scheme == 'dark': picture(q, 'dark-' + (path.strip('/') or 'home'))
+
+    # a reader without a mouse: the first press of Tab offers the way to the text, and each stop can be seen
+    q = page(1366, 'ar', '/margin/')
+    q.keyboard.press('Tab')
+    check('Tab: the first stop leads to the text', (q.evaluate("document.activeElement.getAttribute('href')") or '').startswith('#'))
+    blind = []
+    for _ in range(12):
+        q.keyboard.press('Tab')
+        seen = q.evaluate("(() => { const e = document.activeElement, s = getComputedStyle(e); return e === document.body || e.tagName === 'IFRAME' || parseFloat(s.outlineWidth) > 0 && s.outlineStyle !== 'none' ? '' : e.outerHTML.slice(0, 80); })()")
+        if seen: blind.append(seen)
+    check('Tab: every stop has a ring', not blind, blind[:3])
     browser.close()
+
+    # the engines of Firefox and of Safari
+    for name in ('firefox', 'webkit'):
+        browser = getattr(p, name).launch()
+        for lang in ('ar', 'en'):
+            for path in ('/', '/margin/', '/cards/'):
+                for width in (1366, 390):
+                    q = page(width, lang, path)
+                    over = q.evaluate('document.documentElement.scrollWidth - innerWidth')
+                    fonts = q.evaluate("[...document.fonts].filter(f => f.status === 'loaded').length")
+                    check(f'{name} {lang} {width}: {path} answers, fits and has its typefaces', q.status == 200 and over <= 0 and fonts >= 2 and not q.errors, (q.status, over, fonts, q.errors))
+                    picture(q, f'{name}-{lang}-{path.strip("/") or "home"}-{width}')
+        browser.close()
 
 print(f'{len(failed)} failed' if failed else f'all passed ({passed})')
 sys.exit(1 if failed else 0)

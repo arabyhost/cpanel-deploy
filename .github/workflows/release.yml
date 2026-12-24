@@ -3,6 +3,7 @@ name: Release
 on:
   push:
     tags: ['v*']
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -14,9 +15,12 @@ jobs:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
         with: { node-version: 22 }
-      - name: The tag is the version of the theme
-        run: test "v$(node -p "require('./package.json').version")" = "$GITHUB_REF_NAME"
+      - name: The version of the theme is the name of the release
+        run: |
+          version="v$(node -p "require('./package.json').version")"
+          if [ "$GITHUB_REF_TYPE" = tag ]; then test "$version" = "$GITHUB_REF_NAME"; fi
+          echo "VERSION=$version" >> "$GITHUB_ENV"
       - run: bash build.sh
       - run: npx --yes gscan --verbose -z dist/warraq.zip
       - env: { GH_TOKEN: '${{ github.token }}' }
-        run: gh release create "$GITHUB_REF_NAME" dist/warraq.zip --title "Warraq ${GITHUB_REF_NAME#v}" --notes "$(awk '/^## /{n++} n==1' CHANGELOG.md | tail -n +3)"
+        run: gh release create "$VERSION" dist/warraq.zip --target "$GITHUB_SHA" --title "Warraq ${VERSION#v}" --notes "$(awk '/^## /{n++} n==1' CHANGELOG.md | tail -n +3)"
