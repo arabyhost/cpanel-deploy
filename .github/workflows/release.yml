@@ -1,0 +1,22 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  zip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22 }
+      - name: The tag is the version of the theme
+        run: test "v$(node -p "require('./package.json').version")" = "$GITHUB_REF_NAME"
+      - run: bash build.sh
+      - run: npx --yes gscan --verbose -z dist/warraq.zip
+      - env: { GH_TOKEN: '${{ github.token }}' }
+        run: gh release create "$GITHUB_REF_NAME" dist/warraq.zip --title "Warraq ${GITHUB_REF_NAME#v}" --notes "$(awk '/^## /{n++} n==1' CHANGELOG.md | tail -n +3)"

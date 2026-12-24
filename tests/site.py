@@ -75,7 +75,7 @@ with sync_playwright() as p:
                 if name == 'catchword' and width == 1366:
                     check(f'{lang}: the catchword leads to the next post', '/margin/' in (q.locator('.catchword').get_attribute('href') or ''))
                     dates = q.locator('.heading .when').inner_text()
-                    check(f'{lang}: the Hijri date is ' + ('there' if lang == 'ar' else 'not there'), q.locator('.hijri:visible').count() == (1 if lang == 'ar' else 0), dates)
+                    check(f'{lang}: the Hijri date is ' + ('there' if lang == 'ar' else 'not there'), q.locator('.heading .hijri:visible').count() == (1 if lang == 'ar' else 0), dates)
                     check(f'{lang}: one kind of digits', not (re.search('[0-9]', dates) and re.search('[٠-٩]', dates)), dates)
                 if name == 'members' and width == 1366:
                     check(f'{lang}: a visitor sees the gate and not the rest', q.locator('.gate').count() == 1 and ('الكشط' if lang == 'ar' else 'fibres') not in q.locator('.text').inner_text())

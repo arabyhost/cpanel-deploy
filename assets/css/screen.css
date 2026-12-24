@@ -45,6 +45,8 @@
 /* 1. Ground */
 *, *::before, *::after { box-sizing: border-box; }
 html { background: var(--desk); -webkit-text-size-adjust: 100%; }
+/* Ghost's own windows (comments, search, subscription) live in light frames; without this a dark page paints them white */
+iframe { color-scheme: light; }
 body { margin: 0; color: var(--ink); font: var(--size) / var(--line) var(--body); overflow-wrap: break-word; }
 a { color: var(--rule); text-underline-offset: .28em; text-decoration-thickness: 1px; }
 a:hover { color: var(--rubric); }

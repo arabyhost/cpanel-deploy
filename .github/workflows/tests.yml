@@ -49,5 +49,5 @@ jobs:
         if: always() && github.ref_name != 'main' && matrix.shots
         run: |
           docker logs --tail 80 warraq-ar > /tmp/shots/ghost.txt 2>&1 || true
-          cd /tmp/shots && git init -q -b pictures && git add -A && git -c user.name=ArabyHost -c user.email=support@arabyhost.com commit -q -m "Pictures of the last run"
+          cd /tmp/shots && git init -q -b pictures && git add -A && git -c user.name=ArabyHost -c user.email=support@arabyhost.com commit -q -m "Pictures of $GITHUB_SHA"
           git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "pictures:${{ github.ref_name }}-pictures"
