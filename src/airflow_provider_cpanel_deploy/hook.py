@@ -7,6 +7,7 @@ import os
 import re
 import secrets
 import tempfile
+from collections.abc import Iterator
 from typing import IO, Any
 
 import requests
@@ -19,7 +20,8 @@ PARKING = ".cpanel-deploy"
 
 # what tar prints when a file did not reach its place, although cPanel calls the job done
 BROKEN = re.compile(
-    r"[^\n]*(?:cannot |not in gzip format|unexpected end|quota exceeded|no space left|permission denied)[^\n]*", re.I
+    r"[^\n]*(?:cannot |not in gzip format|unexpected end|quota exceeded|no space left|permission denied)[^\n]*",
+    re.IGNORECASE,
 )
 
 
@@ -27,8 +29,9 @@ class CpanelError(RuntimeError):
     """cPanel refused, or did not answer as cPanel does."""
 
 
-class _Form(io.RawIOBase):
-    """A form with one file, read from the disk piece by piece. cPanel wants to know its length first."""
+class _Form:
+    """A form with one file, read from the disk piece by piece. cPanel wants to know its length first, so this has a
+    length, and nothing else that would make requests send it in chunks of an unknown number."""
 
     def __init__(self, folder: str, name: str, content: IO[bytes]) -> None:
         self.boundary = secrets.token_hex(16)
@@ -44,12 +47,10 @@ class _Form(io.RawIOBase):
     def __len__(self) -> int:
         return self._length
 
-    def readable(self) -> bool:
-        return True
+    def __iter__(self) -> Iterator[bytes]:
+        return iter(lambda: self.read(65536), b"")
 
     def read(self, size: int = -1) -> bytes:
-        if size is None or size < 0:
-            return b"".join(part.read() for part in self._parts)
         while self._parts:
             piece = self._parts[0].read(size)
             if piece:
