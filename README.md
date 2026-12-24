@@ -24,7 +24,7 @@ Some programs drop the letters they do not know and write `?` in their place. A 
 ## Install
 
 1. Make a backup of the database.
-2. Download `com_arabyhosttextrepair-1.0.0.zip` from the [latest release](https://github.com/arabyhost/joomla-text-repair/releases/latest).
+2. Download `com_arabyhosttextrepair-1.0.1.zip` from the [latest release](https://github.com/arabyhost/joomla-text-repair/releases/latest).
 3. In Joomla, open **System, Install, Extensions** and upload it.
 4. Open **Components, ArabyHost Text Repair** and press **Look for damaged text**. Only a Super User can open it.
 

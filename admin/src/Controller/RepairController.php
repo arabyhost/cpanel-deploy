@@ -23,14 +23,14 @@ class RepairController extends BaseController
 {
     public function scan(): void
     {
-        $this->answer(fn (RepairModel $model) => $model->scan($this->input->post->getInt('table', 0), $this->input->post->getInt('row', 0)));
+        $this->answer(fn (RepairModel $model) => $model->scan($this->app->getInput()->post->getInt('table', 0), $this->app->getInput()->post->getInt('row', 0)));
     }
 
     public function save(): void
     {
         $this->answer(function (RepairModel $model) {
-            $batch = $this->input->post->getCmd('batch', '');
-            $items = json_decode($this->input->post->getRaw('items', '[]'), true);
+            $batch = $this->app->getInput()->post->getCmd('batch', '');
+            $items = json_decode($this->app->getInput()->post->getRaw('items', '[]'), true);
 
             return $model->repair(
                 preg_match('/^[0-9a-f]{16}$/', $batch) ? $batch : bin2hex(random_bytes(8)),
@@ -41,12 +41,12 @@ class RepairController extends BaseController
 
     public function undo(): void
     {
-        $this->answer(fn (RepairModel $model) => $model->undo($this->input->post->getCmd('batch', '')));
+        $this->answer(fn (RepairModel $model) => $model->undo($this->app->getInput()->post->getCmd('batch', '')));
     }
 
     public function forget(): void
     {
-        $this->answer(fn (RepairModel $model) => $model->forget($this->input->post->getCmd('batch', '')));
+        $this->answer(fn (RepairModel $model) => $model->forget($this->app->getInput()->post->getCmd('batch', '')));
     }
 
     public function finish(): void
