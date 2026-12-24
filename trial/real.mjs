@@ -7,6 +7,7 @@ let bad = 0;
 const say = (ok, what, more = '') => { if (!ok) bad++; const l = `${ok ? 'ok  ' : 'FAIL'} ${what}${ok ? '' : ' ' + more}`; console.log(l); fs.appendFileSync(OUT + '/report.txt', l + '\n'); };
 const browser = await chromium.launch();
 const ctx = await browser.newContext({ viewport: { width: 1500, height: 900 } });
+await ctx.addInitScript(() => localStorage.setItem('n8n-browserId', 'test-1')); // the session belongs to the browser that opened it
 const api = async (method, path, data) => {
   const r = await ctx.request.fetch(B + '/rest' + path, { method, data, headers: { 'browser-id': 'test-1' } });
   const t = await r.text(); let j; try { j = JSON.parse(t); } catch { j = t; }
