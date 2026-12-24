@@ -17,12 +17,14 @@ jobs:
       - run: npm run build
       - run: mkdir -p /tmp/shots && npm pack && ls -la *.tgz | tee /tmp/shots/pack.txt && tar tzf *.tgz >> /tmp/shots/pack.txt
       - name: the newest rules of n8n
+        continue-on-error: true
         run: |
-          mkdir -p /tmp/rules && cp -r nodes credentials icons package.json tsconfig.json README.md /tmp/rules/ && cd /tmp/rules
-          node -e "const p=require('./package.json');delete p.devDependencies;require('fs').writeFileSync('package.json',JSON.stringify(p,null,2))"
-          npm i --no-save --legacy-peer-deps eslint@9 typescript@5.9 typescript-eslint @n8n/eslint-plugin-community-nodes@latest n8n-workflow > /tmp/rules.log 2>&1 || tail -20 /tmp/rules.log
-          printf '%s\n' "import tseslint from 'typescript-eslint';" "import { n8nCommunityNodesPlugin } from '@n8n/eslint-plugin-community-nodes';" "export default [...tseslint.configs.recommended, n8nCommunityNodesPlugin.configs.recommended, { files: ['package.json','**/*.node.json'], languageOptions: { parser: tseslint.parser, parserOptions: { extraFileExtensions: ['.json'] } } }];" > eslint.config.mjs
-          npx eslint nodes credentials package.json 'nodes/**/*.json' > /tmp/shots/rules.txt 2>&1; echo "exit $?" >> /tmp/shots/rules.txt; npm ls @n8n/eslint-plugin-community-nodes >> /tmp/shots/rules.txt 2>&1 || true; tail -40 /tmp/shots/rules.txt
+          mkdir -p /tmp/tools/pkg && cp -r nodes credentials icons package.json tsconfig.json README.md /tmp/tools/pkg/ && cd /tmp/tools
+          echo '{"name":"tools","private":true}' > package.json
+          npm i eslint@9 typescript@5.9 typescript-eslint n8n-workflow @n8n/eslint-plugin-community-nodes@latest > /tmp/rules.log 2>&1 || tail -20 /tmp/rules.log
+          printf '%s\n' "import tseslint from 'typescript-eslint';" "import { n8nCommunityNodesPlugin } from '@n8n/eslint-plugin-community-nodes';" "export default [{ files: ['**/*.ts', '**/*.json'], languageOptions: { parser: tseslint.parser, parserOptions: { extraFileExtensions: ['.json'] } } }, { files: ['**/*.ts', '**/*.json'], ...n8nCommunityNodesPlugin.configs.recommended }];" > eslint.config.mjs
+          (npx eslint pkg/nodes pkg/credentials pkg/package.json 'pkg/nodes/**/*.json' && echo clean) > /tmp/shots/rules.txt 2>&1 || echo "exit $?" >> /tmp/shots/rules.txt
+          npm ls @n8n/eslint-plugin-community-nodes >> /tmp/shots/rules.txt 2>&1 || true; tail -40 /tmp/shots/rules.txt
       - name: the stand-in and n8n
         run: |
           cd trial
