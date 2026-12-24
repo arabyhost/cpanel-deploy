@@ -156,7 +156,7 @@ class RepairModel extends BaseDatabaseModel
         $readable = static function (string $text): string {
             $text = str_contains($text, '\\u') ? preg_replace_callback('/(?:\\\\u[0-9a-f]{4})+/i', static fn ($found) => json_decode('"' . $found[0] . '"') ?? $found[0], $text) : $text;
 
-            return trim((string) preg_replace('/\s+/u', ' ', html_entity_decode(strip_tags($text), ENT_QUOTES | ENT_HTML5, 'UTF-8')));
+            return trim((string) preg_replace('/\s+/u', ' ', html_entity_decode(strip_tags(str_replace('<', ' <', $text)), ENT_QUOTES | ENT_HTML5, 'UTF-8')));
         };
 
         $before = $readable($before);

@@ -1,0 +1,6 @@
+[24-Dec-2026 17:15:07 UTC] PHP Warning:  Trying to access array offset on value of type null in /home/arabyhost/platform/opensource/joomla-text-repair/tests/value.php on line 44
+[24-Dec-2026 17:15:07 UTC] PHP Warning:  Trying to access array offset on value of type null in /home/arabyhost/platform/opensource/joomla-text-repair/tests/value.php on line 53
+[24-Dec-2026 17:15:08 UTC] PHP Warning:  Trying to access array offset on null in /home/arabyhost/platform/opensource/joomla-text-repair/tests/value.php on line 44
+[24-Dec-2026 17:15:08 UTC] PHP Warning:  Trying to access array offset on null in /home/arabyhost/platform/opensource/joomla-text-repair/tests/value.php on line 53
+[24-Dec-2026 19:15:08 Africa/Cairo] PHP Warning:  Trying to access array offset on null in /home/arabyhost/platform/opensource/joomla-text-repair/tests/value.php on line 44
+[24-Dec-2026 19:15:08 Africa/Cairo] PHP Warning:  Trying to access array offset on null in /home/arabyhost/platform/opensource/joomla-text-repair/tests/value.php on line 53

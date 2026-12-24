@@ -1,6 +1,7 @@
 """Damages a site's database the way a bad import does, then finds, repairs, undoes and repairs again as its owner would."""
 import json
 import pathlib
+import re
 import subprocess
 
 from playwright.sync_api import sync_playwright
@@ -23,6 +24,9 @@ def sql(query):
         raise SystemExit(done.stderr)
     return done.stdout.strip()
 
+def clean_cache():
+    subprocess.run(["sudo", "-u", "www-data", "php", "cli/joomla.php", "cache:clean"], cwd="/srv/site", check=True, capture_output=True)
+
 
 def quoted(text):
     return "CONVERT(X'" + text.encode().hex() + "' USING utf8mb4)"
@@ -38,7 +42,7 @@ ARTICLES = [
     ("دليل اختيار العود الأول", STORY, "latin1"),
     ("مواعيد الورشة في رمضان", "<p>نفتح من ٨ مساءً إلى ٢ بعد منتصف الليل. مرحبًا بكم 👋</p>", "latin1"),
     ("صيانة الأوتار", "<p>غيّر الأوتار كل ستة أشهر، واحفظ العود بعيدًا عن الشمس.</p>", "cp1256"),
-    ("أنواع الخشب", "<p>الجوز والورد والأبنوس.</p>", "twice"),
+    ("أنواع الخشب", "<p>الجوز والورد والأبنوس.</p>", "latin1"),
     ("عن الورشة", "<p>هذا النص سليم ولا يحتاج إلى إصلاح، حتى مع © و« ».</p>", None),
     ("Café à Paris", "<p>Où est le garçon ? Déjà vu à l'été, naïve façade.</p>", None),
     ("Plain English", "<p>Nothing to see here.</p>", None),
@@ -72,7 +76,11 @@ def damage():
         if not how:
             continue
         for column in ("title", "introtext"):
-            made = read_as(read_as(column, "latin1"), "latin1") if how == "twice" else read_as(column, how)
+            if how == "cp1256":
+                # MySQL and MariaDB lose some letters with this table (ي, ت), other programs do not
+                made = quoted(sql(f"SELECT {column} FROM j_content WHERE id = {i}").encode().decode(how))
+            else:
+                made = read_as(read_as(column, how), how) if i == 104 else read_as(column, how)
             sql(f"UPDATE j_content SET {column} = {made} WHERE id = {i}")
     for i in (201, 203):
         sql(f"UPDATE j_modules SET params = {read_as('params', 'latin1')} WHERE id = {i}")
@@ -161,7 +169,7 @@ with sync_playwright() as p:
 
     # undo, except for a text that was edited since
     sql("UPDATE j_content SET title = 'مواعيد جديدة' WHERE id = 102")
-    big = page.locator("tr[data-batch]", has=page.locator("td", has_text="11"))
+    big = page.locator("tr[data-batch]", has=page.locator("td", has_text=re.compile(r"^\s*11\s*$")))
     big.locator("[data-do=undo]").click()
     said = state()
     check("undo puts back what nobody edited since", said.startswith("Put back: 10.") and "Left as they are" in said and sql("SELECT title FROM j_content WHERE id = 102") == "مواعيد جديدة", said)
@@ -201,6 +209,7 @@ with sync_playwright() as p:
     sql("INSERT INTO j_tags (parent_id, lft, rgt, level, path, title, alias, description, params, metadesc, metakey, metadata, images, urls, created_time, modified_time, language) WITH RECURSIVE n AS (SELECT 1 i UNION ALL SELECT i + 1 FROM n WHERE i < 900) SELECT 1, 1, 2, 1, 't', CONCAT("
         + read_as(quoted("قسم الآلات "), "latin1") + ", i), CONCAT('m', i), '', '{}', '', '', '{}', '{}', '{}', NOW(), NOW(), '*' FROM n")
     sql("""UPDATE j_extensions SET params = JSON_SET(params, '$.administrator', 'ar-AA') WHERE element = 'com_languages'""")
+    clean_cache()
     page.goto(SITE + "/administrator/index.php?option=com_login&task=logout")
     page = browser.new_page(viewport={"width": 1280, "height": 900})
     page.on("pageerror", lambda e: errors.append(str(e)))

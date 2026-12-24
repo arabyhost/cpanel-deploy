@@ -38,7 +38,7 @@ final class Value
             $data = json_decode($stored);
 
             if (\is_array($data) || \is_object($data)) {
-                return self::json($stored, $data, $steps, $sure);
+                return self::json($stored, $steps, $sure);
             }
         }
 
@@ -54,53 +54,40 @@ final class Value
         return $stored;
     }
 
-    /** Settings are written back in the very form they had, or not at all. */
-    private static function json(string $stored, array|object $data, array &$steps, bool &$sure): string
+    /** Only the damaged texts are written again: spaces, order, numbers and the names of the settings stay as they are. */
+    private static function json(string $stored, array &$steps, bool &$sure): string
     {
-        foreach ([0, JSON_UNESCAPED_UNICODE, JSON_UNESCAPED_SLASHES, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES] as $form) {
-            foreach ([$form, $form | JSON_PRETTY_PRINT] as $flags) {
-                if (json_encode($data, $flags) !== $stored) {
-                    continue;
+        $made = preg_replace_callback('/"(?:[^"\\\\]|\\\\.)*+"(\s*:)?+/su', static function ($found) use (&$steps, &$sure) {
+            $text  = isset($found[1]) ? null : json_decode($found[0]);
+            $fixed = \is_string($text) ? self::walk($text, $steps, $sure) : $text;
+
+            if ($fixed === $text) {
+                return $found[0];
+            }
+
+            foreach ([0, JSON_UNESCAPED_UNICODE, JSON_UNESCAPED_SLASHES] as $form) {
+                if (json_encode($text, $form) === $found[0]) {
+                    return json_encode($fixed, $form);
                 }
-
-                $made = json_encode(self::each($data, $steps, $sure), $flags);
-
-                return $made === false ? $stored : $made;
             }
-        }
 
-        return $stored;
-    }
+            return json_encode($fixed, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+        }, $stored);
 
-    private static function each(mixed $data, array &$steps, bool &$sure): mixed
-    {
-        if (\is_string($data)) {
-            return self::walk($data, $steps, $sure);
-        }
-
-        if (\is_array($data)) {
-            return array_map(static function ($one) use (&$steps, &$sure) {
-                return self::each($one, $steps, $sure);
-            }, $data);
-        }
-
-        if (\is_object($data)) {
-            foreach (get_object_vars($data) as $name => $one) {
-                $data->$name = self::each($one, $steps, $sure);
-            }
-        }
-
-        return $data;
+        return $made !== null && json_decode($made) !== null ? $made : $stored;
     }
 
     /** Nothing was guessed, nothing damaged is left beside it, and it is long enough not to be chance. */
     private static function isSure(string $stored, array $fixed): bool
     {
         $gained = ArabicText::letters($fixed['text']) - ArabicText::letters($stored);
+        $joined = mb_strlen($stored) - mb_strlen($fixed['text']);
         $utf8   = str_starts_with($fixed['steps'][0], 'utf8');
+        // These two tables hold Arabic letters, so a pair such as "ط،" may be real. Three of them in a row are not.
+        $arabic = \in_array($fixed['steps'][0], ['utf8 win1256', 'utf8 dos720'], true);
 
         return $fixed['guessed'] === 0
             && !preg_match('/\x{FFFD}|\?{3,}/u', $fixed['text'])
-            && ($utf8 ? $gained >= 2 || !str_ends_with($fixed['steps'][0], '1256') : $gained >= 4);
+            && ($utf8 ? $joined >= 3 || !$arabic : $gained >= 4);
     }
 }

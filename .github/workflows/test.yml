@@ -31,6 +31,7 @@ jobs:
       - uses: shivammathur/setup-php@v2
         with: { php-version: '${{ matrix.php }}', extensions: 'mysqli, intl, gd, zip, mbstring, curl', coverage: none }
       - run: php tests/engine.php
+      - run: php tests/value.php
       - run: bash build.sh
       - name: Install Joomla and the extension
         run: bash tests/install.sh ${{ matrix.joomla }}
