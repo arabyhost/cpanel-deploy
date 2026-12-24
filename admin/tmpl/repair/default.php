@@ -25,7 +25,7 @@ $t = static fn (string $key): string => Text::_('COM_ARABYHOSTTEXTREPAIR_' . $ke
         <div class="card-body">
             <h2 class="ahtr-title"><?php echo $t('HEADING'); ?></h2>
             <p class="ahtr-lead"><?php echo $t('INTRO'); ?></p>
-            <p class="ahtr-example"><bdi dir="ltr">Ø§Ù„Ø³Ù„Ø§Ù…</bdi> <span aria-hidden="true">→</span> <bdi lang="ar">السلام</bdi></p>
+            <p class="ahtr-example"><bdi dir="ltr">Ø§Ù„Ø³Ù„Ø§Ù…</bdi> <span class="ahtr-to" aria-hidden="true">→</span> <bdi lang="ar">السلام</bdi></p>
             <p class="ahtr-backup"><span class="icon-database" aria-hidden="true"></span> <?php echo $t('BACKUP'); ?></p>
             <button type="button" class="btn btn-primary" data-do="scan"><span class="icon-search" aria-hidden="true"></span> <?php echo $t('LOOK'); ?></button>
             <div class="ahtr-work" hidden>

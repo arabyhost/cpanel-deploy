@@ -21,6 +21,10 @@
 	font-size: 1.15rem;
 }
 
+[dir="rtl"] .ahtr-to {
+	transform: scaleX(-1);
+}
+
 .ahtr-example bdi:first-child,
 .ahtr-before {
 	color: var(--danger, #a51f18);
