@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "arabyhost"
+version = "1.0.0"
+description = "Official Python client of the ArabyHost domain reseller API: check, register, transfer and renew domain names, and manage their DNS, nameservers, owner and privacy."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "ArabyHost", email = "support@arabyhost.com" }]
+requires-python = ">=3.9"
+dependencies = []
+keywords = ["domain", "domain registration", "domain reseller", "registrar", "dns", "nameservers", "whois", "arabyhost", "hosting", "egypt"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Internet :: Name Service (DNS)",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Typing :: Typed",
+]
+
+[project.urls]
+Homepage = "https://arabyhost.com/en/domain-reseller/"
+Documentation = "https://arabyhost.com/en/domain-reseller/docs/"
+Source = "https://github.com/arabyhost/domain-reseller-python"
+Issues = "https://github.com/arabyhost/domain-reseller-python/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+arabyhost = ["py.typed"]
+
+[tool.ruff]
+line-length = 130

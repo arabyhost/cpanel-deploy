@@ -1,0 +1,31 @@
+# Publishes the package to PyPI when a version tag such as 1.2.3 is pushed.
+#
+# PyPI trusted publishing (GitHub OIDC): no PyPI token is stored in this repository or anywhere else.
+name: Publish
+
+on:
+  push:
+    tags: ['[0-9]+.[0-9]+.[0-9]+']
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: pypi
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: The tag names the version
+        run: |
+          grep -qx "version = \"$GITHUB_REF_NAME\"" pyproject.toml
+          grep -qx "VERSION = \"$GITHUB_REF_NAME\"" src/arabyhost/version.py
+      - run: python -m unittest discover -s tests
+        env:
+          PYTHONPATH: src
+      - run: pip install build && python -m build
+      - uses: pypa/gh-action-pypi-publish@release/v1
