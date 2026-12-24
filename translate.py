@@ -10,8 +10,8 @@ print(re.findall(r'"Plural-Forms.*(?:\n"[^\n]*)?', text))
 for english, arabic in WORDS.items():
     assert f'msgid "{english}"\nmsgstr ""' in text, english
     text = text.replace(f'msgid "{english}"\nmsgstr ""', f'msgid "{english}"\nmsgstr "{arabic}"')
-for i, arabic in enumerate(PLURAL):
-    assert f'msgstr[{i}] ""' in text, i
-    text = text.replace(f'msgstr[{i}] ""', f'msgstr[{i}] "{arabic}"')
+two = 'msgstr[0] ""\nmsgstr[1] ""'
+assert text.count(two) == 1
+text = text.replace(two, "\n".join(f'msgstr[{i}] "{arabic}"' for i, arabic in enumerate(PLURAL)))
 file.write_text(text, encoding="utf-8")
 print(text)
