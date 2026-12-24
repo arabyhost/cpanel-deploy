@@ -309,7 +309,8 @@ figcaption { margin-top: .6rem; color: var(--soft); font-size: 1rem; line-height
 }
 @media (max-width: 52rem) {
     .opening { grid-template-columns: 1fr; min-height: 0; }
-    .opening-image { order: -1; margin: 1.1rem 1.1rem 0; aspect-ratio: 3 / 2; }
+    .opening-image { order: -1; margin: 1.1rem 1.1rem 0; }
+    .opening-image img { position: static; height: auto; aspect-ratio: 3 / 2; } /* on the picture and not on its box: Safari widens a box in a grid */
 }
 @media (max-width: 40rem) {
     main { padding-inline: .4rem; }

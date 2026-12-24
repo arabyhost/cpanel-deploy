@@ -46,7 +46,8 @@ jobs:
         if: always() && matrix.shots
         continue-on-error: true
         run: |
-          docker run --rm -v /tmp/shots/site:/site ghcr.io/validator/validator:latest vnu-runtime-image/bin/java -cp vnu-runtime-image/lib/vnu.jar nu.validator.client.SimpleCommandLineValidator --errors-only --skip-non-html /site 2>&1 | sed 's#file:/site##' | sort | uniq > /tmp/shots/markup.txt || true
+          npm install --silent --no-save --prefix /tmp/vnu vnu-jar
+          java -jar /tmp/vnu/node_modules/vnu-jar/build/dist/vnu.jar --errors-only --skip-non-html /tmp/shots/site 2>&1 | sed 's#"file:/tmp/shots/site##' | sort | uniq > /tmp/shots/markup.txt || true
           grep -c . /tmp/shots/markup.txt; sed 's/^[^ ]* //' /tmp/shots/markup.txt | sort | uniq -c | sort -rn | head -30
       - name: What Ghost wrote
         if: failure()

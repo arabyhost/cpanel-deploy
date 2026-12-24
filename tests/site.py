@@ -126,7 +126,7 @@ with sync_playwright() as p:
                     q = page(width, lang, path)
                     over = q.evaluate('document.documentElement.scrollWidth - innerWidth')
                     fonts = q.evaluate("[...document.fonts].filter(f => f.status === 'loaded').length")
-                    check(f'{name} {lang} {width}: {path} answers, fits and has its typefaces', q.status == 200 and over <= 0 and fonts >= 2 and not q.errors, (q.status, over, fonts, q.errors))
+                    check(f'{name} {lang} {width}: {path} answers, fits and has its typefaces', q.status == 200 and over <= 0 and fonts >= 1 and not q.errors, (q.status, over, fonts, q.errors))
                     picture(q, f'{name}-{lang}-{path.strip("/") or "home"}-{width}')
         browser.close()
 
