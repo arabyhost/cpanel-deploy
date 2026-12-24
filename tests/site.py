@@ -13,13 +13,14 @@ def check(what, ok, seen=''):
     else: failed.append(what); print('FAIL', what, seen)
 
 
-def answer(route):
+def answer(route, scheme='light'):
     """The pages carry their public address; the answers come from this machine"""
     r = route.request
     lang = 'en' if r.url.startswith(PUBLIC + '/en') else 'ar'
     keep = {k: v for k, v in r.headers.items() if k in ('cookie', 'content-type', 'accept', 'accept-language')}
     try:
         status, headers, body = call(lang, r.method, r.url[len(PUBLIC) + len(SITES[lang][1]):] or '/', r.post_data_buffer, keep)
+        if scheme == 'dark': body = body.replace(b'class="scheme-light', b'class="scheme-dark', 1)
         route.fulfill(status=status, headers={k.lower(): v for k, v in headers.items() if k.lower() not in ('content-length', 'connection', 'transfer-encoding', 'content-encoding')}, body=body)
     except Exception as e: print('     ', r.url, str(e)[:160]); route.abort()
 
@@ -27,9 +28,9 @@ def answer(route):
 with sync_playwright() as p:
     browser = p.chromium.launch()
 
-    def page(width, lang, path='/', **more):
-        c = browser.new_context(viewport={'width': width, 'height': 860}, reduced_motion='reduce', **more)
-        c.route(re.compile('^' + re.escape(PUBLIC)), answer)
+    def page(width, lang, path='/', scheme='light'):
+        c = browser.new_context(viewport={'width': width, 'height': 860}, reduced_motion='reduce')
+        c.route(re.compile('^' + re.escape(PUBLIC)), lambda r: answer(r, scheme))
         q = c.new_page(); q.errors = []
         q.on('pageerror', lambda e: q.errors.append(str(e)))
         r = q.goto(PUBLIC + SITES[lang][1] + path); q.wait_for_load_state('networkidle'); q.evaluate('document.fonts.ready')
@@ -52,7 +53,7 @@ with sync_playwright() as p:
         shape = q.evaluate("""() => { const c = document.querySelector('.colophon'), r = document.createRange(); const lines = {};
             r.selectNodeContents(c); for (const b of r.getClientRects()) if (b.width > 4 && b.height < 60) { const y = Math.round(b.top / 8); lines[y] = Math.max(lines[y] || 0, b.width); } return Object.values(lines); }""")
         check(f'{lang}: the colophon narrows', len(shape) > 3 and shape[-1] < shape[0] * .75, shape)
-        check(f'{lang}: the current menu entry is marked', q.locator('.menu [aria-current]').count() == 1)
+        check(f'{lang}: the current menu entry is marked', q.locator('.menu .nav-current, .menu [aria-current]').count() == 1)
         picture(q, f'{lang}-home')
 
         for path, name in (('/margin/', 'margin'), ('/catchword/', 'catchword'), ('/cards/', 'cards'), ('/ink/', 'members'), ('/ruling/', 'ruling'), ('/twoways/', 'plain'),
@@ -94,13 +95,13 @@ with sync_playwright() as p:
     contrast = """() => { const lum = c => { const v = c.map(x => { x /= 255; return x <= .03928 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4; }); return .2126 * v[0] + .7152 * v[1] + .0722 * v[2]; };
         const rgb = s => s.match(/[\\d.]+/g).map(Number); const bad = [];
         for (const e of document.querySelectorAll('body *')) { if (![...e.childNodes].some(n => n.nodeType === 3 && n.data.trim()) || !e.offsetParent) continue;
-            let b = e; while (b && (rgb(getComputedStyle(b).backgroundColor)[3] === 0)) b = b.parentElement; const bg = rgb(getComputedStyle(b || document.documentElement).backgroundColor).slice(0, 3);
+            const layers = []; for (let b = e; b; b = b.parentElement) { const c = rgb(getComputedStyle(b).backgroundColor); layers.push(c); if (c[3] === undefined || c[3] === 1) break; }
+            const bg = layers.reduceRight((under, c) => under.map((u, i) => u + (c[i] - u) * (c[3] === undefined ? 1 : c[3])), [255, 255, 255]);
             const a = lum(rgb(getComputedStyle(e).color).slice(0, 3)), c = lum(bg), r = (Math.max(a, c) + .05) / (Math.min(a, c) + .05);
             if (r < 4.5) bad.push([e.tagName + '.' + e.className, r.toFixed(2)]); } return bad; }"""
     for path in ('/', '/margin/', '/cards/'):
         for scheme in ('light', 'dark'):
-            q = page(1366, 'ar', path)
-            q.evaluate(f"document.documentElement.classList.replace('scheme-light', 'scheme-{scheme}')")
+            q = page(1366, 'ar', path, scheme)
             low = q.evaluate(contrast); check(f'contrast of {path} in the {scheme}', not low, low[:8])
             if scheme == 'dark': picture(q, 'dark-' + (path.strip('/') or 'home'))
     browser.close()

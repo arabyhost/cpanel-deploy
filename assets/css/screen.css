@@ -87,7 +87,7 @@ main { padding-inline: 1.25rem; }
 .menu ul { display: flex; flex-wrap: wrap; gap: 0 1.6rem; margin: 0; padding: 0; list-style: none; }
 .menu a { display: block; padding: .5rem 0; color: var(--ink); font-size: 1.0625rem; line-height: 1.7; text-decoration: none; }
 .menu a:hover { color: var(--rubric); }
-.menu [aria-current] { box-shadow: 0 2px 0 var(--rubric); }
+.menu :is(.nav-current a, [aria-current]) { box-shadow: 0 2px 0 var(--rubric); }
 .fold, .menu-signin { display: none !important; }
 
 /* 3. The folio: a sheet of paper inside a frame of two lines */
@@ -292,13 +292,13 @@ figcaption { margin-top: .6rem; color: var(--soft); font-size: 1rem; line-height
     .menu.open .menu-signin { display: block !important; }
     .js .menu ul { display: block; border-top: 1px solid var(--rule); margin-top: .8rem; }
     .js .menu li, .menu-signin { border-bottom: 1px solid var(--thin); }
-    .menu [aria-current] { box-shadow: none; color: var(--rubric); }
+    .menu :is(.nav-current a, [aria-current]) { box-shadow: none; color: var(--rubric); }
     .tools .quiet { display: none; }
     .tools { gap: .4rem; }
     .book, .book.one-page { display: block; }
     .book::before { display: none; }
-    .book:not(.one-page) .entry { margin-inline: 0; }
-    .book:not(.one-page) .entry:nth-of-type(2) { border-top: 1px solid var(--thin); }
+    .book:not(.one-page) .entry:nth-of-type(n) { margin-inline: 0; }
+    .book:not(.one-page) .entry:nth-of-type(n + 2) { border-top: 1px solid var(--thin); }
 }
 @media (max-width: 52rem) {
     .opening { grid-template-columns: 1fr; min-height: 0; }
