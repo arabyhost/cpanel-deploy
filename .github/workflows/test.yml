@@ -42,6 +42,12 @@ jobs:
           set -o pipefail
           echo "run ${{ github.run_number }}" > /tmp/shots/report.txt
           python tests/site.py 2>&1 | tee -a /tmp/shots/report.txt
+      - name: The checks of Joomla's extensions directory
+        run: |
+          curl -sSfL https://github.com/joomla-extensions/jedchecker/releases/download/3.4.0/jedchecker-3.4.0.zip -o /tmp/jedchecker.zip
+          php /srv/site/cli/joomla.php extension:install --path=/tmp/jedchecker.zip
+          set -o pipefail
+          php tests/directory.php /srv/site "$(ls "$PWD"/*.zip)" 2>&1 | tee -a /tmp/shots/report.txt
       - name: What Joomla wrote
         if: always()
         run: tail -n 40 /var/log/apache2/site.log /srv/site/administrator/logs/*.php || true
