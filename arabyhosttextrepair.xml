@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<extension type="component" method="upgrade">
+	<name>ArabyHost Text Repair</name>
+	<element>com_arabyhosttextrepair</element>
+	<author>ArabyHost</author>
+	<creationDate>2026-12-24</creationDate>
+	<copyright>(C) 2026 ArabyHost</copyright>
+	<license>GNU General Public License version 2 or later; see LICENSE</license>
+	<authorEmail>support@arabyhost.com</authorEmail>
+	<authorUrl>https://arabyhost.com/en/</authorUrl>
+	<version>1.0.0</version>
+	<description>COM_ARABYHOSTTEXTREPAIR_DESCRIPTION</description>
+	<namespace path="src">ArabyHost\Component\Arabyhosttextrepair</namespace>
+	<install>
+		<sql>
+			<file driver="mysql" charset="utf8">sql/install.mysql.sql</file>
+		</sql>
+	</install>
+	<uninstall>
+		<sql>
+			<file driver="mysql" charset="utf8">sql/uninstall.mysql.sql</file>
+		</sql>
+	</uninstall>
+	<media destination="com_arabyhosttextrepair" folder="media">
+		<folder>css</folder>
+		<folder>js</folder>
+	</media>
+	<administration>
+		<menu img="class:language">COM_ARABYHOSTTEXTREPAIR</menu>
+		<files folder="admin">
+			<folder>services</folder>
+			<folder>sql</folder>
+			<folder>src</folder>
+			<folder>tmpl</folder>
+		</files>
+		<languages folder="admin/language">
+			<language tag="en-GB">en-GB/com_arabyhosttextrepair.ini</language>
+			<language tag="en-GB">en-GB/com_arabyhosttextrepair.sys.ini</language>
+			<language tag="ar-AA">ar-AA/com_arabyhosttextrepair.ini</language>
+			<language tag="ar-AA">ar-AA/com_arabyhosttextrepair.sys.ini</language>
+			<language tag="fr-FR">fr-FR/com_arabyhosttextrepair.ini</language>
+			<language tag="fr-FR">fr-FR/com_arabyhosttextrepair.sys.ini</language>
+		</languages>
+	</administration>
+	<updateservers>
+		<server type="extension" name="ArabyHost Text Repair">https://raw.githubusercontent.com/arabyhost/joomla-text-repair/main/updates.xml</server>
+	</updateservers>
+</extension>

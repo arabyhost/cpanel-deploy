@@ -1,0 +1,49 @@
+name: Test
+
+on:
+  push:
+    branches: [joomla-repair]
+  pull_request:
+
+permissions:
+  contents: write
+
+jobs:
+  joomla:
+    name: Joomla ${{ matrix.joomla }}, PHP ${{ matrix.php }}, ${{ matrix.db }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { joomla: 5.4.12, php: '8.1', db: 'mysql:8.4' }
+          - { joomla: 5.4.12, php: '8.4', db: 'mariadb:10.11' }
+          - { joomla: 6.2.2, php: '8.3', db: 'mariadb:11.8' }
+          - { joomla: 6.2.2, php: '8.5', db: 'mysql:8.4', shots: true }
+    services:
+      mysql:
+        image: ${{ matrix.db }}
+        env: { MYSQL_ROOT_PASSWORD: root, MYSQL_DATABASE: joomla }
+        ports: ['3306:3306']
+        options: --health-cmd="mysqladmin ping -proot || mariadb-admin ping -proot" --health-interval=5s --health-timeout=5s --health-retries=20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: shivammathur/setup-php@v2
+        with: { php-version: '${{ matrix.php }}', extensions: 'mysqli, intl, gd, zip, mbstring, curl', coverage: none }
+      - run: php tests/engine.php
+      - run: bash build.sh
+      - name: Install Joomla and the extension
+        run: bash tests/install.sh ${{ matrix.joomla }}
+      - name: Use it in a browser
+        run: |
+          pip install --quiet playwright
+          python -m playwright install --with-deps chromium > /dev/null
+          python tests/site.py
+      - name: What Joomla wrote
+        if: always()
+        run: tail -n 40 /tmp/web.log /tmp/site/administrator/logs/*.php || true
+      - name: Keep the pictures
+        if: always() && matrix.shots
+        run: |
+          cd /tmp/shots && git init -q -b pictures && git add -A && git -c user.name=ArabyHost -c user.email=support@arabyhost.com commit -q -m "Pictures of the last run"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "pictures:${{ github.ref_name }}-pictures"

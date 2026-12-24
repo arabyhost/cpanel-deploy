@@ -1,0 +1,21 @@
+name: Release
+
+on:
+  push:
+    tags: ['*.*.*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: bash build.sh
+      - name: Publish
+        env: { GH_TOKEN: '${{ github.token }}', TAG: '${{ github.ref_name }}' }
+        run: |
+          test -f "com_arabyhosttextrepair-$TAG.zip" || { echo "The tag is not the version in the manifest"; exit 1; }
+          awk -v v="## $TAG" 'index($0, v) == 1 { on = 1; next } /^## / { on = 0 } on' CHANGELOG.md > notes.md
+          gh release create "$TAG" "com_arabyhosttextrepair-$TAG.zip" --title "$TAG" --notes-file notes.md

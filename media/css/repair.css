@@ -1,0 +1,110 @@
+.ahtr {
+	display: grid;
+	gap: 1rem;
+	max-width: 76rem;
+}
+
+.ahtr-title {
+	font-size: 1.25rem;
+	margin: 0 0 .5rem;
+}
+
+.ahtr-lead {
+	max-width: 46rem;
+}
+
+.ahtr-example {
+	display: inline-flex;
+	flex-wrap: wrap;
+	gap: .75rem;
+	margin: 0 0 1rem;
+	font-size: 1.15rem;
+}
+
+.ahtr-example bdi:first-child,
+.ahtr-before {
+	color: var(--danger, #a51f18);
+}
+
+.ahtr-backup {
+	max-width: 46rem;
+}
+
+.ahtr-work progress {
+	display: block;
+	width: min(100%, 30rem);
+	height: .75rem;
+	margin-top: 1rem;
+	accent-color: var(--success, #2f7d32);
+}
+
+.ahtr-state {
+	margin: .75rem 0 0;
+	font-weight: 600;
+}
+
+.ahtr-state:empty {
+	display: none;
+}
+
+.ahtr-found table {
+	table-layout: fixed;
+}
+
+.ahtr-found thead td {
+	width: 3rem;
+}
+
+.ahtr-found thead th:nth-child(2) {
+	width: 26%;
+}
+
+.ahtr-found tbody td,
+.ahtr-found tbody th {
+	overflow-wrap: anywhere;
+	font-weight: 400;
+}
+
+.ahtr-found small {
+	display: block;
+	color: var(--body-color, #495057);
+}
+
+.ahtr-doubt {
+	margin-top: .25rem;
+	white-space: normal;
+	text-align: start;
+}
+
+.ahtr-missed:empty {
+	display: none;
+}
+
+.ahtr-missed {
+	margin: 1rem 0 0;
+}
+
+@media (max-width: 767px) {
+	.ahtr-found thead {
+		display: none;
+	}
+
+	.ahtr-found tr {
+		display: grid;
+		grid-template-columns: 2.5rem 1fr;
+		padding-block: .5rem;
+		border-bottom: 1px solid var(--border-color, #dfe3e7);
+	}
+
+	.ahtr-found tbody td,
+	.ahtr-found tbody th {
+		border: 0;
+		grid-column: 2;
+		padding-block: .25rem;
+	}
+
+	.ahtr-found tbody td:first-child {
+		grid-column: 1;
+		grid-row: 1 / span 3;
+	}
+}
