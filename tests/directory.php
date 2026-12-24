@@ -19,6 +19,7 @@ $container->alias('session', 'session.cli')
     ->alias(\Joomla\Session\Session::class, 'session.cli')
     ->alias(\Joomla\Session\SessionInterface::class, 'session.cli');
 Factory::$application = $container->get(\Joomla\Console\Application::class);
+require_once JPATH_LIBRARIES . '/namespacemap.php';
 $loader = new JNamespacePsr4Map();
 $loader->load();
 Factory::getApplication()->getLanguage()->load('com_jedchecker', JPATH_ADMINISTRATOR);
