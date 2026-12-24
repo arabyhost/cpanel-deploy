@@ -5,6 +5,8 @@ import json
 
 lang = sys.argv[1]
 folder = os.path.join(os.path.dirname(__file__), '..', 'demo')
+package = json.load(open(f'{folder}/../package.json', encoding='utf-8'))
+theme, settings = package['name'], package['config']['custom']
 site_url = PUBLIC + SITES[lang][1]
 
 
@@ -89,14 +91,14 @@ for kind, meta, html in zip(parts[::3], parts[1::3], parts[2::3]):
 
 _, me = ask('GET', '/users/me/')
 me = me['users'][0]
-ask('PUT', f'/users/{me["id"]}/', {'users': [{**me, 'name': site['author'], 'bio': site['bio'], 'slug': 'warraq'}]})
+ask('PUT', f'/users/{me["id"]}/', {'users': [{**me, 'name': site['author'], 'bio': site['bio'], 'slug': theme}]})
 ask('PUT', '/settings/', {'settings': [{'key': k, 'value': v} for k, v in {
-    'title': site['title'], 'meta_title': site['meta_title'], 'meta_description': site['meta_description'], 'description': site['description'], 'locale': lang, 'timezone': 'Africa/Cairo', 'accent_color': '#234d8c',
+    'title': site['title'], 'meta_title': site['meta_title'], 'meta_description': site['meta_description'], 'description': site['description'], 'locale': lang, 'timezone': 'Africa/Cairo', 'accent_color': site['accent'],
     'navigation': menu(site['nav']), 'secondary_navigation': menu(site['nav2']), 'comments_enabled': 'all',
-    'cover_image': pictures['binding.jpg'], 'facebook': None, 'twitter': None}.items()]})
-ask('PUT', '/themes/warraq/activate/', {})
+    'cover_image': pictures[site['cover']], 'facebook': None, 'twitter': None}.items()]})
+ask('PUT', f'/themes/{theme}/activate/', {})
 _, now = ask('GET', '/custom_theme_settings/')
-mine = {'colophon': site['colophon'], 'subscribe_text': site['subscribe_text']}
+mine = {k: site[k] for k in settings if site.get(k)}
 ask('PUT', '/custom_theme_settings/', {'custom_theme_settings': [{**s, 'value': mine.get(s['key'], s['value'])} for s in now['custom_theme_settings']]})
-json.dump({'cookie': auth['Cookie']}, open(f'/tmp/warraq-{lang}.json', 'w'))
+json.dump({'cookie': auth['Cookie']}, open(f'/tmp/{theme}-{lang}.json', 'w'))
 print(lang, 'ready:', len(parts) // 3, 'posts and pages,', len(pictures), 'pictures,', len(now['custom_theme_settings']), 'settings')

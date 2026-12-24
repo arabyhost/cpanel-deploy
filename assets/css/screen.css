@@ -210,6 +210,7 @@ figcaption { margin-top: .6rem; color: var(--soft); font-size: 1rem; line-height
 
 /* 8. The cards of the editor */
 .text .kg-card { margin-block: 2rem; }
+.text figure { margin-inline: 0; }
 .text .kg-image-card img, .text .kg-embed-card iframe, .text .kg-video-card video { display: block; margin-inline: auto; }
 .text .kg-width-wide { margin-inline: calc(var(--pad) * -.6); }
 .text .kg-width-full { margin-inline: calc(var(--pad) * -1 + 1.1rem); }
@@ -226,6 +227,7 @@ figcaption { margin-top: .6rem; color: var(--soft); font-size: 1rem; line-height
 .text .kg-toggle-card h4.kg-toggle-heading-text { font-size: 1.15em; line-height: 1.6; letter-spacing: 0; }
 .text .kg-toggle-card .kg-toggle-content :is(p, ol, ul) { font-size: 1.0625rem; line-height: 1.8; }
 .text .kg-bookmark-card a.kg-bookmark-container { background: none; border-radius: 0; box-shadow: none; border: 1px solid var(--thin); color: var(--ink); text-decoration: none; }
+.text .kg-bookmark-content { font-family: var(--body); }
 .text .kg-bookmark-title { font-size: 1.0625rem; line-height: 1.6; }
 .text .kg-bookmark-description { font-size: .9375rem; line-height: 1.65; max-height: 3.3em; }
 .text .kg-bookmark-thumbnail img { border-radius: 0; }
@@ -316,6 +318,7 @@ figcaption { margin-top: .6rem; color: var(--soft); font-size: 1rem; line-height
     .entry-image { width: 5.5rem; height: 5.5rem; }
     .entry h2 { font-size: 1.4rem; }
     .entry-excerpt { display: none; }
+    .text :is(th, td) { min-width: 5.5rem; padding: .5rem .6rem; }
     .archive { align-items: flex-start; gap: 1.1rem; padding-inline: 1rem; }
     .archive img { width: 5.5rem; height: 5.5rem; }
     .tools .button { padding: .4rem .9rem; }
