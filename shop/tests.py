@@ -65,6 +65,16 @@ class TwoLanguages(TestCase):
         with translation.override("ar-dz"):
             print(Template('{{ d|date:"j F Y" }}').render(Context({"d": day})))
 
+    def test_decimal_comma(self):
+        with translation.override("ar"):
+            said = Template('{% load l10n %}{{ p }} {{ p|unlocalize }}').render(Context({"p": 12.5}))
+        self.assertEqual(said, "12,5 12.5")
+
+    def test_dates_and_day_part(self):
+        day = datetime.datetime(2026, 12, 24, 15, 5)
+        with translation.override("ar"):
+            self.assertEqual(Template('{{ d|date:"j F Y" }}').render(Context({"d": day})), "24 ديسمبر 2026")
+
     def test_admin_is_arabic(self):
         self.client.force_login(get_user_model().objects.create_superuser("a", "a@example.com", "x"))
         text = self.page("/admin/")[1]

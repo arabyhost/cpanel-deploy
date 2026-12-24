@@ -1,7 +1,8 @@
 from django import forms
 from django.utils.translation import gettext_lazy as _
 
-DIGITS = str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹", "01234567890123456789")
+ARABIC = "٠١٢٣٤٥٦٧٨٩"
+DIGITS = str.maketrans(ARABIC, "0123456789")
 
 
 class PhoneField(forms.CharField):
