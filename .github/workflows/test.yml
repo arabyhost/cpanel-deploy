@@ -38,12 +38,13 @@ jobs:
         run: |
           pip install --quiet playwright
           python -m playwright install --with-deps chromium > /dev/null
-          python tests/site.py
+          set -o pipefail
+          python tests/site.py 2>&1 | tee /tmp/shots/report.txt
       - name: What Joomla wrote
         if: always()
         run: tail -n 40 /tmp/web.log /tmp/site/administrator/logs/*.php || true
       - name: Keep the pictures
-        if: always() && matrix.shots
+        if: always() && (matrix.shots || failure())
         run: |
           cd /tmp/shots && git init -q -b pictures && git add -A && git -c user.name=ArabyHost -c user.email=support@arabyhost.com commit -q -m "Pictures of the last run"
-          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "pictures:${{ github.ref_name }}-pictures"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "pictures:${{ github.ref_name }}-pictures${{ !matrix.shots && format('-{0}', strategy.job-index) || '' }}"

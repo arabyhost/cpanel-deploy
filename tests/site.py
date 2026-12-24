@@ -18,7 +18,7 @@ def check(what, right, seen=""):
 
 
 def sql(query):
-    done = subprocess.run(["mysql", "--default-character-set=utf8mb4", "-h127.0.0.1", "-uroot", "-proot", "joomla", "-NBe", query], capture_output=True, text=True)
+    done = subprocess.run(["mysql", "--default-character-set=utf8mb4", "-h127.0.0.1", "-uroot", "-proot", "joomla", "-NBre", query], capture_output=True, text=True)
     if done.returncode:
         raise SystemExit(done.stderr)
     return done.stdout.strip()
@@ -165,7 +165,7 @@ with sync_playwright() as p:
     big.locator("[data-do=undo]").click()
     said = state()
     check("undo puts back what nobody edited since", said.startswith("Put back: 10.") and "Left as they are" in said and sql("SELECT title FROM j_content WHERE id = 102") == "مواعيد جديدة", said)
-    check("the symbols are as they were", sql("SELECT introtext FROM j_content WHERE id = 101") in bad["j_content"] and sql("SELECT params FROM j_modules WHERE id = 202") in bad["j_modules"].replace("\\\\", "\\") or sql("SELECT params FROM j_modules WHERE id = 202") in bad["j_modules"])
+    check("the symbols are as they were", sql("SELECT introtext FROM j_content WHERE id = 101") in bad["j_content"] and sql("SELECT params FROM j_modules WHERE id = 202") in bad["j_modules"])
     page.click("[data-do=scan]")
     state()
     page.click("[data-do=repair]")
