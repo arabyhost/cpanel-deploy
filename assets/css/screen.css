@@ -165,6 +165,7 @@ figcaption { margin-top: .6rem; color: var(--soft); font-size: 1rem; line-height
 .text :is(ul, ol) { padding-inline-start: 1.6em; }
 .text li + li { margin-top: .4em; }
 .text li::marker { color: var(--rubric); }
+:lang(ar) .text ol { list-style-type: arabic-indic; }
 .text blockquote { margin-inline: 0; padding-inline-start: 1.4rem; border-inline-start: 3px double var(--rule); }
 .text blockquote.kg-blockquote-alt { padding: 1rem 0; border: 0; color: var(--rubric); font: 1.45em/1.6 var(--title); text-align: center; }
 .text hr { height: 1.2em; border: 0; background: none; }
@@ -220,9 +221,11 @@ figcaption { margin-top: .6rem; color: var(--soft); font-size: 1rem; line-height
 [dir="ltr"] .text .kg-callout-emoji { padding-right: .8rem; }
 .text .kg-button-card a.kg-btn, .text .kg-header-card a.kg-header-card-button { border-radius: 0; font-family: var(--body); font-size: 1.0625rem; }
 .text .kg-toggle-card { border-radius: 0; box-shadow: none; border: 1px solid var(--thin); }
+.text .kg-toggle-card-icon { margin: 0; margin-inline-start: 1rem; }
+.text .kg-toggle-heading svg { color: var(--rubric); }
 .text .kg-toggle-card h4.kg-toggle-heading-text { font-size: 1.15em; line-height: 1.6; letter-spacing: 0; }
 .text .kg-toggle-card .kg-toggle-content :is(p, ol, ul) { font-size: 1.0625rem; line-height: 1.8; }
-.text .kg-bookmark-container { border-radius: 0; box-shadow: none; border: 1px solid var(--thin); color: var(--ink); text-decoration: none; }
+.text .kg-bookmark-card a.kg-bookmark-container { background: none; border-radius: 0; box-shadow: none; border: 1px solid var(--thin); color: var(--ink); text-decoration: none; }
 .text .kg-bookmark-title { font-size: 1.0625rem; line-height: 1.6; }
 .text .kg-bookmark-description { font-size: .9375rem; line-height: 1.65; max-height: 3.3em; }
 .text .kg-bookmark-thumbnail img { border-radius: 0; }
