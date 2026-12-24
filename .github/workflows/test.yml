@@ -46,7 +46,7 @@ jobs:
         if: always()
         run: tail -n 40 /var/log/apache2/site.log /srv/site/administrator/logs/*.php || true
       - name: Keep the pictures
-        if: always() && (matrix.shots || failure())
+        if: always() && github.ref_name != 'main' && (matrix.shots || failure())
         run: |
           cp /var/log/apache2/site.log /tmp/shots/web.txt
           cd /tmp/shots && git init -q -b pictures && git add -A && git -c user.name=ArabyHost -c user.email=support@arabyhost.com commit -q -m "Pictures of the last run"

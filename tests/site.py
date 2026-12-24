@@ -103,9 +103,18 @@ bad = everything()
 check("the site is damaged", good != bad and "Ø¯Ù„ÙŠÙ„" in bad["j_content"], bad["j_content"][:300])
 php = sql("SELECT params FROM j_modules WHERE id = 203")
 
+def first_rows(page, name):
+    """The top of the list, for the readme."""
+    page.locator(".ahtr-found").scroll_into_view_if_needed()
+    page.evaluate("window.scrollTo(0, 0)")
+    whole = page.locator(".ahtr-found").bounding_box()
+    last = page.locator(".ahtr-found tbody tr").nth(5).bounding_box()
+    page.screenshot(path=SHOTS / name, full_page=True, clip={"x": whole["x"], "y": whole["y"], "width": whole["width"], "height": last["y"] + last["height"] - whole["y"]})
+
+
 with sync_playwright() as p:
     browser = p.chromium.launch()
-    page = browser.new_page(viewport={"width": 1280, "height": 900})
+    page = browser.new_page(viewport={"width": 1280, "height": 900}, device_scale_factor=2)
     errors = []
     page.on("pageerror", lambda e: errors.append(str(e)))
     page.on("dialog", lambda d: d.accept())
@@ -135,6 +144,7 @@ with sync_playwright() as p:
     check("before and after side by side", "Ø¯Ù„ÙŠÙ„" in listed and "دليل اختيار العود الأول" in listed, listed)
     check("the certain ones are chosen", page.locator("[data-item]:checked").count() == 13, page.locator("[data-item]:checked").count())
     page.screenshot(path=SHOTS / "2-found.png", full_page=True)
+    first_rows(page, "6-found.png")
 
     # one text at a time
     page.evaluate("document.querySelectorAll('[data-item]').forEach(box => { box.checked = false })")
@@ -215,7 +225,7 @@ with sync_playwright() as p:
         + read_as(quoted("قسم الآلات "), "latin1") + ", i), CONCAT('m', i), '', '{}', '', '', '{}', '{}', '{}', NOW(), NOW(), '*' FROM n")
     make_arabic(page, 1)
     page.goto(SITE + "/administrator/index.php?option=com_login&task=logout")
-    page = browser.new_page(viewport={"width": 1280, "height": 900})
+    page = browser.new_page(viewport={"width": 1280, "height": 900}, device_scale_factor=2)
     page.on("pageerror", lambda e: errors.append(str(e)))
     page.on("dialog", lambda d: d.accept())
     page.goto(SITE + "/administrator/")
@@ -238,6 +248,11 @@ with sync_playwright() as p:
     page.click("[data-do=repair]")
     page.wait_for_function("!document.querySelector('[data-do=scan]').disabled", timeout=120000)
     check("all 900 are repaired", sql("SELECT COUNT(*) FROM j_tags WHERE title LIKE 'قسم الآلات %'") == "900", page.locator(".ahtr-state").inner_text())
+    sql("DELETE FROM j_tags WHERE id > 50")
+    damage()
+    page.click("[data-do=scan]")
+    state()
+    first_rows(page, "7-found-ar.png")
     check("no error in the browser", errors == [], errors)
     browser.close()
 
