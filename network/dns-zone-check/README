@@ -11,5 +11,4 @@ and asks no DNS server.
   dig @ns1.example.com example.com AXFR | dns-zone-check -
 
 The command ends with 1 when it finds an error, so it can stand in front
-of "rndc reload" in a script. A zone to try it on is in the
-documentation directory of the package.
+of "rndc reload" in a script.
