@@ -228,11 +228,11 @@ with sync_playwright() as p:
     check("no error in the browser", errors == [], errors)
     browser.close()
 
-noise = [line for line in pathlib.Path("/tmp/web.log").read_text().splitlines() if "textrepair" in line.lower() and any(word in line for word in ("Warning", "Notice", "Deprecated", "Fatal"))]
+noise = [line for line in pathlib.Path("/var/log/apache2/site.log").read_text().splitlines() if "textrepair" in line.lower() and any(word in line for word in ("Warning", "Notice", "Deprecated", "Fatal"))]
 check("no warning from PHP", noise == [], noise[:5])
 number = sql("SELECT extension_id FROM j_extensions WHERE element = 'com_arabyhosttextrepair'")
-gone = subprocess.run(["php", "cli/joomla.php", "extension:remove", number, "-n"], cwd="/tmp/site", capture_output=True, text=True, input="yes\n")
-check("it leaves nothing behind", sql("SHOW TABLES LIKE '%textrepair%'") == "" and not pathlib.Path("/tmp/site/media/com_arabyhosttextrepair").exists(), gone.stdout + gone.stderr)
+gone = subprocess.run(["php", "cli/joomla.php", "extension:remove", number, "-n"], cwd="/srv/site", capture_output=True, text=True, input="yes\n")
+check("it leaves nothing behind", sql("SHOW TABLES LIKE '%textrepair%'") == "" and not pathlib.Path("/srv/site/media/com_arabyhosttextrepair").exists(), gone.stdout + gone.stderr)
 
 print(f"{len(failed)} failed" if failed else "all passed")
 raise SystemExit(1 if failed else 0)
