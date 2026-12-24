@@ -53,9 +53,9 @@ apps:
     command: bin/cpanel_exporter
     plugs: [network, network-bind]
   check:
-    command: bin/cpanel_exporter --config.check --config.file=$SNAP_COMMON/cpanel_exporter.yml
+    command: bin/cpanel_exporter --config.check --config.file $SNAP_COMMON/cpanel_exporter.yml
   server:
-    command: bin/cpanel_exporter --config.file=$SNAP_COMMON/cpanel_exporter.yml
+    command: bin/cpanel_exporter --config.file $SNAP_COMMON/cpanel_exporter.yml
     daemon: simple
     install-mode: disable
     restart-condition: on-failure
