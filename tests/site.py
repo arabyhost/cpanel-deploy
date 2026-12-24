@@ -1,7 +1,7 @@
 """Opens both sites in a browser and checks what a reader sees: python tests/site.py [folder for pictures]"""
 import re, sys
 from playwright.sync_api import sync_playwright
-from local import PUBLIC, SITES
+from local import PUBLIC, SITES, call
 
 shots = sys.argv[1] if len(sys.argv) > 1 else None
 passed, failed = 0, []
@@ -15,11 +15,13 @@ def check(what, ok, seen=''):
 
 def answer(route):
     """The pages carry their public address; the answers come from this machine"""
-    url = route.request.url
-    lang = 'en' if url.startswith(PUBLIC + '/en') else 'ar'
-    local = url.replace('https://arabyhost.com', f'http://127.0.0.1:{SITES[lang][0]}', 1)
-    try: route.fulfill(response=route.fetch(url=local, headers={**route.request.headers, 'x-forwarded-proto': 'https', 'host': 'arabyhost.com'}, max_redirects=0))
-    except Exception as e: print('     ', url, str(e)[:120]); route.abort()
+    r = route.request
+    lang = 'en' if r.url.startswith(PUBLIC + '/en') else 'ar'
+    keep = {k: v for k, v in r.headers.items() if k in ('cookie', 'content-type', 'accept', 'accept-language')}
+    try:
+        status, headers, body = call(lang, r.method, r.url[len(PUBLIC) + len(SITES[lang][1]):] or '/', r.post_data_buffer, keep)
+        route.fulfill(status=status, headers={k.lower(): v for k, v in headers.items() if k.lower() not in ('content-length', 'connection', 'transfer-encoding', 'content-encoding')}, body=body)
+    except Exception as e: print('     ', r.url, str(e)[:160]); route.abort()
 
 
 with sync_playwright() as p:
