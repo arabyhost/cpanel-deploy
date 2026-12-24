@@ -1,0 +1,61 @@
+name: Tests
+
+on:
+  pull_request:
+  push:
+    branches: [airflow-provider]
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  airflow:
+    name: Airflow ${{ matrix.airflow }}, Python ${{ matrix.python }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { airflow: '2.10.5', python: '3.10' }
+          - { airflow: '2.11.2', python: '3.12' }
+          - { airflow: '3.0.6', python: '3.11' }
+          - { airflow: '3.1.8', python: '3.12' }
+          - { airflow: '3.4.1', python: '3.13' }
+    env:
+      AIRFLOW_HOME: /tmp/airflow
+      AIRFLOW__CORE__LOAD_EXAMPLES: 'False'
+      AIRFLOW__CORE__TEST_CONNECTION: Enabled
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install Airflow with its own list of versions, then the provider
+        run: |
+          pip install "apache-airflow==${{ matrix.airflow }}" pytest \
+            --constraint "https://raw.githubusercontent.com/apache/airflow/constraints-${{ matrix.airflow }}/constraints-${{ matrix.python }}.txt"
+          pip install .
+      - run: airflow db migrate
+      - run: airflow providers list -o plain | grep airflow-provider-cpanel-deploy
+      - run: pytest -v
+
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install build twine ruff
+          ruff check .
+          python -m build
+          twine check --strict dist/*
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
