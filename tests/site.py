@@ -31,6 +31,8 @@ def make_arabic(page, client):
     page.locator("input[type=radio][name=cid][value='ar-AA']").check()
     page.evaluate("Joomla.submitbutton('installed.setDefault')")
     page.wait_for_selector("joomla-alert")
+    print("language", client, page.locator("joomla-alert").first.inner_text().replace("\n", " "), sql("SELECT params FROM j_extensions WHERE element = 'com_languages'"))
+    print(subprocess.run("ls -d /srv/site/language/* /srv/site/administrator/language/*; ls /srv/site/language/ar-AA | head -5; ls -la /srv/site/administrator/cache", shell=True, capture_output=True, text=True).stdout)
 
 
 def quoted(text):

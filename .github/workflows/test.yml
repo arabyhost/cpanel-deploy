@@ -40,7 +40,8 @@ jobs:
           pip install --quiet playwright
           python -m playwright install --with-deps chromium > /dev/null
           set -o pipefail
-          python tests/site.py 2>&1 | tee /tmp/shots/report.txt
+          echo "run ${{ github.run_number }}" > /tmp/shots/report.txt
+          python tests/site.py 2>&1 | tee -a /tmp/shots/report.txt
       - name: What Joomla wrote
         if: always()
         run: tail -n 40 /var/log/apache2/site.log /srv/site/administrator/logs/*.php || true
