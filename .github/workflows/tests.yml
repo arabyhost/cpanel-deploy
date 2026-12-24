@@ -1,0 +1,24 @@
+name: Tests
+
+on:
+  push:
+    branches: [n8n-node]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 'lts/*'
+          cache: npm
+      - run: npm ci
+      - name: n8n's own rules
+        run: npm run lint
+      - run: npm run build
+      - run: node --test test/*.test.js

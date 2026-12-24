@@ -1,0 +1,66 @@
+{
+	"name": "n8n-nodes-arabyhost",
+	"version": "1.0.0",
+	"description": "n8n nodes for ArabyHost: search, register, renew and transfer domains, change nameservers and DNS records, and start a workflow before a domain expires.",
+	"license": "MIT",
+	"homepage": "https://arabyhost.com/en/domain-reseller/docs/",
+	"keywords": [
+		"n8n-community-node-package",
+		"n8n",
+		"arabyhost",
+		"domains",
+		"domain-registration",
+		"domain-reseller",
+		"dns",
+		"nameservers",
+		"renewals",
+		"registrar"
+	],
+	"author": {
+		"name": "ArabyHost",
+		"email": "support@arabyhost.com",
+		"url": "https://arabyhost.com/en/"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/arabyhost/n8n-nodes-arabyhost.git"
+	},
+	"bugs": {
+		"url": "https://github.com/arabyhost/n8n-nodes-arabyhost/issues",
+		"email": "support@arabyhost.com"
+	},
+	"scripts": {
+		"build": "n8n-node build",
+		"build:watch": "tsc --watch",
+		"dev": "n8n-node dev",
+		"lint": "n8n-node lint",
+		"lint:fix": "n8n-node lint --fix",
+		"release": "n8n-node release",
+		"prepublishOnly": "n8n-node prerelease",
+		"test": "n8n-node build && node --test test/*.test.js"
+	},
+	"files": [
+		"dist"
+	],
+	"n8n": {
+		"n8nNodesApiVersion": 1,
+		"strict": true,
+		"credentials": [
+			"dist/credentials/ArabyHostDomainApi.credentials.js"
+		],
+		"nodes": [
+			"dist/nodes/ArabyHost/ArabyHost.node.js",
+			"dist/nodes/ArabyHostTrigger/ArabyHostTrigger.node.js"
+		]
+	},
+	"devDependencies": {
+		"@n8n/node-cli": "^1.4.3",
+		"eslint": "9.39.4",
+		"prettier": "3.8.3",
+		"release-it": "20.2.0",
+		"typescript": "5.9.3"
+	},
+	"peerDependencies": {
+		"n8n-workflow": "*"
+	}
+}
