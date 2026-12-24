@@ -1,0 +1,38 @@
+Unable to find image 'ghost:6' locally
+6: Pulling from library/ghost
+a76610da9493: Pulling fs layer
+2953dfdff340: Pulling fs layer
+3a21b1da1e87: Pulling fs layer
+9fb583cfce91: Pulling fs layer
+08f88a020ab2: Pulling fs layer
+59df16e25ba1: Pulling fs layer
+40bc9edb3067: Pulling fs layer
+df09690714e3: Pulling fs layer
+4f533ded4139: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+4f4fb700ef54: Already exists
+a76610da9493: Download complete
+2953dfdff340: Download complete
+08f88a020ab2: Download complete
+59df16e25ba1: Download complete
+9fb583cfce91: Download complete
+e7dbe53dbb84: Download complete
+4f533ded4139: Download complete
+3a773d36f741: Download complete
+3a21b1da1e87: Download complete
+40bc9edb3067: Download complete
+df09690714e3: Download complete
+a76610da9493: Pull complete
+4f533ded4139: Pull complete
+9fb583cfce91: Pull complete
+3a21b1da1e87: Pull complete
+08f88a020ab2: Pull complete
+59df16e25ba1: Pull complete
+40bc9edb3067: Pull complete
+4f4fb700ef54: Pull complete
+2953dfdff340: Pull complete
+df09690714e3: Pull complete
+Digest: sha256:dcde808eec117c9780bd6eb50152016088e78d02e113fbf5d5b75075b76e2555
+Status: Downloaded newer image for ghost:6
+ar ready: 11 posts and pages, 9 pictures, 13 settings
+en ready: 11 posts and pages, 9 pictures, 13 settings

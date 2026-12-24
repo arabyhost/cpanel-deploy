@@ -1,0 +1,157 @@
+ok   ar: the home page answers
+ok   ar: the direction is rtl
+ok   ar: one opening and a list
+ok   ar: the opening is not repeated in the list
+ok   ar: one first heading
+ok   ar: the colophon narrows
+ok   ar: the current menu entry is marked
+ok   ar 1366: margin answers and fits
+ok   ar 1366: margin has one first heading and no script error
+ok   ar: the notes stand in the margin
+ok   ar: a blue card stays in the text
+ok   ar 390: margin answers and fits
+ok   ar 390: margin has one first heading and no script error
+ok   ar: on a phone the note is under its line
+ok   ar 1366: catchword answers and fits
+ok   ar 1366: catchword has one first heading and no script error
+ok   ar: the catchword leads to the next post
+ok   ar: the Hijri date is there
+ok   ar: one kind of digits
+ok   ar 390: catchword answers and fits
+ok   ar 390: catchword has one first heading and no script error
+ok   ar 1366: cards answers and fits
+ok   ar 1366: cards has one first heading and no script error
+ok   ar 390: cards answers and fits
+ok   ar 390: cards has one first heading and no script error
+ok   ar 1366: members answers and fits
+ok   ar 1366: members has one first heading and no script error
+ok   ar: a visitor sees the gate and not the rest
+ok   ar 390: members answers and fits
+ok   ar 390: members has one first heading and no script error
+ok   ar 1366: ruling answers and fits
+ok   ar 1366: ruling has one first heading and no script error
+ok   ar 390: ruling answers and fits
+ok   ar 390: ruling has one first heading and no script error
+ok   ar 1366: plain answers and fits
+ok   ar 1366: plain has one first heading and no script error
+ok   ar 390: plain answers and fits
+ok   ar 390: plain has one first heading and no script error
+ok   ar 1366: about answers and fits
+ok   ar 1366: about has one first heading and no script error
+ok   ar 390: about answers and fits
+ok   ar 390: about has one first heading and no script error
+ok   ar 1366: tag answers and fits
+ok   ar 1366: tag has one first heading and no script error
+ok   ar 390: tag answers and fits
+ok   ar 390: tag has one first heading and no script error
+ok   ar 1366: author answers and fits
+ok   ar 1366: author has one first heading and no script error
+ok   ar 390: author answers and fits
+ok   ar 390: author has one first heading and no script error
+ok   ar 1366: second answers and fits
+ok   ar 1366: second has one first heading and no script error
+ok   ar 390: second answers and fits
+ok   ar 390: second has one first heading and no script error
+ok   ar 1366: missing answers and fits
+ok   ar 1366: missing has one first heading and no script error
+ok   ar 390: missing answers and fits
+ok   ar 390: missing has one first heading and no script error
+ok   ar 390: the home page fits
+ok   ar 390: the menu starts folded
+ok   ar 390: the menu opens
+ok   ar 390: buttons are large enough to press
+ok   en: the home page answers
+ok   en: the direction is ltr
+ok   en: one opening and a list
+ok   en: the opening is not repeated in the list
+ok   en: one first heading
+ok   en: the colophon narrows
+ok   en: the current menu entry is marked
+ok   en 1366: margin answers and fits
+ok   en 1366: margin has one first heading and no script error
+ok   en: the notes stand in the margin
+ok   en: a blue card stays in the text
+ok   en 390: margin answers and fits
+ok   en 390: margin has one first heading and no script error
+ok   en: on a phone the note is under its line
+ok   en 1366: catchword answers and fits
+ok   en 1366: catchword has one first heading and no script error
+ok   en: the catchword leads to the next post
+ok   en: the Hijri date is not there
+ok   en: one kind of digits
+ok   en 390: catchword answers and fits
+ok   en 390: catchword has one first heading and no script error
+ok   en 1366: cards answers and fits
+ok   en 1366: cards has one first heading and no script error
+ok   en 390: cards answers and fits
+ok   en 390: cards has one first heading and no script error
+ok   en 1366: members answers and fits
+ok   en 1366: members has one first heading and no script error
+ok   en: a visitor sees the gate and not the rest
+ok   en 390: members answers and fits
+ok   en 390: members has one first heading and no script error
+ok   en 1366: ruling answers and fits
+ok   en 1366: ruling has one first heading and no script error
+ok   en 390: ruling answers and fits
+ok   en 390: ruling has one first heading and no script error
+ok   en 1366: plain answers and fits
+ok   en 1366: plain has one first heading and no script error
+ok   en 390: plain answers and fits
+ok   en 390: plain has one first heading and no script error
+ok   en 1366: about answers and fits
+ok   en 1366: about has one first heading and no script error
+ok   en 390: about answers and fits
+ok   en 390: about has one first heading and no script error
+ok   en 1366: tag answers and fits
+ok   en 1366: tag has one first heading and no script error
+ok   en 390: tag answers and fits
+ok   en 390: tag has one first heading and no script error
+ok   en 1366: author answers and fits
+ok   en 1366: author has one first heading and no script error
+ok   en 390: author answers and fits
+ok   en 390: author has one first heading and no script error
+ok   en 1366: second answers and fits
+ok   en 1366: second has one first heading and no script error
+ok   en 390: second answers and fits
+ok   en 390: second has one first heading and no script error
+ok   en 1366: missing answers and fits
+ok   en 1366: missing has one first heading and no script error
+ok   en 390: missing answers and fits
+ok   en 390: missing has one first heading and no script error
+ok   en 390: the home page fits
+ok   en 390: the menu starts folded
+ok   en 390: the menu opens
+ok   en 390: buttons are large enough to press
+ok   contrast of / in the light
+ok   contrast of / in the dark
+ok   contrast of /margin/ in the light
+ok   contrast of /margin/ in the dark
+ok   contrast of /cards/ in the light
+ok   contrast of /cards/ in the dark
+ok   Tab: the first stop leads to the text
+ok   Tab: every stop has a ring
+ok   firefox ar 1366: / answers, fits and has its typefaces
+ok   firefox ar 390: / answers, fits and has its typefaces
+ok   firefox ar 1366: /margin/ answers, fits and has its typefaces
+ok   firefox ar 390: /margin/ answers, fits and has its typefaces
+ok   firefox ar 1366: /cards/ answers, fits and has its typefaces
+ok   firefox ar 390: /cards/ answers, fits and has its typefaces
+ok   firefox en 1366: / answers, fits and has its typefaces
+ok   firefox en 390: / answers, fits and has its typefaces
+ok   firefox en 1366: /margin/ answers, fits and has its typefaces
+ok   firefox en 390: /margin/ answers, fits and has its typefaces
+ok   firefox en 1366: /cards/ answers, fits and has its typefaces
+ok   firefox en 390: /cards/ answers, fits and has its typefaces
+ok   webkit ar 1366: / answers, fits and has its typefaces
+ok   webkit ar 390: / answers, fits and has its typefaces
+ok   webkit ar 1366: /margin/ answers, fits and has its typefaces
+ok   webkit ar 390: /margin/ answers, fits and has its typefaces
+ok   webkit ar 1366: /cards/ answers, fits and has its typefaces
+ok   webkit ar 390: /cards/ answers, fits and has its typefaces
+ok   webkit en 1366: / answers, fits and has its typefaces
+ok   webkit en 390: / answers, fits and has its typefaces
+ok   webkit en 1366: /margin/ answers, fits and has its typefaces
+ok   webkit en 390: /margin/ answers, fits and has its typefaces
+ok   webkit en 1366: /cards/ answers, fits and has its typefaces
+ok   webkit en 390: /cards/ answers, fits and has its typefaces
+all passed (156)

@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scheme-light ink-lapis">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>بطاقات المحرر في مكان واحد</title>
+
+    <link rel="preload" href="/demo/ghost-warraq/assets/fonts/amiri-arabic-700.woff2?v=x3XZ-MOnzw0MK7Uk" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/demo/ghost-warraq/assets/fonts/noto-naskh-arabic.woff2?v=KhDTPh9xKasrbsdm" as="font" type="font/woff2" crossorigin>
+    <style>
+        @font-face { font-family: "Warraq Title"; font-weight: 700; font-display: swap; src: url("/demo/ghost-warraq/assets/fonts/amiri-arabic-700.woff2?v=x3XZ-MOnzw0MK7Uk") format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF; }
+        @font-face { font-family: "Warraq Text"; font-weight: 400 700; font-display: swap; src: url("/demo/ghost-warraq/assets/fonts/noto-naskh-arabic.woff2?v=KhDTPh9xKasrbsdm") format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF; }
+        @font-face { font-family: "Warraq Latin"; font-weight: 200 800; font-display: swap; src: url("/demo/ghost-warraq/assets/fonts/newsreader-latin.woff2?v=YpgTIdmjzHphpzeS") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-200B, U+2010-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215; }
+        @font-face { font-family: "Warraq Latin"; font-weight: 200 800; font-style: italic; font-display: swap; src: url("/demo/ghost-warraq/assets/fonts/newsreader-latin-italic.woff2?v=SLyIYbmyypMAdHyt") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-200B, U+2010-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215; }
+        @font-face { font-family: "Warraq Latin"; font-weight: 200 800; font-display: swap; src: url("/demo/ghost-warraq/assets/fonts/newsreader-latin-ext.woff2?v=rG-p7VMyePTI_Trk") format("woff2"); unicode-range: U+0100-0130, U+0132-0151, U+0154-02BA, U+1E00-1E9F, U+1EF2-1EFF, U+20A0-20AB, U+20AD-20C0, U+2113; }
+    </style>
+    <link rel="stylesheet" href="/demo/ghost-warraq/assets/css/screen.css?v=0B8qlYMeqY6Uujwx">
+
+    <script>document.documentElement.classList.add('js');</script>
+
+    <meta name="description" content="صورة ومعرض وجدول واقتباس وزر وبطاقة رابط، حتى ترى شكلها قبل التركيب.">
+    <link rel="canonical" href="https://arabyhost.com/demo/ghost-warraq/cards/">
+    <link rel="alternate" type="text/markdown" href="https://arabyhost.com/demo/ghost-warraq/cards.md">
+    <meta name="robots" content="max-image-preview:large">
+    <meta name="referrer" content="no-referrer-when-downgrade">
+    
+    <meta property="og:site_name" content="ورّاق">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="بطاقات المحرر في مكان واحد">
+    <meta property="og:description" content="صورة ومعرض وجدول واقتباس وزر وبطاقة رابط، حتى ترى شكلها قبل التركيب.">
+    <meta property="og:url" content="https://arabyhost.com/demo/ghost-warraq/cards/">
+    <meta property="og:image" content="https://arabyhost.com/demo/ghost-warraq/content/images/2026/12/hunt.jpg">
+    <meta property="article:published_time" content="2026-11-20T09:00:00.000Z">
+    <meta property="article:modified_time" content="2026-12-24T22:34:05.000Z">
+    <meta property="article:tag" content="القالب">
+    
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="بطاقات المحرر في مكان واحد">
+    <meta name="twitter:description" content="صورة ومعرض وجدول واقتباس وزر وبطاقة رابط، حتى ترى شكلها قبل التركيب.">
+    <meta name="twitter:url" content="https://arabyhost.com/demo/ghost-warraq/cards/">
+    <meta name="twitter:image" content="https://arabyhost.com/demo/ghost-warraq/content/images/2026/12/hunt.jpg">
+    <meta name="twitter:label1" content="Written by">
+    <meta name="twitter:data1" content="فريق ورّاق">
+    <meta name="twitter:label2" content="Filed under">
+    <meta name="twitter:data2" content="القالب">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="774">
+    
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "publisher": {
+        "@type": "Organization",
+        "name": "ورّاق",
+        "url": "https://arabyhost.com/demo/ghost-warraq/",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://arabyhost.com/demo/ghost-warraq/favicon.ico"
+        }
+    },
+    "author": {
+        "@type": "Person",
+        "name": "فريق ورّاق",
+        "url": "https://arabyhost.com/demo/ghost-warraq/author/warraq/",
+        "sameAs": []
+    },
+    "headline": "بطاقات المحرر في مكان واحد",
+    "url": "https://arabyhost.com/demo/ghost-warraq/cards/",
+    "datePublished": "2026-11-20T09:00:00.000Z",
+    "dateModified": "2026-12-24T22:34:05.000Z",
+    "image": {
+        "@type": "ImageObject",
+        "url": "https://arabyhost.com/demo/ghost-warraq/content/images/2026/12/hunt.jpg",
+        "width": 1200,
+        "height": 774
+    },
+    "keywords": "القالب",
+    "description": "صورة ومعرض وجدول واقتباس وزر وبطاقة رابط، حتى ترى شكلها قبل التركيب.",
+    "mainEntityOfPage": "https://arabyhost.com/demo/ghost-warraq/cards/"
+}
+    </script>
+
+    <meta name="generator" content="Ghost 6.85">
+    <link rel="alternate" type="application/rss+xml" title="ورّاق" href="https://arabyhost.com/demo/ghost-warraq/rss/">
+    <script defer src="https://cdn.jsdelivr.net/ghost/portal@~2.72/umd/portal.min.js" data-i18n="true" data-ghost="https://arabyhost.com/demo/ghost-warraq/" data-key="09d15df7e2e96c7924077f3a06" data-api="https://arabyhost.com/demo/ghost-warraq/ghost/api/content/" data-locale="ar" crossorigin="anonymous"></script><style id="gh-members-styles">.gh-post-upgrade-cta-content,
+.gh-post-upgrade-cta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    text-align: center;
+    width: 100%;
+    color: #ffffff;
+    font-size: 16px;
+}
+
+.gh-post-upgrade-cta-content {
+    border-radius: 8px;
+    padding: 40px 4vw;
+}
+
+.gh-post-upgrade-cta h2 {
+    color: #ffffff;
+    font-size: 28px;
+    letter-spacing: -0.2px;
+    margin: 0;
+    padding: 0;
+}
+
+.gh-post-upgrade-cta p {
+    margin: 20px 0 0;
+    padding: 0;
+}
+
+.gh-post-upgrade-cta small {
+    font-size: 16px;
+    letter-spacing: -0.2px;
+}
+
+.gh-post-upgrade-cta a {
+    color: #ffffff;
+    cursor: pointer;
+    font-weight: 500;
+    box-shadow: none;
+    text-decoration: underline;
+}
+
+.gh-post-upgrade-cta a:hover {
+    color: #ffffff;
+    opacity: 0.8;
+    box-shadow: none;
+    text-decoration: underline;
+}
+
+.gh-post-upgrade-cta a.gh-btn {
+    display: block;
+    background: #ffffff;
+    text-decoration: none;
+    margin: 28px 0 0;
+    padding: 8px 18px;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.gh-post-upgrade-cta a.gh-btn:hover {
+    opacity: 0.92;
+}</style>
+    <script defer src="https://cdn.jsdelivr.net/ghost/sodo-search@~1.9/umd/sodo-search.min.js" data-key="09d15df7e2e96c7924077f3a06" data-styles="https://cdn.jsdelivr.net/ghost/sodo-search@~1.9/umd/main.css" data-sodo-search="https://arabyhost.com/demo/ghost-warraq/" data-locale="ar" crossorigin="anonymous"></script>
+    
+    <link href="https://arabyhost.com/demo/ghost-warraq/webmentions/receive/" rel="webmention">
+    <script defer src="/demo/ghost-warraq/public/cards.min.js?v=mLGdiz8Ij-Hk3ydN"></script>
+    <link rel="stylesheet" type="text/css" href="/demo/ghost-warraq/public/cards.min.css?v=cxfuODurji2bBYMs">
+    <script defer src="/demo/ghost-warraq/public/comment-counts.min.js?v=oFYkaGLdiMqB8VN9" data-ghost-comments-counts-api="https://arabyhost.com/demo/ghost-warraq/members/api/comments/counts/"></script>
+    <script defer src="/demo/ghost-warraq/public/member-attribution.min.js?v=AKG4hWena9j3yX3I"></script><style>:root {--ghost-accent-color:#234d8c;}</style>
+</head>
+<body class="post-template tag-theme has-margin-notes">
+    <a class="skip" href="#text">انتقل إلى النص</a>
+
+    <header class="top">
+    <a class="name" href="https://arabyhost.com/demo/ghost-warraq">ورّاق</a>
+
+    <div class="tools">
+        <button class="tool" type="button" data-ghost-search aria-label="بحث"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+</button>
+                <a class="quiet" href="#/portal/signin" data-portal="signin">دخول</a>
+                <a class="button" href="#/portal/signup" data-portal="signup">اشترك</a>
+        <button class="tool fold" type="button" aria-expanded="false" aria-controls="menu" aria-label="القائمة"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+</button>
+    </div>
+
+    <nav class="menu" id="menu" aria-label="القائمة الرئيسية">
+        <ul>
+        <li class="nav-lmqlt"><a href="https://arabyhost.com/demo/ghost-warraq/">المقالات</a></li>
+        <li class="nav-lsfh"><a href="https://arabyhost.com/demo/ghost-warraq/tag/page/">الصفحة</a></li>
+        <li class="nav-ldwt"><a href="https://arabyhost.com/demo/ghost-warraq/tag/tools/">الأدوات</a></li>
+        <li class="nav-n-lqlb"><a href="https://arabyhost.com/demo/ghost-warraq/about/">عن القالب</a></li>
+        <li class="nav-english"><a href="https://arabyhost.com/demo/ghost-warraq/en/">English</a></li>
+</ul>
+
+        <a class="menu-signin" href="#/portal/signin" data-portal="signin">دخول</a>
+    </nav>
+</header>
+
+    <main id="text">
+        <article class="folio post tag-theme">
+    <header class="heading">
+        <a class="topic" href="https://arabyhost.com/demo/ghost-warraq/tag/theme/">القالب</a>
+        <h1>بطاقات المحرر في مكان واحد</h1>
+        <p class="lead">صورة ومعرض وجدول واقتباس وزر وبطاقة رابط، حتى ترى شكلها قبل التركيب.</p>
+        <p class="when">
+            <span class="by"><a href="/demo/ghost-warraq/author/warraq/">فريق ورّاق</a></span>
+            <time class="digits" datetime="2026-11-20">٢٠ نوفمبر ٢٠٢٦</time>
+<span class="hijri" data-hijri="2026-11-20" hidden></span>
+            <span class="digits">قراءة في دقيقة</span>
+        </p>
+        <figure class="feature">
+    <img src="/demo/ghost-warraq/content/images/size/w960/2026/12/hunt.jpg" srcset="/demo/ghost-warraq/content/images/size/w640/format/webp/2026/12/hunt.jpg 640w, /demo/ghost-warraq/content/images/size/w960/format/webp/2026/12/hunt.jpg 960w, /demo/ghost-warraq/content/images/size/w1280/format/webp/2026/12/hunt.jpg 1280w" sizes="(max-width: 48rem) 100vw, 46rem" alt="بطاقات المحرر في مكان واحد" fetchpriority="high">
+    <figcaption>غلاف كتاب مطلي، إيران، 1860م. متحف المتروبوليتان، ملك عام</figcaption>
+</figure>
+    </header>
+
+    <div class="text">
+        <p>هذا المقال للتجربة. فيه أمثلة مما تضعه في محرر Ghost، بالعربية ومن اليمين إلى اليسار، حتى ترى شكله قبل أن تركّب القالب.</p><h2 id="%D8%A7%D9%84%D8%B5%D9%88%D8%B1">الصور</h2><figure class="kg-card kg-image-card kg-card-hascaption"><img src="https://arabyhost.com/demo/ghost-warraq/content/images/2026/12/red.jpg" class="kg-image" alt="مقلمة حمراء مطلية" loading="lazy" width="1280" height="848" srcset="https://arabyhost.com/demo/ghost-warraq/content/images/size/w600/2026/12/red.jpg 600w, https://arabyhost.com/demo/ghost-warraq/content/images/size/w1000/2026/12/red.jpg 1000w, https://arabyhost.com/demo/ghost-warraq/content/images/2026/12/red.jpg 1280w" sizes="(min-width: 720px) 720px"><figcaption>صورة بعرض النص</figcaption></figure><figure class="kg-card kg-image-card kg-width-wide kg-card-hascaption"><img src="https://arabyhost.com/demo/ghost-warraq/content/images/2026/12/pen.jpg" class="kg-image" alt="مقلمة برتقالية عليها طيور" loading="lazy" width="1280" height="962" srcset="https://arabyhost.com/demo/ghost-warraq/content/images/size/w600/2026/12/pen.jpg 600w, https://arabyhost.com/demo/ghost-warraq/content/images/size/w1000/2026/12/pen.jpg 1000w, https://arabyhost.com/demo/ghost-warraq/content/images/2026/12/pen.jpg 1280w" sizes="(min-width: 1200px) 1200px"><figcaption>صورة أعرض من النص</figcaption></figure><figure class="kg-card kg-gallery-card kg-width-wide"><div class="kg-gallery-container"><div class="kg-gallery-row"><div class="kg-gallery-image"><img src="https://arabyhost.com/demo/ghost-warraq/content/images/2026/12/zodiac.jpg" width="1200" height="1200" loading="lazy" alt="محبرة نحاسية" srcset="https://arabyhost.com/demo/ghost-warraq/content/images/size/w600/2026/12/zodiac.jpg 600w, https://arabyhost.com/demo/ghost-warraq/content/images/size/w1000/2026/12/zodiac.jpg 1000w, https://arabyhost.com/demo/ghost-warraq/content/images/2026/12/zodiac.jpg 1200w" sizes="(min-width: 720px) 720px"></div><div class="kg-gallery-image"><img src="https://arabyhost.com/demo/ghost-warraq/content/images/2026/12/inkwell.jpg" width="1260" height="1020" loading="lazy" alt="محبرة خزفية" srcset="https://arabyhost.com/demo/ghost-warraq/content/images/size/w600/2026/12/inkwell.jpg 600w, https://arabyhost.com/demo/ghost-warraq/content/images/size/w1000/2026/12/inkwell.jpg 1000w, https://arabyhost.com/demo/ghost-warraq/content/images/2026/12/inkwell.jpg 1260w" sizes="(min-width: 720px) 720px"></div><div class="kg-gallery-image"><img src="https://arabyhost.com/demo/ghost-warraq/content/images/2026/12/cover.jpg" width="750" height="1208" loading="lazy" alt="غلاف جلدي" srcset="https://arabyhost.com/demo/ghost-warraq/content/images/size/w600/2026/12/cover.jpg 600w, https://arabyhost.com/demo/ghost-warraq/content/images/2026/12/cover.jpg 750w" sizes="(min-width: 720px) 720px"></div></div></div></figure><h2 id="%D8%A7%D9%84%D9%82%D9%88%D8%A7%D8%A6%D9%85-%D9%88%D8%A7%D9%84%D8%A7%D9%82%D8%AA%D8%A8%D8%A7%D8%B3">القوائم والاقتباس</h2><ol><li>اختر الورق</li><li>سطّره بالمسطرة</li><li>اكتب النص بالأسود</li><li>ثم العناوين بالأحمر</li></ol><blockquote>من صنع كتابًا واحدًا بيده عرف لماذا كان الناس يوقفون الكتب كما يوقفون البيوت.</blockquote>
+<!--kg-card-begin: html-->
+<table><thead><tr><th>الأداة</th><th>ما تصنعه</th><th>أين تراها هنا</th></tr></thead><tbody><tr><td>المسطرة</td><td>السطور</td><td>الخطوط الفاصلة</td></tr><tr><td>القلم</td><td>الحروف</td><td>العناوين</td></tr><tr><td>الحبر الأحمر</td><td>رؤوس الفصول</td><td>العناوين والحواشي</td></tr></tbody></table>
+<!--kg-card-end: html-->
+<h2 id="%D8%A7%D9%84%D8%A8%D8%B7%D8%A7%D9%82%D8%A7%D8%AA">البطاقات</h2><div class="kg-card kg-toggle-card" data-kg-toggle-state="close">
+            <div class="kg-toggle-heading">
+                <h4 class="kg-toggle-heading-text">هل يعمل القالب باللغة الإنجليزية؟</h4>
+                <button class="kg-toggle-card-icon" aria-label="Expand toggle to read content">
+                    <svg id="Regular" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                        <path class="cls-1" d="M23.25,7.311,12.53,18.03a.749.749,0,0,1-1.06,0L.75,7.311"></path>
+                    </svg>
+                </button>
+            </div>
+            <div class="kg-toggle-content">نعم. غيّر لغة الموقع من الإعدادات فتدور الصفحة كلها، ويتبدل الخط وارتفاع السطر معها.</div>
+        </div><div class="kg-card kg-button-card kg-align-center"><a href="https://github.com/arabyhost/ghost-warraq?ref=arabyhost.com" class="kg-btn kg-btn-accent">نزّل القالب</a></div><div class="kg-card kg-callout-card kg-callout-card-green"><div class="kg-callout-emoji">✅</div><div class="kg-callout-text">بطاقة تنبيه خضراء داخل النص.</div></div><figure class="kg-card kg-bookmark-card"><a class="kg-bookmark-container" href="https://www.metmuseum.org/art/collection/search/448906?ref=arabyhost.com"><div class="kg-bookmark-content"><div class="kg-bookmark-title">جلد كتاب من مصر أو الشام</div><div class="kg-bookmark-description">جلد من النصف الأول من القرن الرابع عشر الميلادي، بزخرفة نجمية ونقاط مذهبة.</div><div class="kg-bookmark-metadata"><span class="kg-bookmark-publisher">متحف المتروبوليتان</span></div></div></a></figure><pre><code class="language-css">[dir="rtl"] { --size: 1.1875rem; --line: 1.95; }</code></pre><hr><p>وما بعد الفاصل ثلاث نقاط حمراء، علامة قديمة لآخر الجملة أو آخر الفصل.</p>
+    </div>
+
+        <p class="topics">في: <a href="/demo/ghost-warraq/tag/theme/">القالب</a></p>
+
+                <aside class="writer">
+                    
+                    <p><a href="/demo/ghost-warraq/author/warraq/">فريق ورّاق</a> نكتب هنا عن صنعة الكتاب، ونجرّب كل ما يقدر عليه هذا القالب.</p>
+                </aside>
+
+        <a class="catchword" href="/demo/ghost-warraq/twoways/"><span>التالي</span> صفحة واحدة واتجاهان</a>
+</article>
+
+    <section class="folio comments" aria-label="التعليقات">
+        <script defer src="https://cdn.jsdelivr.net/ghost/comments-ui@~1.6/umd/comments-ui.min.js" data-locale="ar" data-ghost-comments="https://arabyhost.com/demo/ghost-warraq/" data-api="https://arabyhost.com/demo/ghost-warraq/ghost/api/content/" data-admin="https://arabyhost.com/demo/ghost-warraq/ghost/" data-key="09d15df7e2e96c7924077f3a06" data-title="null" data-count="true" data-post-id="6b2d9dddbb18f500016ed563" data-color-scheme="auto" data-avatar-saturation="60" data-accent-color="#234d8c" data-comments-enabled="all" data-publication="ورّاق" crossorigin="anonymous"></script>
+    </section>
+
+
+            <section class="folio book one-page related">
+                <h2 class="section">في باب «القالب» أيضًا</h2>
+                <article class="entry post tag-theme no-image">
+    <div class="entry-text">
+        <a class="topic" href="https://arabyhost.com/demo/ghost-warraq/tag/theme/">القالب</a>
+        <h2><a href="/demo/ghost-warraq/twoways/">صفحة واحدة واتجاهان</a></h2>
+        <p class="entry-excerpt">ملف تنسيق واحد للعربية والإنجليزية، من دون نسخة ثانية تحتاج إلى متابعة.</p>
+        <p class="when">
+            <time class="digits" datetime="2026-11-12">١٢ نوفمبر ٢٠٢٦</time>
+<span class="hijri" data-hijri="2026-11-12" hidden></span>
+            
+        </p>
+    </div>
+</article>
+
+            </section>
+
+
+    </main>
+
+    
+<section class="subscribe">
+    <h2>ورّاق</h2>
+    <p>مقال جديد كل أسبوع عن الورق والحبر وما بينهما.</p>
+    <form class="subscribe-form" data-members-form="subscribe">
+    <label class="heard" for="foot-email">بريدك الإلكتروني</label>
+    <input id="foot-email" type="email" name="email" placeholder="you@example.com" autocomplete="email" required data-members-email>
+    <button class="button" type="submit">اشترك</button>
+    <p class="form-note form-sent" role="status">افتح بريدك: أرسلنا إليك رابطًا لتأكيد الاشتراك.</p>
+    <p class="form-note form-failed" data-members-error role="alert"></p>
+</form>
+</section>
+
+    <footer class="end">
+    <p class="colophon">تمّت هذه الصفحة بعون الله، وهي من عمل ورّاق، قالب للمدونات العربية والإنجليزية، تضيق سطور خاتمته سطرًا بعد سطر كما كان النسّاخ يختمون كتبهم، ثم يضعون القلم.</p>
+    <nav class="end-menu" aria-label="قائمة أسفل الصفحة"><ul>
+        <li class="nav-n-lqlb"><a href="https://arabyhost.com/demo/ghost-warraq/about/">عن القالب</a></li>
+        <li class="nav-rby-hwst"><a href="https://arabyhost.com/">عربي هوست</a></li>
+</ul>
+</nav>
+    <p class="end-line">
+        <span class="digits">© ٢٠٢٦</span> ورّاق
+        <span aria-hidden="true">·</span>
+        <a href="https://ghost.org/" rel="noopener">منشور على Ghost</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://arabyhost.com/demo/ghost-warraq/rss/">الخلاصات</a>
+    </p>
+</footer>
+
+    <script src="/demo/ghost-warraq/assets/js/warraq.js?v=Sc2YuoaDSEivsJ3E" defer></script>
+    
+</body>
+</html>

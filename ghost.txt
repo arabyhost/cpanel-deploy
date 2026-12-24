@@ -1,0 +1,80 @@
+[1m[37mError Code: [39m[22m
+    [90mIMAGE_SIZE_URL[39m
+
+[90m----------------------------------------[39m
+
+[90mHTTPError: Request failed with status code 404 (Not Found): GET https://arabyhost.com/demo/ghost-warraq/favicon.ico
+    at /var/lib/ghost/versions/6.85.0/core/server/lib/image/image-size.js:250:13
+    at Request._onResponseBase (file:///var/lib/ghost/versions/6.85.0/node_modules/.pnpm/got@16.3.2/node_modules/got/dist/source/core/index.js:1372:31)
+    at Request._onResponse (file:///var/lib/ghost/versions/6.85.0/node_modules/.pnpm/got@16.3.2/node_modules/got/dist/source/core/index.js:1491:24)
+    at ClientRequest.<anonymous> (file:///var/lib/ghost/versions/6.85.0/node_modules/.pnpm/got@16.3.2/node_modules/got/dist/source/core/index.js:1516:23)
+    at Object.onceWrapper (node:events:634:26)
+    at ClientRequest.emit (node:events:531:35)
+    at HTTPParser.parserOnIncomingClient (node:_http_client:780:27)
+    at HTTPParser.parserOnHeadersComplete (node:_http_common:125:17)
+    at TLSSocket.socketOnData (node:_http_client:615:22)
+    at TLSSocket.emit (node:events:519:28)
+    at addChunk (node:internal/streams/readable:561:12)
+    at readableAddChunkPushByteMode (node:internal/streams/readable:512:3)
+    at Readable.push (node:internal/streams/readable:392:5)
+    at TLSWrap.onStreamRead (node:internal/stream_base_commons:189:23)[39m
+[39m
+[2026-12-24 22:47:53] [36mINFO[39m "GET /demo/ghost-warraq/catchword/" [32m200[39m 193ms
+[2026-12-24 22:47:53] [36mINFO[39m "GET /demo/ghost-warraq/content/images/size/w320/2026/12/folio.jpg" [32m200[39m 27ms
+[2026-12-24 22:47:53] [36mINFO[39m "GET /demo/ghost-warraq/content/images/size/w960/2026/12/binding.jpg" [32m200[39m 103ms
+[2026-12-24 22:47:53] [36mINFO[39m "GET /demo/ghost-warraq" [36m301[39m 1ms
+[2026-12-24 22:47:53] [36mINFO[39m "GET /demo/ghost-warraq/public/member-attribution.min.js?v=AKG4hWena9j3yX3I" [32m200[39m 1ms
+[2026-12-24 22:47:53] [36mINFO[39m "GET /demo/ghost-warraq/members/api/comments/counts/" [32m200[39m 2ms
+[2026-12-24 22:47:53] [36mINFO[39m "GET /demo/ghost-warraq/public/comment-counts.min.js?v=oFYkaGLdiMqB8VN9" [32m200[39m 0ms
+[2026-12-24 22:47:53] [36mINFO[39m "GET /demo/ghost-warraq/public/cards.min.css?v=cxfuODurji2bBYMs" [32m200[39m 1ms
+[2026-12-24 22:47:53] [36mINFO[39m "GET /demo/ghost-warraq/public/cards.min.js?v=mLGdiz8Ij-Hk3ydN" [32m200[39m 0ms
+[2026-12-24 22:47:53] [36mINFO[39m "GET /demo/ghost-warraq/content/images/2026/12/binding.jpg" [32m200[39m 1ms
+[2026-12-24 22:47:53] [36mINFO[39m "GET /demo/ghost-warraq/catchword.md" [32m200[39m 15ms
+[2026-12-24 22:47:53] [36mINFO[39m "GET /demo/ghost-warraq/assets/css/screen.css?v=0B8qlYMeqY6Uujwx" [32m200[39m 1ms
+[2026-12-24 22:47:53] [36mINFO[39m "GET /demo/ghost-warraq/assets/fonts/newsreader-latin-ext.woff2?v=rG-p7VMyePTI_Trk" [32m200[39m 1ms
+[2026-12-24 22:47:53] [36mINFO[39m "GET /demo/ghost-warraq/assets/fonts/newsreader-latin-italic.woff2?v=SLyIYbmyypMAdHyt" [32m200[39m 1ms
+[2026-12-24 22:47:53] [36mINFO[39m "GET /demo/ghost-warraq/assets/fonts/newsreader-latin.woff2?v=YpgTIdmjzHphpzeS" [32m200[39m 1ms
+[2026-12-24 22:47:53] [36mINFO[39m "GET /demo/ghost-warraq/assets/fonts/noto-naskh-arabic.woff2?v=KhDTPh9xKasrbsdm" [32m200[39m 0ms
+[2026-12-24 22:47:53] [36mINFO[39m "GET /demo/ghost-warraq/assets/fonts/amiri-arabic-700.woff2?v=x3XZ-MOnzw0MK7Uk" [32m200[39m 1ms
+[2026-12-24 22:47:53] [36mINFO[39m "GET /demo/ghost-warraq/content/images/size/w320/2026/12/binding.jpg" [32m200[39m 19ms
+[2026-12-24 22:47:53] [36mINFO[39m "GET /demo/ghost-warraq/content/images/size/w960/2026/12/folio.jpg" [32m200[39m 104ms
+[2026-12-24 22:47:53] [36mINFO[39m "GET /demo/ghost-warraq/content/images/2026/12/folio.jpg" [32m200[39m 2ms
+[2026-12-24 22:47:53] [36mINFO[39m "GET /demo/ghost-warraq/margin.md" [32m200[39m 12ms
+[2026-12-24 22:47:53] [36mINFO[39m "GET /demo/ghost-warraq/content/images/size/w960/2026/12/flowers.jpg" [32m200[39m 230ms
+[2026-12-24 22:47:53] [36mINFO[39m "GET /demo/ghost-warraq/content/images/2026/12/flowers.jpg" [32m200[39m 6ms
+[2026-12-24 22:47:53] [36mINFO[39m "GET /demo/ghost-warraq/colophon.md" [32m200[39m 10ms
+[2026-12-24 22:47:53] [36mINFO[39m "GET /demo/ghost-warraq/content/images/size/w960/2026/12/zodiac.jpg" [32m200[39m 127ms
+[2026-12-24 22:47:53] [36mINFO[39m "GET /demo/ghost-warraq/dates.md" [32m200[39m 8ms
+[2026-12-24 22:47:53] [36mINFO[39m "GET /demo/ghost-warraq/content/images/size/w320/2026/12/red.jpg" [32m200[39m 22ms
+[2026-12-24 22:47:53] [36mINFO[39m "GET /demo/ghost-warraq/content/images/size/w960/2026/12/red.jpg" [32m200[39m 79ms
+[2026-12-24 22:47:53] [36mINFO[39m "GET /demo/ghost-warraq/red.md" [32m200[39m 8ms
+[2026-12-24 22:47:54] [36mINFO[39m "GET /demo/ghost-warraq/content/images/size/w960/2026/12/cover.jpg" [32m200[39m 123ms
+[2026-12-24 22:47:54] [36mINFO[39m "GET /demo/ghost-warraq/ruling.md" [32m200[39m 10ms
+[2026-12-24 22:47:54] [36mINFO[39m "GET /demo/ghost-warraq/content/images/size/w960/2026/12/pen.jpg" [32m200[39m 79ms
+[2026-12-24 22:47:54] [36mINFO[39m "GET /demo/ghost-warraq/pen.md" [32m200[39m 8ms
+[2026-12-24 22:47:54] [36mINFO[39m "GET /demo/ghost-warraq/content/images/size/w960/2026/12/inkwell.jpg" [32m200[39m 78ms
+[2026-12-24 22:47:54] [36mINFO[39m "GET /demo/ghost-warraq/content/images/size/w1200/2026/12/inkwell.jpg" [32m200[39m 105ms
+[2026-12-24 22:47:55] [36mINFO[39m "GET /demo/ghost-warraq/content/images/size/w960/2026/12/hunt.jpg" [32m200[39m 111ms
+[2026-12-24 22:47:55] [36mINFO[39m "GET /demo/ghost-warraq/content/images/2026/12/hunt.jpg" [32m200[39m 2ms
+[2026-12-24 22:47:55] [36mINFO[39m "GET /demo/ghost-warraq/cards.md" [32m200[39m 11ms
+[2026-12-24 22:47:55] [36mINFO[39m "GET /demo/ghost-warraq/twoways.md" [32m200[39m 9ms
+[2026-12-24 22:47:55] [36mINFO[39m "GET /demo/ghost-warraq/members/api/comments/post/6b2d9dddbb18f500016ed54b/?limit=20&page=1" [32m200[39m 3ms
+[2026-12-24 22:47:55] [36mINFO[39m "GET /demo/ghost-warraq/members/api/comments/post/6b2d9dddbb18f500016ed539/?limit=20&page=1" [32m200[39m 3ms
+[2026-12-24 22:47:55] [36mINFO[39m "GET /demo/ghost-warraq/members/api/comments/post/6b2d9dddbb18f500016ed545/?limit=20&page=1" [32m200[39m 3ms
+[2026-12-24 22:47:55] [36mINFO[39m "GET /demo/ghost-warraq/members/api/comments/post/6b2d9dddbb18f500016ed533/?limit=20&page=1" [32m200[39m 3ms
+[2026-12-24 22:47:55] [36mINFO[39m "GET /demo/ghost-warraq/members/api/comments/post/6b2d9dddbb18f500016ed563/?limit=20&page=1" [32m200[39m 3ms
+[2026-12-24 22:47:55] [36mINFO[39m "GET /demo/ghost-warraq/members/api/comments/post/6b2d9dddbb18f500016ed56f/?limit=20&page=1" [32m200[39m 4ms
+[2026-12-24 22:47:55] [36mINFO[39m "GET /demo/ghost-warraq/members/api/comments/post/6b2d9dddbb18f500016ed551/?limit=20&page=1" [32m200[39m 2ms
+[2026-12-24 22:47:55] [36mINFO[39m "GET /demo/ghost-warraq/members/api/comments/post/6b2d9dddbb18f500016ed53f/?limit=20&page=1" [32m200[39m 3ms
+[2026-12-24 22:47:55] [36mINFO[39m "GET /demo/ghost-warraq/ghost/api/content/posts/?key=09d15df7e2e96c7924077f3a06&limit=100&fields=id,slug,title,excerpt,url,updated_at,visibility" [32m200[39m 9ms
+[2026-12-24 22:47:55] [36mINFO[39m "GET /demo/ghost-warraq/ghost/api/content/tags/?key=09d15df7e2e96c7924077f3a06&limit=100" [32m200[39m 4ms
+[2026-12-24 22:47:55] [36mINFO[39m "GET /demo/ghost-warraq/ghost/api/content/authors/?key=09d15df7e2e96c7924077f3a06&limit=100" [32m200[39m 5ms
+[2026-12-24 22:47:55] [36mINFO[39m "GET /demo/ghost-warraq/ghost/api/content/settings/?key=09d15df7e2e96c7924077f3a06&" [32m200[39m 3ms
+[2026-12-24 22:47:55] [36mINFO[39m "GET /demo/ghost-warraq/ghost/api/content/tiers/?key=09d15df7e2e96c7924077f3a06&include=monthly_price,yearly_price,benefits&limit=100" [32m200[39m 3ms
+[2026-12-24 22:47:55] [36mINFO[39m "GET /demo/ghost-warraq/ghost/api/content/newsletters/?key=09d15df7e2e96c7924077f3a06&limit=100" [32m200[39m 4ms
+[2026-12-24 22:47:55] [36mINFO[39m "GET /demo/ghost-warraq/ghost/api/content/offers/?key=09d15df7e2e96c7924077f3a06&" [33m404[39m 1ms
+[2026-12-24 22:47:55] [36mINFO[39m "GET /demo/ghost-warraq/ghost/api/content/search-index/posts/?key=09d15df7e2e96c7924077f3a06&limit=100" [32m200[39m 6ms
+[2026-12-24 22:47:55] [36mINFO[39m "GET /demo/ghost-warraq/ghost/api/content/search-index/tags/?key=09d15df7e2e96c7924077f3a06&limit=100" [32m200[39m 5ms
+[2026-12-24 22:47:55] [36mINFO[39m "GET /demo/ghost-warraq/ghost/api/content/search-index/authors/?key=09d15df7e2e96c7924077f3a06&limit=100" [32m200[39m 5ms
+[2026-12-24 22:47:55] [36mINFO[39m "GET /demo/ghost-warraq/members/api/comments/post/6b2d9dddbb18f500016ed557/?limit=20&page=1" [32m200[39m 3ms
+[2026-12-24 22:47:55] [36mINFO[39m "GET /demo/ghost-warraq/members/api/comments/post/6b2d9dddbb18f500016ed56a/?limit=20&page=1" [32m200[39m 5ms

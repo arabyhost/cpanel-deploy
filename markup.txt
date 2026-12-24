@@ -1,0 +1,2 @@
+/cards/index.html":211.17-211.51: error: The heading “h4” (with computed level 4) follows the heading “h2” (with computed level 2), skipping 1 heading level.
+/en/cards/index.html":210.17-210.51: error: The heading “h4” (with computed level 4) follows the heading “h2” (with computed level 2), skipping 1 heading level.
