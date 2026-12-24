@@ -1,0 +1,110 @@
+[
+ {
+  "name": "n8n-nodes-arabyhost.arabyHost",
+  "displayName": "ArabyHost",
+  "group": [
+   "output"
+  ],
+  "usableAsTool": true,
+  "codex": {
+   "categories": [
+    "Development",
+    "Sales"
+   ],
+   "resources": {
+    "primaryDocumentation": [
+     {
+      "url": "https://arabyhost.com/en/domain-reseller/docs/"
+     }
+    ],
+    "credentialDocumentation": [
+     {
+      "url": "https://arabyhost.com/en/domain-reseller/docs/"
+     }
+    ]
+   }
+  },
+  "iconUrl": {
+   "light": "icons/n8n-nodes-arabyhost/dist/icons/arabyhost.svg",
+   "dark": "icons/n8n-nodes-arabyhost/dist/icons/arabyhost.dark.svg"
+  },
+  "inputs": [
+   "main"
+  ],
+  "outputs": [
+   "main"
+  ]
+ },
+ {
+  "name": "n8n-nodes-arabyhost.arabyHostTrigger",
+  "displayName": "ArabyHost Trigger",
+  "group": [
+   "trigger"
+  ],
+  "codex": {
+   "categories": [
+    "Development"
+   ],
+   "resources": {
+    "primaryDocumentation": [
+     {
+      "url": "https://arabyhost.com/en/domain-reseller/docs/"
+     }
+    ],
+    "credentialDocumentation": [
+     {
+      "url": "https://arabyhost.com/en/domain-reseller/docs/"
+     }
+    ]
+   }
+  },
+  "iconUrl": {
+   "light": "icons/n8n-nodes-arabyhost/dist/icons/arabyhost.svg",
+   "dark": "icons/n8n-nodes-arabyhost/dist/icons/arabyhost.dark.svg"
+  },
+  "inputs": [],
+  "outputs": [
+   "main"
+  ]
+ },
+ {
+  "name": "n8n-nodes-arabyhost.arabyHostTool",
+  "displayName": "ArabyHost Tool",
+  "group": [
+   "output"
+  ],
+  "codex": {
+   "categories": [
+    "AI"
+   ],
+   "subcategories": {
+    "AI": [
+     "Tools"
+    ],
+    "Tools": [
+     "Other Tools"
+    ]
+   },
+   "resources": {
+    "primaryDocumentation": [
+     {
+      "url": "https://arabyhost.com/en/domain-reseller/docs/"
+     }
+    ],
+    "credentialDocumentation": [
+     {
+      "url": "https://arabyhost.com/en/domain-reseller/docs/"
+     }
+    ]
+   }
+  },
+  "iconUrl": {
+   "light": "icons/n8n-nodes-arabyhost/dist/icons/arabyhost.svg",
+   "dark": "icons/n8n-nodes-arabyhost/dist/icons/arabyhost.dark.svg"
+  },
+  "inputs": [],
+  "outputs": [
+   "ai_tool"
+  ]
+ }
+]

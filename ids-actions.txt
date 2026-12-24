@@ -1,0 +1,48 @@
+banner-stack :: 
+canvas-breadcrumbs :: Personal | / | My workflow
+folder-breadcrumbs :: Personal | / | My workflow
+home-project :: Personal
+breadcrumbs-current-item-separator :: /
+workflow-name-input :: My workflow
+inline-editable-area :: My workflow
+inline-edit-preview :: My workflow
+inline-edit-input :: 
+workflow-menu :: 
+workflow-open-publish-modal-button :: Publish
+version-menu-button :: 
+radio-button-workflow :: Editor
+radio-button-executions :: Executions
+radio-button-evaluation :: Evaluations
+resize-handle :: 
+universal-add :: 
+project-instance-ai-menu-item :: 
+menu-item :: 
+project-home-menu-item :: 
+project-inbox-menu-item :: 
+main-sidebar-insights :: 
+main-sidebar-settings :: 
+main-sidebar-account :: DU
+main-sidebar-account-trigger :: DU
+canvas-wrapper :: Add first step… |  | Node details |  | Docs | ArabyHost | Inst
+canvas :: Add first step…
+canvas-add-button :: Add first step…
+canvas-plus-button :: 
+canvas-controls :: 
+zoom-to-fit :: 
+zoom-in-button :: 
+zoom-out-button :: 
+tidy-up-button :: 
+canvas-toolbar-column :: 
+nodes-list-header :: Node details |  | Docs
+publisher-name :: arabyhost
+node-creator-category-item :: Triggers (3)
+item-iterator-item :: On balance low
+node-creator-item-name :: On balance low
+item-iterator-item :: On domain expiring soon
+node-creator-item-name :: On domain expiring soon
+item-iterator-item :: On domain status changed
+node-creator-item-name :: On domain status changed
+node-creator-category-item :: Actions (19)
+logs-panel :: Logs
+logs-overview :: Logs
+logs-overview-header :: Logs

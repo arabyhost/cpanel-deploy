@@ -1,0 +1,15 @@
+ok   the owner is set up
+ok   the credential is saved
+ok   the credential test says OK for ahdp_demo
+ok   the credential test says Error for ahdp_wrong
+ok   the workflow is saved
+ok   the workflow ran to its end
+ok   the domain list offers 5: nile-studio.net / cedar-books.com / sinai-coffee.store / nile-books.com
+ok   the record list offers 2: MX @ → mail.nile-studio.net / MX @ → mx2.nile-studio.net
+ok   the order list offers 3: #381 nile-books.com (register, done) / #383 old-name.org (transfer, done) / #382 cedar-books.com (renew, done)
+ok   the trigger workflow is saved
+ok   the trigger Expiring brings an example
+ok   the trigger Status brings an example
+ok   the trigger Balance brings an example
+ok   offered as a tool: n8n-nodes-arabyhost.arabyHost, n8n-nodes-arabyhost.arabyHostTrigger, n8n-nodes-arabyhost.arabyHostTool
+ok   everything

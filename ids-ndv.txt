@@ -1,0 +1,166 @@
+banner-stack :: 
+radio-button-workflow :: Editor
+radio-button-executions :: Executions
+radio-button-evaluation :: Evaluations
+resize-handle :: 
+universal-add :: 
+project-instance-ai-menu-item :: 
+menu-item :: 
+project-home-menu-item :: 
+project-inbox-menu-item :: 
+main-sidebar-insights :: 
+main-sidebar-settings :: 
+main-sidebar-account :: DU
+main-sidebar-account-trigger :: DU
+canvas-wrapper :: Start | Execute workflow | Check names | check: domain | R
+canvas :: Start | Execute workflow | Check names | check: domain | R
+edge-label :: 
+canvas-node :: Start | Execute workflow
+canvas-node-output-handle :: 
+canvas-node-toolbar :: 
+execute-node-button :: 
+disable-node-button :: 
+delete-node-button :: 
+canvas-node-add-to-chat :: 
+overflow-node-button :: 
+canvas-trigger-node :: Start
+execute-workflow-button-Start :: Execute workflow
+canvas-node :: Check names | check: domain
+canvas-node-input-handle :: 
+canvas-default-node :: Check names | check: domain
+canvas-node-status-execute-once :: 
+canvas-node :: Register | register: domain
+canvas-default-node :: Register | register: domain
+canvas-node :: Renew | renew: domain
+canvas-default-node :: Renew | renew: domain
+canvas-node :: Transfer in | transfer: domain
+canvas-default-node :: Transfer in | transfer: domain
+canvas-node :: My domains | getAll: domain
+canvas-default-node :: My domains | getAll: domain
+canvas-node :: One domain | get: domain
+canvas-default-node :: One domain | get: domain
+canvas-node :: Its owner | getOwner: domain
+canvas-default-node :: Its owner | getOwner: domain
+canvas-node :: Change owner | updateOwner: domain
+canvas-default-node :: Change owner | updateOwner: domain
+canvas-node :: Nameservers | updateNameservers: domain
+canvas-default-node :: Nameservers | updateNameservers: domain
+canvas-node :: Privacy off | updatePrivacy: domain
+canvas-default-node :: Privacy off | updatePrivacy: domain
+canvas-node :: Transfer code | getTransferCode: domain
+canvas-default-node :: Transfer code | getTransferCode: domain
+canvas-node :: Lock | lock: domain
+canvas-default-node :: Lock | lock: domain
+canvas-node :: Add record | create: dnsRecord
+canvas-default-node :: Add record | create: dnsRecord
+canvas-node :: Records | getAll: dnsRecord
+canvas-default-node :: Records | getAll: dnsRecord
+canvas-node :: Delete record | delete: dnsRecord
+canvas-default-node :: Delete record | delete: dnsRecord
+canvas-node :: Orders | getAll: order
+canvas-default-node :: Orders | getAll: order
+canvas-node :: One order | get: order
+canvas-default-node :: One order | get: order
+canvas-node :: Prices | getAll: price
+canvas-default-node :: Prices | getAll: price
+canvas-node :: Account | get: account
+canvas-default-node :: Account | get: account
+canvas-node :: Refused | register: domain
+canvas-handle-plus-wrapper :: 
+canvas-default-node :: Refused | register: domain
+canvas-node-status-continue-on-error :: 
+canvas-controls :: 
+zoom-to-fit :: 
+zoom-in-button :: 
+zoom-out-button :: 
+tidy-up-button :: 
+execute-workflow-button :: Execute
+execute-workflow-button-trigger-icon :: 
+canvas-toolbar-column :: 
+node-creator-plus-button :: 
+command-bar-button :: 
+add-sticky-button :: 
+toggle-focus-panel-button :: 
+instance-ai-canvas-action-button :: 
+logs-panel :: Logs
+logs-overview :: Logs
+logs-overview-header :: Logs
+ndv-backdrop :: 
+ndv :: Check names | Docs | INPUT | Schema | Table | JSON | Variables
+floating-nodes :: 
+floating-node :: 
+node-title-container :: Check names
+inline-editable-area :: Check names
+inline-edit-preview :: Check names
+inline-edit-input :: 
+ndv-close-button :: 
+ndv-input-panel :: INPUT | Schema | Table | JSON | Variables and context | $now
+run-data-pane-header :: Schema | Table | JSON
+ndv-run-data-display-mode :: Schema | Table | JSON
+radio-button-schema :: Schema
+radio-button-table :: Table
+radio-button-json :: JSON
+run-data-hints :: 
+ndv-data-container :: Variables and context | $now | 2026-12-24T18:30:30.988
+draggable :: Variables and context | $now | 2026-12-24T18:30:30.988
+run-data-schema-header :: Variables and context
+run-data-schema-item :: $now | 2026-12-24T18:30:30.988-05:00
+run-data-schema-node-name :: $now
+run-data-schema-item-value :: 2026-12-24T18:30:30.988-05:00
+run-data-schema-item :: $today | 2026-12-24T00:00:00.000-05:00
+run-data-schema-node-name :: $today
+run-data-schema-item-value :: 2026-12-24T00:00:00.000-05:00
+run-data-schema-item :: $vars
+run-data-schema-node-name :: $vars
+run-data-schema-item-value :: 
+run-data-schema-item :: $execution
+run-data-schema-node-name :: $execution
+run-data-schema-item :: id | [filled at execution time]
+run-data-schema-node-name :: id
+run-data-schema-item-value :: [filled at execution time]
+run-data-schema-item :: mode | test
+run-data-schema-node-name :: mode
+run-data-schema-item-value :: test
+run-data-schema-item :: resumeUrl | The URL for resuming a 'Wait' node
+run-data-schema-node-name :: resumeUrl
+run-data-schema-item-value :: The URL for resuming a 'Wait' node
+run-data-schema-item :: $workflow
+run-data-schema-node-name :: $workflow
+run-data-schema-item :: id | YWyFfiD2U8fpw1SC
+run-data-schema-item-value :: YWyFfiD2U8fpw1SC
+run-data-schema-header :: Start
+panel-drag-button :: 
+tab-params :: Parameters
+tab-settings :: Settings
+tab-communityNode :: Community Node
+node-execute-button :: Execute step
+node-parameters :: Credential * | Resource | Operation | Domains | Fixed | Expr
+parameter-item :: Credential * | Resource
+node-credentials-slot :: Credential *
+credentials-label :: Credential *
+node-credentials-select :: 
+credential-edit-button :: 
+input-label :: Resource
+resource-parameter-input-options-container :: 
+parameter-options-container :: 
+parameter-input :: 
+parameter-input-resource :: 
+parameter-item :: Operation
+input-label :: Operation
+operation-parameter-input-options-container :: 
+parameter-input-operation :: 
+parameter-item :: Domains | Fixed | Expression
+input-label :: Domains | Fixed | Expression
+input-label-info-icon :: 
+domains-parameter-input-options-container :: Fixed | Expression
+parameter-options-container :: Fixed | Expression
+parameter-focus-button :: 
+radio-button-fixed :: Fixed
+radio-button-expression :: Expression
+parameter-input-domains :: 
+parameter-input-field :: 
+node-feature-request :: I wish this node would...
+output-panel :: OUTPUT | Schema | Table | JSON | This node will execute on
+ndv-edit-pinned-data :: 
+run-data-hints :: This node will execute only once, no matter how ma
+ndv-data-container :: No output data |  | Execute step |  | or set mock data

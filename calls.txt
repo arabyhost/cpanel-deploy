@@ -1,0 +1,30 @@
+listening
+GET /api/partner/v1/account 200 
+GET /api/partner/v1/account 401 
+GET /api/partner/v1/account 401 
+POST /api/partner/v1/domains/check 200 {"domains":["nile-books.com","example.com","cedar.xyz"]}
+POST /api/partner/v1/domains 201 {"domain":"nile-books.com","years":1,"contact":{"name":"Omar Said","email":"omar@example.org","phone_cc":"+20","phone":"1001234567","address":"12 Tahrir St","city":"Cairo","zip":"11511","country":"EG"},"request_id":"invoice-10452"}
+POST /api/partner/v1/domains/cedar-books.com/renew 200 {"years":1,"request_id":"n8n-7ab3f50981dc5761e9276bef84cf14e5cb7cc418"}
+POST /api/partner/v1/domains/transfer 202 {"domain":"old-name.org","auth_code":"demo-Code-2","contact":{"name":"Omar Said","email":"omar@example.org","phone_cc":"+20","phone":"1001234567","address":"12 Tahrir St","city":"Cairo","zip":"11511","country":"EG"},"request_id":"n8n-b223cdc5a59f6f4ffbe68cd43169a35b64425c31"}
+GET /api/partner/v1/domains?page=1&per_page=100 200 
+GET /api/partner/v1/domains/nile-studio.net 200 
+GET /api/partner/v1/domains/nile-studio.net/contact 200 
+PUT /api/partner/v1/domains/nile-studio.net/contact 200 {"contact":{"name":"Omar Said","email":"omar@example.org","phone_cc":"+20","phone":"1001234567","address":"12 Tahrir St","city":"Cairo","zip":"11511","country":"EG"}}
+PUT /api/partner/v1/domains/cedar-books.com/nameservers 200 {"nameservers":["ns1.example.net","ns2.example.net"]}
+PUT /api/partner/v1/domains/cedar-books.com/privacy 200 {"enabled":false}
+GET /api/partner/v1/domains/cedar-books.com/auth-code 200 
+POST /api/partner/v1/domains/cedar-books.com/lock 200 
+POST /api/partner/v1/domains/nile-studio.net/dns/records 201 {"type":"MX","host":"@","value":"mx2.nile-studio.net","priority":20}
+GET /api/partner/v1/domains/nile-studio.net/dns 200 
+DELETE /api/partner/v1/domains/nile-studio.net/dns/records/a1 200 
+GET /api/partner/v1/orders?page=1&per_page=50 200 
+GET /api/partner/v1/orders/381 200 
+GET /api/partner/v1/prices?tld=com%2Cnet%2Corg 200 
+GET /api/partner/v1/account 200 
+POST /api/partner/v1/domains 409 {"domain":"example.com","years":1,"contact":{"name":"Omar Said","email":"omar@example.org","phone_cc":"+20","phone":"1001234567","address":"12 Tahrir St","city":"Cairo","zip":"11511","country":"EG"},"request_id":"n8n-15b306b37ec81cf5a4370d5cd203930ecc394052"}
+GET /api/partner/v1/domains?page=1&per_page=100 200 
+GET /api/partner/v1/domains/nile-studio.net/dns 200 
+GET /api/partner/v1/orders?page=1&per_page=100 200 
+GET /api/partner/v1/domains?page=1&per_page=100 200 
+GET /api/partner/v1/domains?page=1&per_page=100 200 
+GET /api/partner/v1/account 200 

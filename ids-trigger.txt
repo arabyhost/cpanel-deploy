@@ -1,0 +1,102 @@
+banner-stack :: 
+radio-button-workflow :: Editor
+radio-button-executions :: Executions
+radio-button-evaluation :: Evaluations
+resize-handle :: 
+universal-add :: 
+project-instance-ai-menu-item :: 
+menu-item :: 
+project-home-menu-item :: 
+project-inbox-menu-item :: 
+main-sidebar-insights :: 
+main-sidebar-settings :: 
+main-sidebar-account :: DU
+main-sidebar-account-trigger :: DU
+canvas-wrapper :: Expiring | domainExpiring | Execute workflow | Status | do
+canvas :: Expiring | domainExpiring | Execute workflow | Status | do
+canvas-node :: Expiring | domainExpiring | Execute workflow
+canvas-node-output-handle :: 
+canvas-handle-plus-wrapper :: 
+canvas-node-toolbar :: 
+execute-node-button :: 
+disable-node-button :: 
+delete-node-button :: 
+canvas-node-add-to-chat :: 
+overflow-node-button :: 
+canvas-trigger-node :: Expiring | domainExpiring
+execute-workflow-button-Expiring :: Execute workflow
+canvas-node :: Status | domainStatusChanged | Execute workflow
+canvas-trigger-node :: Status | domainStatusChanged
+execute-workflow-button-Status :: Execute workflow
+canvas-node :: Balance | balanceLow | Execute workflow
+canvas-trigger-node :: Balance | balanceLow
+execute-workflow-button-Balance :: Execute workflow
+canvas-controls :: 
+zoom-to-fit :: 
+zoom-in-button :: 
+zoom-out-button :: 
+tidy-up-button :: 
+execute-workflow-button :: Execute
+execute-workflow-button-trigger-icon :: 
+canvas-toolbar-column :: 
+node-creator-plus-button :: 
+command-bar-button :: 
+add-sticky-button :: 
+toggle-focus-panel-button :: 
+instance-ai-canvas-action-button :: 
+logs-panel :: Logs
+logs-overview :: Logs
+logs-overview-header :: Logs
+ndv-backdrop :: 
+ndv :: Expiring | Docs | Fetch Test Event | When will this node
+floating-nodes :: 
+node-title-container :: Expiring
+inline-editable-area :: Expiring
+inline-edit-preview :: Expiring
+inline-edit-input :: 
+ndv-close-button :: 
+trigger-header :: 
+trigger-execute-button :: Fetch Test Event
+panel-drag-button :: 
+tab-params :: Parameters
+tab-settings :: Settings
+tab-communityNode :: Community Node
+node-execute-button :: Fetch Test Event
+node-parameters :: Credential * | Poll Times | Mode | Fixed | Expression | Minu
+parameter-item :: Credential * | Poll Times | Mode | Fixed | Expression | Minu
+node-credentials-slot :: Credential *
+credentials-label :: Credential *
+node-credentials-select :: 
+credential-edit-button :: 
+input-label :: Poll Times
+input-label-info-icon :: 
+fixed-collection-pollTimes :: Mode | Fixed | Expression | Minute | Fixed | Expression | Add 
+fixed-collection-delete :: 
+parameter-item :: Mode | Fixed | Expression
+input-label :: Mode | Fixed | Expression
+mode-parameter-input-options-container :: Fixed | Expression
+parameter-options-container :: Fixed | Expression
+radio-button-fixed :: Fixed
+radio-button-expression :: Expression
+parameter-input :: 
+parameter-input-mode :: 
+parameter-item :: Minute | Fixed | Expression
+input-label :: Minute | Fixed | Expression
+minute-parameter-input-options-container :: Fixed | Expression
+parameter-input-minute :: 
+input-number :: 
+fixed-collection-add :: Add Poll Time
+parameter-item :: Trigger On | Fixed | Expression
+input-label :: Trigger On | Fixed | Expression
+event-parameter-input-options-container :: Fixed | Expression
+parameter-input-event :: 
+parameter-item :: Days Before Expiry | Fixed | Expression
+input-label :: Days Before Expiry | Fixed | Expression
+days-parameter-input-options-container :: Fixed | Expression
+parameter-input-days :: 
+node-feature-request :: I wish this node would...
+output-panel :: OUTPUT | No trigger output |  | Test this trigger |  | or se
+run-data-pane-header :: 
+ndv-edit-pinned-data :: 
+run-data-hints :: 
+ndv-data-container :: No trigger output |  | Test this trigger |  | or set mock 
