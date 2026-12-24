@@ -1,0 +1,97 @@
+[
+  {
+    "name": "cpanel_exporter",
+    "short": "Prometheus exporter for cPanel hosting accounts: disk, files, bandwidth, mailboxes, SSL dates",
+    "context": "https://github.com/arabyhost/cpanel_exporter.git#v1.0.0",
+    "platforms": "linux/amd64,linux/arm64,linux/arm/v7",
+    "github": false,
+    "builds": [
+      {
+        "tags": [
+          "1.0.0",
+          "1.0",
+          "1",
+          "latest"
+        ]
+      }
+    ],
+    "test": "docker run --rm trial --version 2>&1 | grep 'version 1.0.0'"
+  },
+  {
+    "name": "cpanel-deploy",
+    "short": "Deploy a built site to cPanel hosting from any CI pipeline, with an API token and no SSH or FTP",
+    "context": "https://github.com/arabyhost/cpanel-deploy.git#v1.0.1",
+    "platforms": "linux/amd64,linux/arm64",
+    "github": false,
+    "builds": [
+      {
+        "tags": [
+          "1.0.1",
+          "1.0",
+          "1",
+          "latest"
+        ]
+      }
+    ],
+    "test": "if docker run --rm trial > out.txt 2>&1; then exit 1; fi; grep -i host out.txt"
+  },
+  {
+    "name": "dns-zone-check",
+    "short": "Finds the mistakes in a DNS zone file before your name server does, with line and column",
+    "platforms": "linux/amd64,linux/arm64,linux/arm/v7",
+    "builds": [
+      {
+        "tags": [
+          "1.0.2",
+          "1.0",
+          "1",
+          "latest"
+        ]
+      }
+    ],
+    "test": "if printf '$ORIGIN example.com.\\n$TTL 3600\\n@ IN SOA ns1 admin 1 7200 900 1209600 300\\n@ IN NS ns1\\nns1 IN A 192.0.2.999\\n' | docker run -i --rm trial - > out.txt; then exit 1; fi; cat out.txt; grep ':5:' out.txt"
+  },
+  {
+    "name": "fix-arabic-text",
+    "short": "Arabic text that shows as symbols, turned back into letters: files, subtitles, SQL dumps",
+    "platforms": "linux/amd64,linux/arm64",
+    "builds": [
+      {
+        "tags": [
+          "1.1.0",
+          "1.1",
+          "1",
+          "latest"
+        ]
+      }
+    ],
+    "test": "printf '\\303\\230\\302\\247\\303\\231\\342\\200\\236\\303\\230\\302\\263\\303\\231\\342\\200\\236\\303\\230\\302\\247\\303\\231\\342\\200\\246' | docker run -i --rm trial | grep 'السلام'"
+  },
+  {
+    "name": "postgres-domain-names",
+    "short": "PostgreSQL with functions for domain names in every alphabet: Punycode, checks, links, e-mail",
+    "platforms": "linux/amd64,linux/arm64",
+    "builds": [
+      {
+        "tags": [
+          "18",
+          "18-1.0.0",
+          "latest"
+        ],
+        "args": {
+          "PG": "18"
+        }
+      },
+      {
+        "tags": [
+          "17",
+          "17-1.0.0"
+        ],
+        "args": {
+          "PG": "17"
+        }
+      }
+    ],
+    "test": "export PGPASSWORD=x; docker run -d --name db -e POSTGRES_PASSWORD=x -p 5432:5432 trial; for i in $(seq 40); do sleep 1; psql -h 127.0.0.1 -U postgres -c \"SELECT 1\" > /dev/null 2>&1 && break; done; psql -h 127.0.0.1 -U postgres -tAc \"SELECT domain_unicode('xn--mgbh0fb.com')\" | grep -x 'مثال.com'"
+  }
+]
