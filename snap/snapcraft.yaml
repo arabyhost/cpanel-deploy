@@ -38,17 +38,12 @@ parts:
   dns-zone-check:
     plugin: dump
     source: .
-    stage-packages: [python3-minimal, libpython3-stdlib]
     organize:
       dnszone: lib/dnszone
       snap/local/dns-zone-check: bin/dns-zone-check
     prime:
       - bin/dns-zone-check
       - lib/dnszone/*.py
-      - usr/bin/python3*
-      - usr/lib/python3*
-      - usr/lib/*-linux-gnu/lib*
-      - lib/*-linux-gnu
 
 apps:
   dns-zone-check:
