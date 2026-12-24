@@ -20,6 +20,7 @@ jobs:
           OUTPUT=/out ./$N.SlackBuild > /out/build.log 2>&1; echo "build exit $?"
           ls -la /out/*.tgz; tar tzvf /out/*.tgz
           /sbin/installpkg /out/*.tgz | tail -14
+          if grep -q nodejs /work/$P/*.info; then wget -qO- https://nodejs.org/dist/v20.19.5/node-v20.19.5-linux-x64.tar.gz | tar xz -C /usr/local --strip-components=1; node --version; fi
           cd /; bash /work/try.sh; echo "try exit $?"
           /sbin/removepkg $N > /dev/null; ls /usr/bin/$N /usr/share/$N 2>&1
           S
