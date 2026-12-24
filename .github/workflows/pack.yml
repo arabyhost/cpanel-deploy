@@ -1,0 +1,18 @@
+name: Pack
+on:
+  push:
+    branches: [n8n-node]
+permissions:
+  contents: write
+jobs:
+  pack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 'lts/*', cache: npm }
+      - run: npm ci && npm run lint && npm run build
+      - run: mkdir /tmp/p && npm pack --pack-destination /tmp/p && sha256sum /tmp/p/*
+      - run: |
+          cd /tmp/p && git init -q -b p && git add -A && git -c user.name=t -c user.email=t@example.com commit -q -m pack
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" p:n8n-node-pack
