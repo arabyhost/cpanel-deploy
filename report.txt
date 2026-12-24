@@ -1,0 +1,40 @@
+run 14
+ok      the site is damaged
+ok      a menu item under Components
+ok      every text is translated
+ok      it finds the damaged texts and no other
+ok      looking changes nothing
+ok      before and after side by side
+ok      the certain ones are chosen
+ok      nothing chosen, nothing done
+ok      one chosen, one repaired
+ok      a text that changed meanwhile is left
+ok      and repaired after a new search
+ok      every text is as it was, to the last byte
+ok      settings too
+ok      PHP's own format is not touched
+ok      three repairs in the list
+ok      nothing is left
+ok      undo puts back what nobody edited since
+ok      the symbols are as they were
+ok      and it can be repaired again
+ok      kept texts can be deleted
+ok      a request without the page's token is refused
+ok      an administrator who is not a Super User is refused
+ok      900 texts, in Arabic
+ok      and how many are shown
+ok      nothing sticks out on a phone
+ok      all 900 are repaired
+ok      no error in the browser
+ok      no warning from PHP
+ok      it leaves nothing behind
+all passed
+Symfony\Component\ErrorHandler\Error\ClassNotFoundError {#221
+  #message: """
+    Attempted to load class "JNamespacePsr4Map" from the global namespace.\n
+    Did you forget a "use" statement?
+    """
+  #code: 0
+  #file: "./tests/directory.php"
+  #line: 22
+}
