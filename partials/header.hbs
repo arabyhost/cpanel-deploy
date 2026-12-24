@@ -1,0 +1,21 @@
+<header class="top">
+    <a class="name" href="{{@site.url}}">{{#if @site.logo}}<img src="{{@site.logo}}" alt="{{@site.title}}">{{else}}{{@site.title}}{{/if}}</a>
+
+    <div class="tools">
+        <button class="tool" type="button" data-ghost-search aria-label="{{t "Search"}}">{{> "icons/search"}}</button>
+        {{#if @site.members_enabled}}
+            {{#if @member}}
+                <a class="button" href="#/portal/account" data-portal="account">{{t "Your account"}}</a>
+            {{else}}
+                <a class="quiet" href="#/portal/signin" data-portal="signin">{{t "Sign in"}}</a>
+                {{#unless @site.members_invite_only}}<a class="button" href="#/portal/signup" data-portal="signup">{{t "Subscribe"}}</a>{{/unless}}
+            {{/if}}
+        {{/if}}
+        <button class="tool fold" type="button" aria-expanded="false" aria-controls="menu" aria-label="{{t "Menu"}}">{{> "icons/menu"}}</button>
+    </div>
+
+    <nav class="menu" id="menu" aria-label="{{t "Main menu"}}">
+        {{navigation}}
+        {{#if @site.members_enabled}}{{#unless @member}}<a class="menu-signin" href="#/portal/signin" data-portal="signin">{{t "Sign in"}}</a>{{/unless}}{{/if}}
+    </nav>
+</header>

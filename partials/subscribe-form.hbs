@@ -1,0 +1,7 @@
+<form class="subscribe-form" data-members-form="subscribe">
+    <label class="heard" for="{{field}}">{{t "Your email"}}</label>
+    <input id="{{field}}" type="email" name="email" placeholder="{{t "you@example.com"}}" autocomplete="email" required data-members-email>
+    <button class="button" type="submit">{{t "Subscribe"}}</button>
+    <p class="form-note form-sent" role="status">{{t "Check your inbox: we sent you a link to confirm."}}</p>
+    <p class="form-note form-failed" data-members-error role="alert"></p>
+</form>

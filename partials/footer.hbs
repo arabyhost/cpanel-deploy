@@ -1,0 +1,12 @@
+<footer class="end">
+    {{!-- The colophon: scribes closed a book with lines that grow shorter, down to a point --}}
+    <p class="colophon">{{#if @custom.colophon}}{{@custom.colophon}}{{else}}{{@site.description}}{{/if}}</p>
+    <nav class="end-menu" aria-label="{{t "Second menu"}}">{{navigation type="secondary"}}</nav>
+    <p class="end-line">
+        <span class="digits">© {{date format="YYYY"}}</span> {{@site.title}}
+        <span aria-hidden="true">·</span>
+        <a href="https://ghost.org/" rel="noopener">{{t "Published with Ghost"}}</a>
+        <span aria-hidden="true">·</span>
+        <a href="{{@site.url}}/rss/">{{t "Feed"}}</a>
+    </p>
+</footer>

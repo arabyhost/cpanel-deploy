@@ -1,0 +1,53 @@
+name: Tests
+
+on:
+  push:
+    branches: [ghost-warraq]
+  pull_request:
+
+permissions:
+  contents: write
+
+jobs:
+  ghost:
+    name: Ghost ${{ matrix.ghost }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { ghost: '6', shots: true }
+          - { ghost: '5' }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22 }
+      - uses: actions/setup-python@v6
+        with: { python-version: '3.13' }
+      - name: Ghost's own theme check
+        run: |
+          bash build.sh
+          mkdir -p /tmp/shots
+          set -o pipefail
+          npx --yes gscan --verbose -z dist/warraq.zip 2>&1 | tee /tmp/shots/gscan.txt
+      - name: Start two sites, Arabic and English
+        env: { GHOST: '${{ matrix.ghost }}' }
+        run: bash tests/start.sh
+      - name: Read them in a browser
+        run: |
+          pip install --quiet playwright
+          python -m playwright install --with-deps chromium > /dev/null
+          set -o pipefail
+          python tests/site.py /tmp/shots 2>&1 | tee /tmp/shots/report.txt
+      - name: The still copy for the demo
+        if: always() && matrix.shots
+        run: python tests/export.py /tmp/shots/site 2>&1 | tee /tmp/shots/export.txt
+      - name: What Ghost wrote
+        if: failure()
+        run: docker logs --tail 60 warraq-ar; docker logs --tail 30 warraq-en
+      - name: Keep the pictures
+        if: always() && github.ref_name != 'main' && matrix.shots
+        run: |
+          docker logs --tail 80 warraq-ar > /tmp/shots/ghost.txt 2>&1 || true
+          cd /tmp/shots && git init -q -b pictures && git add -A && git -c user.name=ArabyHost -c user.email=support@arabyhost.com commit -q -m "Pictures of the last run"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "pictures:${{ github.ref_name }}-pictures"

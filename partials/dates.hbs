@@ -1,0 +1,2 @@
+<time class="digits" datetime="{{date published_at format="YYYY-MM-DD"}}">{{date published_at format="D MMMM YYYY"}}</time>
+{{#match @custom.hijri_dates "!=" "Never"}}<span class="hijri" data-hijri="{{date published_at format="YYYY-MM-DD"}}"{{#match @custom.hijri_dates "Always"}} data-always{{/match}} hidden></span>{{/match}}

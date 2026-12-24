@@ -1,0 +1,6 @@
+{{!< default}}
+<section class="folio missing">
+    <p class="missing-code digits">{{statusCode}}</p>
+    <h1>{{#match statusCode 404}}{{t "This leaf is missing from the book"}}{{else}}{{message}}{{/match}}</h1>
+    <p><a class="button" href="{{@site.url}}">{{t "Back to the first page"}}</a></p>
+</section>

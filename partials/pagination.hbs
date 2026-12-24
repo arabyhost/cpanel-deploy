@@ -1,0 +1,7 @@
+{{#if (or prev next)}}
+<nav class="leaves" aria-label="{{t "Pages"}}">
+    {{#if prev}}<a class="newer" rel="prev" href="{{page_url prev}}">{{t "Newer"}}</a>{{/if}}
+    <span class="digits">{{t "Leaf {page} of {pages}" page=page pages=pages}}</span>
+    {{#if next}}<a class="older" rel="next" href="{{page_url next}}">{{t "Older"}}</a>{{/if}}
+</nav>
+{{/if}}

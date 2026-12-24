@@ -1,0 +1,104 @@
+{
+    "name": "warraq",
+    "description": "A publication theme shaped like an Arabic manuscript: notes in the margin, a framed page and a closing colophon. Right to left and left to right from one stylesheet.",
+    "version": "1.0.0",
+    "demo": "https://arabyhost.com/demo/ghost-warraq/",
+    "license": "MIT",
+    "engines": {
+        "ghost": ">=5.0.0"
+    },
+    "author": {
+        "name": "ArabyHost",
+        "email": "support@arabyhost.com",
+        "url": "https://arabyhost.com/en/"
+    },
+    "keywords": ["ghost", "theme", "ghost-theme", "rtl", "arabic"],
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/arabyhost/ghost-warraq.git"
+    },
+    "bugs": "https://github.com/arabyhost/ghost-warraq/issues",
+    "config": {
+        "posts_per_page": 9,
+        "image_sizes": {
+            "xs": { "width": 160 },
+            "s": { "width": 320 },
+            "m": { "width": 640 },
+            "l": { "width": 960 },
+            "xl": { "width": 1280 }
+        },
+        "card_assets": true,
+        "custom": {
+            "colour_scheme": {
+                "type": "select",
+                "options": ["Light", "Dark", "Follow the reader's device"],
+                "default": "Light"
+            },
+            "frame_ink": {
+                "type": "select",
+                "options": ["Lapis blue", "Verdigris green", "Carbon black", "Accent colour"],
+                "default": "Lapis blue",
+                "description": "The ink of the frames and the links. Headings and notes stay red, except with the accent colour."
+            },
+            "hijri_dates": {
+                "type": "select",
+                "options": ["On Arabic sites", "Always", "Never"],
+                "default": "On Arabic sites",
+                "description": "Shows the Hijri date (Umm al-Qura calendar) beside the Gregorian one"
+            },
+            "colophon": {
+                "type": "text",
+                "description": "The closing words at the foot of every page, set as a triangle. Empty: the site description."
+            },
+            "subscribe_heading": {
+                "type": "text",
+                "description": "Above the subscription form. Empty: the name of the site."
+            },
+            "subscribe_text": {
+                "type": "text",
+                "description": "Under the heading of the subscription form"
+            },
+            "opening": {
+                "type": "select",
+                "options": ["Latest post", "Title page", "None"],
+                "default": "Latest post",
+                "group": "homepage",
+                "description": "What opens the home page"
+            },
+            "opening_text": {
+                "type": "text",
+                "group": "homepage",
+                "description": "The words of the title page. Empty: the site description."
+            },
+            "post_list": {
+                "type": "select",
+                "options": ["Two facing pages", "One page"],
+                "default": "Two facing pages",
+                "group": "homepage"
+            },
+            "margin_notes": {
+                "type": "boolean",
+                "default": true,
+                "group": "post",
+                "description": "Grey callout cards become notes in the margin"
+            },
+            "catchword": {
+                "type": "boolean",
+                "default": true,
+                "group": "post",
+                "description": "The title of the next post under the last line, as scribes led to the next page"
+            },
+            "show_author": {
+                "type": "boolean",
+                "default": true,
+                "group": "post"
+            },
+            "more_from_topic": {
+                "type": "boolean",
+                "default": true,
+                "group": "post",
+                "description": "Three more posts of the same tag after the post"
+            }
+        }
+    }
+}

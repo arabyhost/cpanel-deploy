@@ -1,0 +1,6 @@
+{{!< default}}
+{{!-- The list of posts: the home page after the first, and collections of your own routes --}}
+<section class="folio book{{#match @custom.post_list "One page"}} one-page{{/match}}">
+    {{#foreach posts}}{{> "entry"}}{{/foreach}}
+</section>
+{{pagination}}

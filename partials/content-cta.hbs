@@ -1,0 +1,11 @@
+<aside class="gate">
+    {{#has visibility="paid"}}<h2>{{t "The rest of this post is for paid members"}}</h2>{{/has}}
+    {{#has visibility="members"}}<h2>{{t "The rest of this post is for members"}}</h2>{{/has}}
+    {{#has visibility="filter"}}<h2>{{t "The rest of this post is for some members"}}</h2>{{/has}}
+    {{#if @member}}
+        <a class="button" href="#/portal/account/plans" data-portal="account/plans">{{t "See the plans"}}</a>
+    {{else}}
+        <a class="button" href="#/portal/signup" data-portal="signup">{{t "Subscribe"}}</a>
+        <p>{{t "Already a member?"}} <a href="#/portal/signin" data-portal="signin">{{t "Sign in"}}</a></p>
+    {{/if}}
+</aside>

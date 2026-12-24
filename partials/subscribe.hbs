@@ -1,0 +1,7 @@
+{{#if @site.members_enabled}}{{#unless @member}}{{#unless @site.members_invite_only}}
+<section class="subscribe">
+    <h2>{{#if @custom.subscribe_heading}}{{@custom.subscribe_heading}}{{else}}{{@site.title}}{{/if}}</h2>
+    {{#if @custom.subscribe_text}}<p>{{@custom.subscribe_text}}</p>{{/if}}
+    {{> "subscribe-form" field="foot-email"}}
+</section>
+{{/unless}}{{/unless}}{{/if}}

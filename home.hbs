@@ -1,0 +1,21 @@
+{{!< default}}
+{{!-- The first page: an opening, then the list. The opening follows the "Opening" setting. --}}
+{{#match @custom.opening "Latest post"}}
+    {{#foreach posts limit="1"}}{{> "opening"}}{{/foreach}}
+    <section class="folio book{{#match @custom.post_list "One page"}} one-page{{/match}}" aria-label="{{t "Posts"}}">
+        {{#foreach posts from="2"}}{{> "entry"}}{{/foreach}}
+    </section>
+{{else}}
+    {{#match @custom.opening "Title page"}}{{> "title-page"}}{{else}}<h1 class="heard">{{@site.title}}</h1>{{/match}}
+    <section class="folio book{{#match @custom.post_list "One page"}} one-page{{/match}}" aria-label="{{t "Posts"}}">
+        {{#foreach posts}}{{> "entry"}}{{/foreach}}
+    </section>
+{{/match}}
+{{pagination}}
+
+{{#if @site.recommendations_enabled}}
+    <section class="folio suggested">
+        <h2>{{t "What we read"}}</h2>
+        {{recommendations}}
+    </section>
+{{/if}}

@@ -1,0 +1,16 @@
+<article class="entry {{post_class}}{{#if featured}} is-featured{{/if}}">
+    {{#if feature_image}}
+        <a class="entry-image" href="{{url}}" tabindex="-1" aria-hidden="true">
+            <img src="{{img_url feature_image size="s"}}" srcset="{{img_url feature_image size="s" format="webp"}} 320w, {{img_url feature_image size="m" format="webp"}} 640w" sizes="(max-width: 40rem) 6rem, 9rem" alt="" loading="lazy">
+        </a>
+    {{/if}}
+    <div class="entry-text">
+        {{#if primary_tag}}<a class="topic" href="{{primary_tag.url}}">{{primary_tag.name}}</a>{{/if}}
+        <h2><a href="{{url}}">{{title}}</a></h2>
+        {{#if excerpt}}<p class="entry-excerpt">{{excerpt words="24"}}</p>{{/if}}
+        <p class="when">
+            {{> "dates"}}
+            {{#unless access}}<span class="for-members">{{#match visibility "paid"}}{{t "For paid members"}}{{else}}{{t "For members"}}{{/match}}</span>{{/unless}}
+        </p>
+    </div>
+</article>

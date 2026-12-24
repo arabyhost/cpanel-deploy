@@ -1,0 +1,54 @@
+{{!< default}}
+{{#post}}
+<article class="folio {{post_class}}">
+    <header class="heading">
+        {{#if primary_tag}}<a class="topic" href="{{primary_tag.url}}">{{primary_tag.name}}</a>{{/if}}
+        <h1>{{title}}</h1>
+        {{#if custom_excerpt}}<p class="lead">{{custom_excerpt}}</p>{{/if}}
+        <p class="when">
+            {{#if @custom.show_author}}<span class="by">{{authors separator=(t ", ")}}</span>{{/if}}
+            {{> "dates"}}
+            {{#if reading_time}}<span class="digits">{{reading_time minute=(t "1 min read") minutes=(t "% min read")}}</span>{{/if}}
+        </p>
+        {{> "feature-image"}}
+    </header>
+
+    <div class="text">
+        {{content}}
+    </div>
+
+    {{#if tags}}
+        <p class="topics">{{t "Topics"}}: {{tags separator=(t ", ")}}</p>
+    {{/if}}
+
+    {{#if @custom.show_author}}
+        {{#foreach authors visibility="all"}}
+            {{#if bio}}
+                <aside class="writer">
+                    {{#if profile_image}}<img src="{{img_url profile_image size="xs"}}" width="64" height="64" alt="" loading="lazy">{{/if}}
+                    <p><a href="{{url}}">{{name}}</a> {{bio}}</p>
+                </aside>
+            {{/if}}
+        {{/foreach}}
+    {{/if}}
+
+    {{#if @custom.catchword}}
+        {{#prev_post}}<a class="catchword" href="{{url}}"><span>{{t "Next"}}</span> {{title}}</a>{{/prev_post}}
+    {{/if}}
+</article>
+
+{{#if comments}}
+    <section class="folio comments" aria-label="{{t "Comments"}}">{{comments}}</section>
+{{/if}}
+
+{{#if @custom.more_from_topic}}{{#if primary_tag}}
+    {{#get "posts" filter="primary_tag:{{primary_tag.slug}}+id:-{{id}}" include="tags,authors" limit="3" as |more|}}
+        {{#if more}}
+            <section class="folio book one-page related">
+                <h2 class="section">{{t "More on {topic}" topic=../primary_tag.name}}</h2>
+                {{#foreach more}}{{> "entry"}}{{/foreach}}
+            </section>
+        {{/if}}
+    {{/get}}
+{{/if}}{{/if}}
+{{/post}}
