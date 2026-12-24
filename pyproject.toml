@@ -9,7 +9,7 @@ description = "Official Python client of the ArabyHost domain reseller API: chec
 readme = "README.md"
 license = { text = "MIT" }
 authors = [{ name = "ArabyHost", email = "support@arabyhost.com" }]
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 dependencies = []
 keywords = ["domain", "domain registration", "domain reseller", "registrar", "dns", "nameservers", "whois", "arabyhost", "hosting", "egypt"]
 classifiers = [

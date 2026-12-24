@@ -4,7 +4,7 @@
 
 Sell domain names from your own Python app. This is the official client of the [ArabyHost domain reseller API](https://arabyhost.com/en/domain-reseller/): check names, register, transfer and renew them, point them with nameservers or DNS records, and manage the owner, the lock and WHOIS privacy.
 
-- No dependencies. Python 3.9 or newer, with type hints.
+- No dependencies. Python 3.10 or newer, with type hints.
 - **A purchase is never made twice.** Every purchase carries your own invoice number. If the connection drops, the client sends it again and the API answers with the same order.
 - Prices and balance in **Egyptian pounds or US dollars**. Prepaid balance, no monthly fee.
 - Errors as one exception with a stable code, and messages in English or Arabic.

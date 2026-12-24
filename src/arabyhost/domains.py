@@ -17,7 +17,7 @@ PURCHASE_TIMEOUT = 90
 """Purchases wait for the registry, which can take up to a minute."""
 
 Answer = dict[str, Any]
-Send = Callable[[str, str, Mapping[str, str], "bytes | None", int], "tuple[int, bytes]"]
+Send = Callable[[str, str, Mapping[str, str], bytes | None, int], tuple[int, bytes]]
 
 
 class DomainResellerError(Exception):
@@ -67,7 +67,8 @@ class DomainReseller:
 
     def check_many(self, domains: Iterable[str]) -> list[Answer]:
         """Up to 50 names in one call."""
-        return self._data("POST", "/domains/check", {"domains": list(domains)})
+        rows: list[Answer] = self._call("POST", "/domains/check", {"domains": list(domains)})["data"]
+        return rows
 
     def register(self, domain: str, *, contact: Mapping[str, Any], request_id: str | int, **options: Any) -> Answer:
         """Registers a name and takes its price from your balance.
@@ -171,8 +172,9 @@ class DomainReseller:
             last = answer.get("meta", {}).get("last_page", 1)
             page += 1
 
-    def _data(self, method: str, path: str, body: Any = None, **options: Any) -> Any:
-        return self._call(method, path, body, **options)["data"]
+    def _data(self, method: str, path: str, body: Any = None, **options: Any) -> Answer:
+        data: Answer = self._call(method, path, body, **options)["data"]
+        return data
 
     # Every call here may be sent again when no answer came: reads and settings by nature, purchases by their request id.
     def _call(self, method: str, path: str, body: Any = None, *, query: Answer | None = None, timeout: int = TIMEOUT) -> Answer:
