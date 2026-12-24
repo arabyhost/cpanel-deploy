@@ -21,13 +21,13 @@ See the [n8n community nodes guide](https://docs.n8n.io/integrations/community-n
 
 The nodes use one credential, **ArabyHost Domain API**, which holds an API key (`ahdp_…`).
 
-1. [Open an account](https://panel.arabyhost.com/register), then open **Domain API** in the panel and switch the API on.
-2. Create a key and copy it. The key is shown once.
+1. [Open an account](https://panel.arabyhost.com/register) and send the short request on the **Domain reseller** page of the panel. ArabyHost reviews it within a working day and emails you.
+2. On the same page, now **Domain API**, create a key and copy it. The key is shown once.
 3. In n8n, create an **ArabyHost Domain API** credential and paste the key. n8n tests it by reading your account.
 
 A key can be held to the addresses you choose. n8n Cloud calls from several addresses, so either leave the key open to all or add [n8n Cloud's addresses](https://docs.n8n.io/manage-cloud/cloud-ip/) to it.
 
-Purchases are paid from the balance you add on the same page. You can also ask for a daily spending limit on your account.
+Purchases are paid from the balance you add on that page.
 
 ## Operations
 
