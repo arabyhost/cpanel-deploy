@@ -1,0 +1,20 @@
+{% load i18n languages %}{% get_current_language as LANGUAGE_CODE %}{% get_current_language_bidi as RTL %}{% other_languages as pages %}<!doctype html>
+<html lang="{{ LANGUAGE_CODE }}" dir="{{ RTL|yesno:"rtl,ltr" }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width">
+    <title>{% block title %}{% translate "Spice shop" %}{% endblock %}</title>
+    {% for code, name, url in pages %}<link rel="alternate" hreflang="{{ code }}" href="{{ url }}">
+    {% endfor %}
+    <style>
+      nav { display: flex; gap: 1rem; border-block-end: 1px solid #ddd; }
+      blockquote { margin-inline-start: 0; padding-inline-start: 1rem; border-inline-start: 3px solid #0a7; }
+    </style>
+  </head>
+  <body>
+    <nav>
+      {% for code, name, url in pages %}{% if code != LANGUAGE_CODE %}<a href="{{ url }}" lang="{{ code }}">{{ name }}</a>{% endif %}{% endfor %}
+    </nav>
+    {% block content %}{% endblock %}
+  </body>
+</html>

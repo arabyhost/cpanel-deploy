@@ -1,0 +1,6 @@
+{% extends "shop/base.html" %}{% load i18n %}
+{% block content %}
+<h1>{% translate "Spice shop" %}</h1>
+<p>{% blocktranslate count n=count %}{{ n }} product{% plural %}{{ n }} products{% endblocktranslate %}</p>
+<ul>{% for product in products %}<li><a href="{% url "product" product.slug %}"><bdi>{{ product.name }}</bdi></a></li>{% endfor %}</ul>
+{% endblock %}

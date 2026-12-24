@@ -1,0 +1,3 @@
+{% extends "shop/base.html" %}
+{% block title %}{{ product.name }}{% endblock %}
+{% block content %}<h1><bdi>{{ product.name }}</bdi></h1><time>{% now "j F Y" %}</time>{% endblock %}
