@@ -1,0 +1,118 @@
+network/dns-zone-check
+== sbolint
+Unable to find image 'aclemons/sbo-maintainer-tools:0.9.11' locally
+0.9.11: Pulling from aclemons/sbo-maintainer-tools
+7f151dc3b24e: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+d027b23aebda: Pulling fs layer
+3e7c6ab67366: Pulling fs layer
+44136fa355b3: Already exists
+4f4fb700ef54: Already exists
+5631ef881a94: Download complete
+d027b23aebda: Download complete
+3e7c6ab67366: Download complete
+3e7c6ab67366: Pull complete
+4f4fb700ef54: Pull complete
+d027b23aebda: Pull complete
+7f151dc3b24e: Download complete
+7f151dc3b24e: Pull complete
+Digest: sha256:ffe91b452c35307c67f42d14541002d274af8586cc5143855fd3d697ec0a4a1b
+Status: Downloaded newer image for aclemons/sbo-maintainer-tools:0.9.11
+sbolint: dns-zone-check checks out OK
+sbolint exit 0
+Unable to find image 'aclemons/slackware:15.0-full' locally
+15.0-full: Pulling from aclemons/slackware
+4eb63730e94e: Pulling fs layer
+129eba5e7f8d: Pulling fs layer
+da1a37aa65a3: Pulling fs layer
+44136fa355b3: Already exists
+da1a37aa65a3: Download complete
+33bfd2419ce9: Download complete
+129eba5e7f8d: Download complete
+da1a37aa65a3: Pull complete
+129eba5e7f8d: Pull complete
+4eb63730e94e: Download complete
+4eb63730e94e: Pull complete
+Digest: sha256:be6e72762a62c113e20ba227c7b2644bf29a4ad87d2a1791acaec720ab10058a
+Status: Downloaded newer image for aclemons/slackware:15.0-full
+Slackware 15.0
+Python 3.9.25
+/in.sh: line 1: node: command not found
+dns-zone-check-1.0.2.tar.gz: OK
+build exit 0
+-rw-r--r-- 1 root root 14502 Dec 24 23:51 /out/dns-zone-check-1.0.2-noarch-1_SBo.tgz
+drwxr-xr-x root/root         0 2026-12-24 23:51 ./
+drwxr-xr-x root/root         0 2026-12-24 23:51 install/
+-rw-r--r-- root/root      1091 2026-12-24 23:51 install/slack-desc
+drwxr-xr-x root/root         0 2026-12-24 23:51 usr/
+drwxr-xr-x root/root         0 2026-12-24 23:51 usr/bin/
+-rwxr-xr-x root/root       102 2026-12-24 23:51 usr/bin/dns-zone-check
+drwxr-xr-x root/root         0 2026-12-24 23:51 usr/doc/
+drwxr-xr-x root/root         0 2026-12-24 23:51 usr/doc/dns-zone-check-1.0.2/
+-rw-r--r-- root/root      1066 2026-12-24 18:37 usr/doc/dns-zone-check-1.0.2/LICENSE
+-rw-r--r-- root/root      4198 2026-12-24 18:37 usr/doc/dns-zone-check-1.0.2/README.md
+-rw-r--r-- root/root      2389 2026-12-24 23:51 usr/doc/dns-zone-check-1.0.2/dns-zone-check.SlackBuild
+drwxr-xr-x root/root         0 2026-12-24 23:51 usr/share/
+drwxr-xr-x root/root         0 2026-12-24 23:51 usr/share/dns-zone-check/
+drwxr-xr-x root/root         0 2026-12-24 18:37 usr/share/dns-zone-check/dnszone/
+-rw-r--r-- root/root       221 2026-12-24 18:37 usr/share/dns-zone-check/dnszone/__init__.py
+-rw-r--r-- root/root      1228 2026-12-24 18:37 usr/share/dns-zone-check/dnszone/__main__.py
+-rw-r--r-- root/root     14232 2026-12-24 18:37 usr/share/dns-zone-check/dnszone/checks.py
+-rw-r--r-- root/root      9181 2026-12-24 18:37 usr/share/dns-zone-check/dnszone/mail.py
+-rw-r--r-- root/root      7106 2026-12-24 18:37 usr/share/dns-zone-check/dnszone/parser.py
+Verifying package dns-zone-check-1.0.2-noarch-1_SBo.tgz.
+Installing package dns-zone-check-1.0.2-noarch-1_SBo.tgz:
+PACKAGE DESCRIPTION:
+# dns-zone-check (finds the mistakes in a DNS zone file)
+#
+# Reads a DNS zone file and names the line of each mistake before the
+# zone is live: the dot that is missing at the end of a name, a DMARC
+# record cut in two by a semicolon, a second SPF record. Reads the files
+# of BIND, NSD, Knot and PowerDNS and the answer of dig AXFR. Works
+# offline and asks no DNS server.
+#
+# Homepage: https://arabyhost.com/en/tools/zone-file-checker/
+#
+Package dns-zone-check-1.0.2-noarch-1_SBo.tgz installed.
+/tmp/z.zone:4:6: warning: One name server is not enough: when it is down, the domain is down.
+/tmp/z.zone:6:14: error: The dot at the end is missing, so DNS reads example.com.example.com.
+exit 1
+-:4:6: warning: One name server is not enough: when it is down, the domain is down.
+-:6:14: error: The dot at the end is missing, so DNS reads example.com.example.com.
+Checks DNS zone files.
+
+  dns-zone-check example.com.zone          name one file or several
+  dig @ns1.example.com example.com AXFR | dns-zone-check -
+
+try exit 0
+ls: cannot access '/usr/bin/dns-zone-check': No such file or directory
+ls: cannot access '/usr/share/dns-zone-check': No such file or directory
+== sbopkglint
+Using tests from /usr/share/sbo-maintainer-tools/sbopkglint.d
+Exploding /out/dns-zone-check-1.0.2-noarch-1_SBo.tgz to /tmp/SBo/sbopkglint.MEqH6Q ...OK
+Running pre-doinst test...OK
+Installing /out/dns-zone-check-1.0.2-noarch-1_SBo.tgz to /tmp/SBo/sbopkglint.MEqH6Q ...OK
+Running test: 05-basic-sanity...OK
+Running test: 10-docs...OK
+Running test: 15-noarch...OK
+Running test: 20-arch...OK
+Running test: 25-lafiles...OK
+Running test: 30-manpages...OK
+Running test: 35-desktop...OK
+Running test: 40-newconfig...OK
+Running test: 45-doinst...OK
+Running test: 50-icons...OK
+Running test: 60-usr_info...OK
+Running test: 65-python...OK
+Running test: 70-tmp_path...OK
+Running test: 75-static_libs...OK
+Running test: 85-perl...OK
+Running test: 90-terminfo...OK
+Running test: 95-pkgconfig...OK
+=== dns-zone-check-1.0.2-noarch-1_SBo.tgz: All tests passed
+sbopkglint exit 0
+usr/share/dns-zone-check/dnszone/mail.py
+usr/share/dns-zone-check/dnszone/parser.py
+
+Slackware package /out/dns-zone-check-1.0.2-noarch-1_SBo.tgz created.
+
