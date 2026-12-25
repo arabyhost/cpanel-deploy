@@ -1,0 +1,18 @@
+Unable to find image 'swipl:9.0.4' locally
+9.0.4: Pulling from library/swipl
+aaa8ad3b1337: Pulling fs layer
+70ba6f391a98: Pulling fs layer
+c48c48234e85: Pulling fs layer
+aaa8ad3b1337: Download complete
+70ba6f391a98: Download complete
+c48c48234e85: Download complete
+70ba6f391a98: Pull complete
+c48c48234e85: Pull complete
+aaa8ad3b1337: Pull complete
+Digest: sha256:014717febad51be52e9d5026d06a078bc6315f0c1101106a43c519a9db15285d
+Status: Downloaded newer image for swipl:9.0.4
+% PL-Unit: names ....................... passed 0.004 sec
+% PL-Unit: countries .............................................. passed 0.004 sec
+% PL-Unit: cases . passed 0.695 sec
+% All 70 tests passed
+exit 0
