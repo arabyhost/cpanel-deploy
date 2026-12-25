@@ -1,0 +1,32 @@
+plugin-catalog/agent_memory_es.yaml: warning: unknown top-level key 'homepage_url' (ignored by this validator)
+plugin-catalog/dosbox-full-auto.yaml: warning: unknown capabilities key 'provides_cli_commands'
+plugin-catalog/dosbox-full-auto.yaml: warning: unknown capabilities key 'provides_skills'
+plugin-catalog/dosbox-full-auto.yaml: warning: unknown capabilities key 'provides_slash_commands'
+plugin-catalog/hermes-agent-bridge.yaml: warning: unknown capabilities key 'provides_commands'
+plugin-catalog/hermes-gazette.yaml: warning: unknown capabilities key 'env'
+plugin-catalog/hermes-gazette.yaml: warning: unknown capabilities key 'hooks'
+plugin-catalog/hermes-gazette.yaml: warning: unknown capabilities key 'middleware'
+plugin-catalog/hermes-gazette.yaml: warning: unknown capabilities key 'tools'
+plugin-catalog/hermes-jobs.yaml: warning: unknown capabilities key 'provides_commands'
+plugin-catalog/hermes-regress.yaml: warning: unknown capabilities key 'provides_commands'
+plugin-catalog/hermes-shortcuts.yaml: warning: unknown capabilities key 'provides_commands'
+plugin-catalog/hermes-walrus-memory.yaml: warning: unknown top-level key 'homepage_url' (ignored by this validator)
+plugin-catalog/hermes-walrus-memory.yaml: warning: unknown top-level key 'optional_env' (ignored by this validator)
+plugin-catalog/hermes-wrm-pro.yaml: warning: unknown capabilities key 'provides_skills'
+plugin-catalog/incognito-private-mode.yaml: warning: unknown top-level key 'license' (ignored by this validator)
+plugin-catalog/othigai.yaml: warning: unknown capabilities key 'provides_commands'
+plugin-catalog/stack.yaml: warning: unknown top-level key 'homepage_url' (ignored by this validator)
+plugin-catalog/statejar.yaml: warning: unknown top-level key 'homepage_url' (ignored by this validator)
+plugin-catalog/svault.yaml: warning: unknown capabilities key 'hooks'
+plugin-catalog/svault.yaml: warning: unknown capabilities key 'tools'
+plugin-catalog/time-machine.yaml: warning: unknown capabilities key 'provides_commands'
+plugin-catalog/truthgate.yaml: warning: unknown capabilities key 'provides_commands'
+plugin-catalog/video-xray.yaml: warning: unknown top-level key 'hidden' (ignored by this validator)
+plugin-catalog/video-xray.yaml: warning: unknown top-level key 'homepage' (ignored by this validator)
+plugin-catalog/video-xray.yaml: warning: unknown top-level key 'slug' (ignored by this validator)
+plugin-catalog/video-xray.yaml: warning: unknown top-level key 'source' (ignored by this validator)
+plugin-catalog/video-xray.yaml: warning: unknown top-level key 'tagline' (ignored by this validator)
+plugin-catalog/video-xray.yaml: warning: unknown top-level key 'tags' (ignored by this validator)
+plugin-catalog/video-xray.yaml: warning: unknown top-level key 'trust' (ignored by this validator)
+OK: 3335 file(s) valid
+exit 0

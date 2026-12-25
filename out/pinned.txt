@@ -1,0 +1,16 @@
+::group::validate plugin-catalog/arabyhost.yaml
+repo=https://github.com/arabyhost/arabyhost-mcp sha=737899cabf19c222e84eb6eaa056f01c1f2dbda0 subdir=
+Cloning into '/tmp/tmp.aimuhykj/tmp.6gbzi_xy'...
+HEAD is now at 737899c 1.2.5: the skills say what to do in words, without commands
+
+✓ portable manifest — plugin.json parses (Agent Plugins v1)
+✓ manifest fields — name present
+✓ config schema — not declared
+✓ security scan — safe
+◆ Isolation — portable plugin (no Python): runs anywhere
+
+Validation passed.
+✅ PASS: plugin-catalog/arabyhost.yaml
+::endgroup::
+✅ PASS: all changed catalog entries validated at their pinned shas
+exit 0
