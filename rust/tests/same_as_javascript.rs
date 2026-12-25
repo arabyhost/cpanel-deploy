@@ -36,18 +36,38 @@ fn same_as_javascript() {
             wrong.push(format!("mine {answer}\nJS   {case}"));
         }
     }
-    assert!(wrong.is_empty(), "{} of {} differ:\n{}", wrong.len(), cases.len(), wrong[..wrong.len().min(20)].join("\n"));
+    assert!(
+        wrong.is_empty(),
+        "{} of {} differ:\n{}",
+        wrong.len(),
+        cases.len(),
+        wrong[..wrong.len().min(20)].join("\n")
+    );
 }
 
 #[test]
 fn there_and_back() {
     let text = "الشركة المتحدة للتجارة، القاهرة (مصر)";
-    for table in Table::ALL.iter().copied().filter(|&table| table != Table::Iso6) {
+    for table in Table::ALL
+        .iter()
+        .copied()
+        .filter(|&table| table != Table::Iso6)
+    {
         assert_eq!(fix(&garble(text, table, None)).text, text, "{table}");
-        assert_eq!(fix(&garble(&garble(text, table, None), Table::Win1252, None)).text, text, "{table}, twice");
+        assert_eq!(
+            fix(&garble(&garble(text, table, None), Table::Win1252, None)).text,
+            text,
+            "{table}, twice"
+        );
     }
-    assert_eq!(fix(&garble(text, Table::Win1252, Some(Table::Win1256))).text, text);
-    assert_eq!(garble("س 5 你", Table::Win1252, Some(Table::Win1256)), "Ó 5 ?");
+    assert_eq!(
+        fix(&garble(text, Table::Win1252, Some(Table::Win1256))).text,
+        text
+    );
+    assert_eq!(
+        garble("س 5 你", Table::Win1252, Some(Table::Win1256)),
+        "Ó 5 ?"
+    );
 }
 
 #[test]
@@ -61,8 +81,14 @@ fn files() {
 
 #[test]
 fn what_happened_in_words() {
-    assert_eq!(fix("Ø³Ù„Ø§Ù…").steps[0].to_string(), "UTF-8 read as Windows-1252");
-    assert_eq!(fix("ÓáÇã Úáíßã").steps[0].to_string(), "Windows-1256 read as Windows-1252");
+    assert_eq!(
+        fix("Ø³Ù„Ø§Ù…").steps[0].to_string(),
+        "UTF-8 read as Windows-1252"
+    );
+    assert_eq!(
+        fix("ÓáÇã Úáíßã").steps[0].to_string(),
+        "Windows-1256 read as Windows-1252"
+    );
 }
 
 /// Cut and joined in every way, damaged text must never make it panic or run for ever.
@@ -77,7 +103,27 @@ fn any_input() {
             fix(&b.iter().chain(a).collect::<String>());
         }
     }
-    for odd in ["\\", "\\u", "\\u06", "%u0", "&#", "&#x6", "&#x6;", "&#1599999999;", "&;", "=?", "=?a?b?", "=?utf-8?q?=?=", "=D8=", "=D8=\r\n", "%D8%", "%D8%8", "%D9%B\u{E9}", "\u{FEFF}", "\0"] {
+    for odd in [
+        "\\",
+        "\\u",
+        "\\u06",
+        "%u0",
+        "&#",
+        "&#x6",
+        "&#x6;",
+        "&#1599999999;",
+        "&;",
+        "=?",
+        "=?a?b?",
+        "=?utf-8?q?=?=",
+        "=D8=",
+        "=D8=\r\n",
+        "%D8%",
+        "%D8%8",
+        "%D9%B\u{E9}",
+        "\u{FEFF}",
+        "\0",
+    ] {
         fix(odd);
         fix(&format!("Ø³Ù„Ø§Ù… {odd}{odd}"));
     }

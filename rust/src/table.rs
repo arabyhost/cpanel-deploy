@@ -31,14 +31,27 @@ struct Signs {
 
 impl Table {
     /// Every table, in the order they are tried.
-    pub const ALL: &'static [Table] = &[Table::Win1252, Table::Win1256, Table::Mac, Table::Dos437, Table::Dos850, Table::Dos720, Table::Iso6];
+    pub const ALL: &'static [Table] = &[
+        Table::Win1252,
+        Table::Win1256,
+        Table::Mac,
+        Table::Dos437,
+        Table::Dos850,
+        Table::Dos720,
+        Table::Iso6,
+    ];
 
     fn signs(self) -> &'static Signs {
         static ALL: OnceLock<Vec<Signs>> = OnceLock::new();
         let all = ALL.get_or_init(|| {
             let signs = |text: &&str| {
                 let upper: Vec<char> = text.chars().collect();
-                let mut bytes: Vec<(char, u8)> = upper.iter().copied().zip(128..=255).filter(|(sign, _)| *sign != '\0').collect();
+                let mut bytes: Vec<(char, u8)> = upper
+                    .iter()
+                    .copied()
+                    .zip(128..=255)
+                    .filter(|(sign, _)| *sign != '\0')
+                    .collect();
                 bytes.sort_unstable();
                 Signs { upper, bytes }
             };
@@ -50,7 +63,10 @@ impl Table {
     /// The byte 80 or above that a sign stands for.
     pub(crate) fn byte(self, sign: char) -> Option<u8> {
         let bytes = &self.signs().bytes;
-        bytes.binary_search_by_key(&sign, |&(sign, _)| sign).ok().map(|at| bytes[at].1)
+        bytes
+            .binary_search_by_key(&sign, |&(sign, _)| sign)
+            .ok()
+            .map(|at| bytes[at].1)
     }
 
     /// The sign of a byte 80 or above. Nothing for an unused one.
@@ -61,7 +77,16 @@ impl Table {
     /// Bytes read with this table.
     pub(crate) fn text(self, bytes: &[u8]) -> String {
         let upper = &self.signs().upper;
-        bytes.iter().map(|&b| if b.is_ascii() { char::from(b) } else { upper[usize::from(b) - 128] }).collect()
+        bytes
+            .iter()
+            .map(|&b| {
+                if b.is_ascii() {
+                    char::from(b)
+                } else {
+                    upper[usize::from(b) - 128]
+                }
+            })
+            .collect()
     }
 }
 
@@ -82,8 +107,14 @@ impl fmt::Display for Table {
 /// What a repaired sign may be: Arabic, its marks and shapes, emoji, or a sign from the tables themselves (damaged twice).
 pub(crate) fn is_expected(c: char) -> bool {
     match c {
-        '\u{60C}'..='\u{60F}' | '\u{61B}'..='\u{6FF}' | '\u{2000}'..='\u{206F}' | '\u{20A0}'..='\u{20CF}' => true,
-        '\u{2190}'..='\u{22FF}' | '\u{2500}'..='\u{25FF}' | '\u{2600}'..='\u{27BF}' | '\u{FB50}'..='\u{FDFF}' => true,
+        '\u{60C}'..='\u{60F}'
+        | '\u{61B}'..='\u{6FF}'
+        | '\u{2000}'..='\u{206F}'
+        | '\u{20A0}'..='\u{20CF}' => true,
+        '\u{2190}'..='\u{22FF}'
+        | '\u{2500}'..='\u{25FF}'
+        | '\u{2600}'..='\u{27BF}'
+        | '\u{FB50}'..='\u{FDFF}' => true,
         '\u{FE0F}' | '\u{FE70}'..='\u{FEFF}' | '\u{FFFD}' | '\u{1F000}'..='\u{1FAFF}' => true,
         _ => !c.is_ascii() && Table::ALL.iter().any(|table| table.byte(c).is_some()),
     }

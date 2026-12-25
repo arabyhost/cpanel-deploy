@@ -88,7 +88,12 @@ pub struct Fixed {
 /// assert!(fix("Café à Paris").steps.is_empty());
 /// ```
 pub fn fix(input: &str) -> Fixed {
-    let mut fixed = Fixed { text: input.to_owned(), steps: Vec::new(), guessed: 0, lost: 0 };
+    let mut fixed = Fixed {
+        text: input.to_owned(),
+        steps: Vec::new(),
+        guessed: 0,
+        lost: 0,
+    };
     // Text can be damaged several times over, so every round undoes one step.
     for _ in 0..6 {
         match repair(&fixed.text) {
@@ -114,7 +119,10 @@ pub fn fix(input: &str) -> Fixed {
 /// ```
 pub fn decode(bytes: &[u8]) -> String {
     let wide = |join: fn([u8; 2]) -> u16| {
-        let units: Vec<u16> = bytes[2..].chunks_exact(2).map(|pair| join([pair[0], pair[1]])).collect();
+        let units: Vec<u16> = bytes[2..]
+            .chunks_exact(2)
+            .map(|pair| join([pair[0], pair[1]]))
+            .collect();
         String::from_utf16_lossy(&units)
     };
     match bytes {
@@ -138,7 +146,16 @@ pub fn garble(text: &str, read_as: Table, saved_as: Option<Table>) -> String {
     match saved_as {
         None => read_as.text(text.as_bytes()),
         Some(table) => {
-            let bytes: Vec<u8> = text.chars().map(|c| if c.is_ascii() { c as u8 } else { table.byte(c).unwrap_or(b'?') }).collect();
+            let bytes: Vec<u8> = text
+                .chars()
+                .map(|c| {
+                    if c.is_ascii() {
+                        c as u8
+                    } else {
+                        table.byte(c).unwrap_or(b'?')
+                    }
+                })
+                .collect();
             read_as.text(&bytes)
         }
     }
@@ -153,23 +170,46 @@ struct Repair {
 /// One round: the last thing that happened to the text, undone.
 fn repair(text: &str) -> Option<Repair> {
     if let Some((plain, step)) = written::read(text).filter(|(plain, _)| plain != text) {
-        return Some(Repair { text: plain, step, guessed: 0 });
+        return Some(Repair {
+            text: plain,
+            step,
+            guessed: 0,
+        });
     }
 
     let signs: Vec<char> = text.chars().collect();
     let mut best: Option<(f64, Repair)> = None;
     let mut consider = |score: f64, made: Vec<char>, step: Step, guessed: usize| {
         if best.as_ref().map_or(true, |(top, _)| score > *top) {
-            best = Some((score, Repair { text: made.into_iter().collect(), step, guessed }));
+            best = Some((
+                score,
+                Repair {
+                    text: made.into_iter().collect(),
+                    step,
+                    guessed,
+                },
+            ));
         }
     };
     let mut found = false;
-    for read_as in [Table::Win1252, Table::Win1256, Table::Mac, Table::Dos437, Table::Dos850, Table::Dos720] {
+    for read_as in [
+        Table::Win1252,
+        Table::Win1256,
+        Table::Mac,
+        Table::Dos437,
+        Table::Dos850,
+        Table::Dos720,
+    ] {
         if let Some((made, guessed, used)) = utf8(&signs, read_as) {
             // No letters yet can still be right: it was damaged more than once, and the next round goes on.
             let gained = made.iter().any(|&c| is_arabic(c) || is_shape(c));
             found = true;
-            consider(used as f64 - guessed as f64 + if gained { 1.0 } else { 0.0 }, made, Step::Utf8 { read_as }, guessed);
+            consider(
+                used as f64 - guessed as f64 + if gained { 1.0 } else { 0.0 },
+                made,
+                Step::Utf8 { read_as },
+                guessed,
+            );
         }
     }
     if !found {
@@ -177,7 +217,12 @@ fn repair(text: &str) -> Option<Repair> {
             for saved_as in [Table::Win1256, Table::Iso6] {
                 if let Some((made, left)) = one_byte(&signs, saved_as, read_as) {
                     let usual = if saved_as == Table::Win1256 { 0.4 } else { 0.0 };
-                    consider(likely(&made) - left as f64 * 2.0 + usual, made, Step::OneByte { saved_as, read_as }, 0);
+                    consider(
+                        likely(&made) - left as f64 * 2.0 + usual,
+                        made,
+                        Step::OneByte { saved_as, read_as },
+                        0,
+                    );
                 }
             }
         }
@@ -197,7 +242,11 @@ fn repair(text: &str) -> Option<Repair> {
     } else {
         return None;
     };
-    Some(Repair { text: made.into_iter().collect(), step, guessed: 0 })
+    Some(Repair {
+        text: made.into_iter().collect(),
+        step,
+        guessed: 0,
+    })
 }
 
 /// UTF-8 read with a one-byte table. Only whole, valid sequences are put back, so good text beside the signs stays
@@ -205,14 +254,16 @@ fn repair(text: &str) -> Option<Repair> {
 fn utf8(text: &[char], table: Table) -> Option<(Vec<char>, usize, usize)> {
     // These two tables hold Arabic letters themselves, so one letter that doesn't fit means it is real text.
     let arabic_table = matches!(table, Table::Win1256 | Table::Dos720);
-    let (mut out, mut guessed, mut hits, mut longest) = (Vec::with_capacity(text.len()), 0, 0, 0usize);
+    let (mut out, mut guessed, mut hits, mut longest) =
+        (Vec::with_capacity(text.len()), 0, 0, 0usize);
     for (run, high) in runs(text, |c| !c.is_ascii()) {
         if !high {
             out.extend_from_slice(run);
             continue;
         }
         let bytes: Vec<u8> = run.iter().map(|&c| table.byte(c).unwrap_or(0)).collect();
-        let (mut made, mut good, mut used, mut bad, mut filled, mut i) = (Vec::with_capacity(run.len()), 0usize, 0, 0, 0, 0);
+        let (mut made, mut good, mut used, mut bad, mut filled, mut i) =
+            (Vec::with_capacity(run.len()), 0usize, 0, 0, 0, 0);
         while i < bytes.len() {
             if let Some((sign, size)) = sequence(&bytes[i..]) {
                 made.push(sign);
@@ -258,11 +309,16 @@ fn sequence(bytes: &[u8]) -> Option<(char, usize)> {
         0xF0..=0xF4 => (4, 7),
         _ => return None,
     };
-    let point = bytes.get(1..size)?.iter().try_fold(u32::from(bytes[0] & mask), |point, &byte| match byte {
-        0x80..=0xBF => Some(point << 6 | u32::from(byte & 63)),
-        _ => None,
-    })?;
-    char::from_u32(point).filter(|&sign| table::is_expected(sign)).map(|sign| (sign, size))
+    let point = bytes.get(1..size)?.iter().try_fold(
+        u32::from(bytes[0] & mask),
+        |point, &byte| match byte {
+            0x80..=0xBF => Some(point << 6 | u32::from(byte & 63)),
+            _ => None,
+        },
+    )?;
+    char::from_u32(point)
+        .filter(|&sign| table::is_expected(sign))
+        .map(|sign| (sign, size))
 }
 
 /// One-byte Arabic read as a Western table: "ÇáÓáÇã". Gives the text and how many signs were left.
@@ -273,7 +329,13 @@ fn one_byte(text: &[char], saved_as: Table, read_as: Table) -> Option<(Vec<char>
     }
     let (mut out, mut hits, mut left) = (Vec::with_capacity(text.len()), 0, 0);
     for (run, high) in runs(text, |c| !c.is_ascii()) {
-        let made: Option<Vec<char>> = if high { run.iter().map(|&c| read_as.byte(c).and_then(|b| saved_as.sign(b))).collect() } else { None };
+        let made: Option<Vec<char>> = if high {
+            run.iter()
+                .map(|&c| read_as.byte(c).and_then(|b| saved_as.sign(b)))
+                .collect()
+        } else {
+            None
+        };
         match made {
             Some(made) => {
                 hits += made.iter().filter(|&&c| is_arabic(c)).count();
@@ -298,19 +360,29 @@ fn one_byte(text: &[char], saved_as: Table, read_as: Table) -> Option<(Vec<char>
 
 fn lost(text: &str) -> usize {
     let signs: Vec<char> = text.chars().collect();
-    let gone = runs(&signs, |c| c == '\u{FFFD}').filter(|(_, matches)| *matches).count();
-    gone + runs(&signs, |c| c == '?').filter(|(run, matches)| *matches && run.len() > 2).count()
+    let gone = runs(&signs, |c| c == '\u{FFFD}')
+        .filter(|(_, matches)| *matches)
+        .count();
+    gone + runs(&signs, |c| c == '?')
+        .filter(|(run, matches)| *matches && run.len() > 2)
+        .count()
 }
 
 /// Signs that are neither plain nor Arabic.
 fn foreign(text: &[char]) -> usize {
-    text.iter().filter(|&&c| !c.is_ascii() && !('\u{600}'..='\u{6FF}').contains(&c)).map(|c| c.len_utf16()).sum()
+    text.iter()
+        .filter(|&&c| !c.is_ascii() && !('\u{600}'..='\u{6FF}').contains(&c))
+        .map(|c| c.len_utf16())
+        .sum()
 }
 
 /// How usual the letters are in Arabic. Tells two readings of the same bytes apart.
 fn likely(text: &[char]) -> f64 {
     let (mut count, mut sum) = (0u32, 0.0);
-    for &c in text.iter().filter(|c| matches!(c, '\u{621}'..='\u{652}' | '\u{671}'..='\u{6D3}')) {
+    for &c in text
+        .iter()
+        .filter(|c| matches!(c, '\u{621}'..='\u{652}' | '\u{671}'..='\u{6D3}'))
+    {
         count += 1;
         sum += (common(c) / 1000.0).ln();
     }
@@ -385,11 +457,17 @@ fn width(text: &[char]) -> usize {
 }
 
 /// The text cut into stretches that match and stretches that don't.
-pub(crate) fn runs<'a>(text: &'a [char], test: impl Fn(char) -> bool + 'a) -> impl Iterator<Item = (&'a [char], bool)> + 'a {
+pub(crate) fn runs<'a>(
+    text: &'a [char],
+    test: impl Fn(char) -> bool + 'a,
+) -> impl Iterator<Item = (&'a [char], bool)> + 'a {
     let mut rest = text;
     std::iter::from_fn(move || {
         let matches = test(*rest.first()?);
-        let end = rest.iter().position(|&c| test(c) != matches).unwrap_or(rest.len());
+        let end = rest
+            .iter()
+            .position(|&c| test(c) != matches)
+            .unwrap_or(rest.len());
         let (run, after) = rest.split_at(end);
         rest = after;
         Some((run, matches))

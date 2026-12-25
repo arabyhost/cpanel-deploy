@@ -16,7 +16,10 @@ enum Form {
 fn form(c: char) -> Option<Form> {
     const FORMS: [Form; 4] = [Form::Alone, Form::Last, Form::First, Form::Middle];
     /// How many shapes each letter has, from ء to ي. The rest are the pairs of لا.
-    const SIZES: [u32; 36] = [1, 2, 2, 2, 2, 4, 2, 4, 2, 4, 4, 4, 4, 4, 2, 2, 2, 2, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 2, 2, 4];
+    const SIZES: [u32; 36] = [
+        1, 2, 2, 2, 2, 4, 2, 4, 2, 4, 4, 4, 4, 4, 2, 2, 2, 2, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4,
+        4, 4, 4, 2, 2, 4,
+    ];
     let mut at = match c {
         '\u{FE80}'..='\u{FEFC}' => u32::from(c) - 0xFE80,
         _ => return None,
@@ -37,11 +40,22 @@ pub(crate) fn is_shape(c: char) -> bool {
 /// True when the shapes run backwards: words that begin with a last shape and end with a first one.
 pub(crate) fn are_backwards(text: &[char]) -> bool {
     let (mut yes, mut no) = (0, 0);
-    for (word, _) in runs(text, |c| matches!(c, '\u{FE80}'..='\u{FEFC}' | '\u{64B}'..='\u{652}')).filter(|(_, matches)| *matches) {
+    for (word, _) in runs(
+        text,
+        |c| matches!(c, '\u{FE80}'..='\u{FEFC}' | '\u{64B}'..='\u{652}'),
+    )
+    .filter(|(_, matches)| *matches)
+    {
         let forms: Vec<Form> = word.iter().filter_map(|&c| form(c)).collect();
         for pair in forms.windows(2) {
-            no += u32::from(matches!(pair, [Form::First | Form::Middle, Form::Middle | Form::Last]));
-            yes += u32::from(matches!(pair, [Form::Last | Form::Middle, Form::Middle | Form::First]));
+            no += u32::from(matches!(
+                pair,
+                [Form::First | Form::Middle, Form::Middle | Form::Last]
+            ));
+            yes += u32::from(matches!(
+                pair,
+                [Form::Last | Form::Middle, Form::Middle | Form::First]
+            ));
         }
     }
     yes > no
@@ -54,7 +68,10 @@ pub(crate) fn are_backwards_plain(text: &[char]) -> bool {
         if !matches || word.len() < 3 {
             continue;
         }
-        right += u32::from(matches!(word, [.., 'ة'] | ['ا', 'ل', ..] | ['و' | 'ف' | 'ب' | 'ك', 'ا', 'ل', ..]));
+        right += u32::from(matches!(
+            word,
+            [.., 'ة'] | ['ا', 'ل', ..] | ['و' | 'ف' | 'ب' | 'ك', 'ا', 'ل', ..]
+        ));
         wrong += u32::from(matches!(word, ['ة', ..] | [.., 'ل', 'ا']));
         sure |= word[0] == 'ة';
     }
@@ -76,16 +93,24 @@ pub(crate) fn turn_lines(text: &[char]) -> Vec<char> {
 }
 
 fn turn_back(line: &mut [char]) {
-    let plain = |c: char| c.is_ascii_alphanumeric() || matches!(c, '\u{660}'..='\u{669}' | '\u{6F0}'..='\u{6F9}');
+    let plain = |c: char| {
+        c.is_ascii_alphanumeric() || matches!(c, '\u{660}'..='\u{669}' | '\u{6F0}'..='\u{6F9}')
+    };
     let mut i = 0;
     while i < line.len() {
         if !plain(line[i]) {
             i += 1;
             continue;
         }
-        let run = line[i..].iter().position(|&c| !plain(c) && !".,:/%@_+-".contains(c)).map_or(line.len(), |n| i + n);
+        let run = line[i..]
+            .iter()
+            .position(|&c| !plain(c) && !".,:/%@_+-".contains(c))
+            .map_or(line.len(), |n| i + n);
         // The signs between two numbers belong to them, the ones after the last number do not.
-        let end = line[i..run].iter().rposition(|&c| plain(c)).map_or(i + 1, |n| i + n + 1);
+        let end = line[i..run]
+            .iter()
+            .rposition(|&c| plain(c))
+            .map_or(i + 1, |n| i + n + 1);
         line[i..end].reverse();
         i = end;
     }

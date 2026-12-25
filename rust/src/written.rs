@@ -24,7 +24,9 @@ pub(crate) fn read(text: &str) -> Option<(String, Step)> {
         }
     }
     if any(bytes, |s| arabic_pair(s, b'=')) {
-        let joined = replace(bytes, |s| line_end(s.strip_prefix(b"=")?).map(|n| (String::new(), n + 1)));
+        let joined = replace(bytes, |s| {
+            line_end(s.strip_prefix(b"=")?).map(|n| (String::new(), n + 1))
+        });
         if let Some(made) = pairs(joined.as_bytes(), b'=') {
             return Some((made, Step::Quoted));
         }
@@ -94,8 +96,14 @@ fn entity(s: &[u8]) -> Option<(String, usize)> {
     let body = s.strip_prefix(b"&")?;
     let end = body.iter().take(10).position(|&b| b == b';')?;
     let sign = match &body[..end] {
-        [b'#', b'x' | b'X', digits @ ..] if (2..=6).contains(&digits.len()) => char::from_u32(hex(digits)?)?,
-        [b'#', digits @ ..] if (2..=7).contains(&digits.len()) && digits.iter().all(u8::is_ascii_digit) => char::from_u32(number(digits, 10)?)?,
+        [b'#', b'x' | b'X', digits @ ..] if (2..=6).contains(&digits.len()) => {
+            char::from_u32(hex(digits)?)?
+        }
+        [b'#', digits @ ..]
+            if (2..=7).contains(&digits.len()) && digits.iter().all(u8::is_ascii_digit) =>
+        {
+            char::from_u32(number(digits, 10)?)?
+        }
         name => named(name)?,
     };
     (sign != '\0').then(|| (sign.to_string(), end + 2))
@@ -129,7 +137,11 @@ const SLASHES: usize = 64;
 
 /// The length of `\u`, `\\u` or `%u` at the start.
 fn escape_mark(s: &[u8]) -> Option<usize> {
-    let slashes = if s.first() == Some(&b'%') { 1 } else { run(s, SLASHES, |b| b == b'\\') };
+    let slashes = if s.first() == Some(&b'%') {
+        1
+    } else {
+        run(s, SLASHES, |b| b == b'\\')
+    };
     (slashes > 0 && matches!(s.get(slashes), Some(b'u' | b'U'))).then_some(slashes + 1)
 }
 
@@ -138,7 +150,11 @@ fn arabic_escape(s: &[u8]) -> Option<()> {
     let s = &s[escape_mark(s)?..];
     match s {
         [b'0', b'6', a, b, ..] | [b'6', a, b, ..] if hex(&[*a, *b]).is_some() => Some(()),
-        [b'f' | b'F', b'b' | b'd' | b'e' | b'B' | b'D' | b'E', a, b, ..] if hex(&[*a, *b]).is_some() => Some(()),
+        [b'f' | b'F', b'b' | b'd' | b'e' | b'B' | b'D' | b'E', a, b, ..]
+            if hex(&[*a, *b]).is_some() =>
+        {
+            Some(())
+        }
         _ => None,
     }
 }
@@ -153,7 +169,10 @@ fn escape(s: &[u8]) -> Option<(u16, usize)> {
     let open = usize::from(s.get(mark) == Some(&b'{'));
     let start = mark + open;
     let unit = hex(s.get(start..start + 4)?)?;
-    Some((unit as u16, start + 4 + usize::from(s.get(start + 4) == Some(&b'}'))))
+    Some((
+        unit as u16,
+        start + 4 + usize::from(s.get(start + 4) == Some(&b'}')),
+    ))
 }
 
 fn unescape(text: &str) -> String {
@@ -164,7 +183,9 @@ fn unescape(text: &str) -> String {
             units.push(unit);
             i += length;
         } else {
-            let end = (i + 1..s.len()).find(|&end| text.is_char_boundary(end)).unwrap_or(s.len());
+            let end = (i + 1..s.len())
+                .find(|&end| text.is_char_boundary(end))
+                .unwrap_or(s.len());
             units.extend(text[i..end].encode_utf16());
             i = end;
         }
@@ -174,7 +195,9 @@ fn unescape(text: &str) -> String {
     let made = replace(made.as_bytes(), |s| {
         let slashes = run(s, SLASHES, |b| b == b'\\');
         match s.get(slashes) {
-            Some(&sign @ (b'/' | b'"')) if slashes > 0 => Some((char::from(sign).to_string(), slashes + 1)),
+            Some(&sign @ (b'/' | b'"')) if slashes > 0 => {
+                Some((char::from(sign).to_string(), slashes + 1))
+            }
             _ => None,
         }
     });
@@ -190,9 +213,13 @@ fn unescape(text: &str) -> String {
 /// The name of the table and the way of `=?utf-8?B?`, with its length.
 fn encoded_word(s: &[u8]) -> Option<(&[u8], u8, usize)> {
     let s = s.strip_prefix(b"=?")?;
-    let name = run(s, usize::MAX, |b| b.is_ascii_alphanumeric() || b == b'_' || b == b'-');
+    let name = run(s, usize::MAX, |b| {
+        b.is_ascii_alphanumeric() || b == b'_' || b == b'-'
+    });
     match &s[name..] {
-        [b'?', way @ (b'b' | b'B' | b'q' | b'Q'), b'?', ..] if name > 0 => Some((&s[..name], way.to_ascii_lowercase(), name + 5)),
+        [b'?', way @ (b'b' | b'B' | b'q' | b'Q'), b'?', ..] if name > 0 => {
+            Some((&s[..name], way.to_ascii_lowercase(), name + 5))
+        }
         _ => None,
     }
 }
@@ -209,8 +236,16 @@ fn headers(s: &[u8]) -> String {
         let length = run(&s[start..], usize::MAX, |b| b != b'?');
         s[start + length..].starts_with(b"?=").then_some(())?;
         let body = &s[start..start + length];
-        let bytes = if way == b'b' { base64(body)? } else { quoted(body) };
-        let made = if name.eq_ignore_ascii_case(b"windows-1256") { Table::Win1256.text(&bytes) } else { utf8_text(&bytes)? };
+        let bytes = if way == b'b' {
+            base64(body)?
+        } else {
+            quoted(body)
+        };
+        let made = if name.eq_ignore_ascii_case(b"windows-1256") {
+            Table::Win1256.text(&bytes)
+        } else {
+            utf8_text(&bytes)?
+        };
         Some((made, start + length + 2))
     })
 }
@@ -218,15 +253,27 @@ fn headers(s: &[u8]) -> String {
 fn quoted(body: &[u8]) -> Vec<u8> {
     let (mut out, mut i) = (Vec::with_capacity(body.len()), 0);
     while i < body.len() {
-        let byte = if body[i] == b'=' { body.get(i + 1..i + 3).and_then(hex) } else { None };
-        out.push(byte.map_or(if body[i] == b'_' { b' ' } else { body[i] }, |byte| byte as u8));
+        let byte = if body[i] == b'=' {
+            body.get(i + 1..i + 3).and_then(hex)
+        } else {
+            None
+        };
+        out.push(
+            byte.map_or(if body[i] == b'_' { b' ' } else { body[i] }, |byte| {
+                byte as u8
+            }),
+        );
         i += if byte.is_some() { 3 } else { 1 };
     }
     out
 }
 
 fn base64(body: &[u8]) -> Option<Vec<u8>> {
-    let mut signs: Vec<u8> = body.iter().copied().filter(|b| !b.is_ascii_whitespace()).collect();
+    let mut signs: Vec<u8> = body
+        .iter()
+        .copied()
+        .filter(|b| !b.is_ascii_whitespace())
+        .collect();
     while signs.last() == Some(&b'=') {
         signs.pop();
     }
@@ -269,14 +316,18 @@ fn arabic_pair(s: &[u8], mark: u8) -> Option<()> {
             after = &after[1 + n..];
         }
     }
-    matches!(after, [first, b'8' | b'9' | b'a' | b'b' | b'A' | b'B', ..] if *first == mark).then_some(())
+    matches!(after, [first, b'8' | b'9' | b'a' | b'b' | b'A' | b'B', ..] if *first == mark)
+        .then_some(())
 }
 
 /// Every run of pairs that is good UTF-8, when at least one of them holds Arabic.
 fn pairs(s: &[u8], mark: u8) -> Option<String> {
     let done = std::cell::Cell::new(false);
     let made = replace(s, |s| {
-        let bytes: Vec<u8> = s.chunks_exact(3).map_while(|three| pair(three, mark)).collect();
+        let bytes: Vec<u8> = s
+            .chunks_exact(3)
+            .map_while(|three| pair(three, mark))
+            .collect();
         if bytes.is_empty() {
             return None;
         }
