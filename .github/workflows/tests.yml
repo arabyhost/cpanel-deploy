@@ -6,7 +6,7 @@ on:
   pull_request:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   kanboard:
@@ -19,7 +19,12 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - run: docker pull -q "kanboard/kanboard:${{ matrix.version }}"
-      - run: python3 tests/e2e.py "${{ matrix.version }}" live
+      - run: python3 tests/e2e.py "${{ matrix.version }}" live 2>&1 | tee report.txt; exit ${PIPESTATUS[0]}
+      - name: Leave the output
+        if: always()
+        run: |
+          mkdir out && cp report.txt out/ && cd out && git init -q -b x && git add -A && git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm report
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "x:kb-report-${{ matrix.version }}"
 
   package:
     runs-on: ubuntu-latest
