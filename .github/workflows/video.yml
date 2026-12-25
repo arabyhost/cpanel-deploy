@@ -10,8 +10,7 @@ jobs:
     timeout-minutes: 30
     env:
       TEST_KEY: ahdp_test_n8nvideo${{ github.run_number }}
-      MODEL: qwen2.5:3b
-      REHEARSE: '1'
+      MODEL: qwen2.5:7b
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -40,7 +39,7 @@ jobs:
       - name: keep it
         if: always()
         run: |
-          python3 video/make-video.py | tee -a /tmp/shots/steps.log || true
+          sudo apt-get update > /dev/null 2>&1; sudo apt-get install -y ffmpeg > /dev/null 2>&1; python3 video/make-video.py 2>&1 | tee -a /tmp/shots/steps.log || true
           docker logs n8n 2>&1 | tail -60 > /tmp/shots/n8n.txt || true; tail -30 /tmp/ollama.log > /tmp/shots/ollama.txt || true
           cd /tmp/shots && git init -q -b p && git add -A && git -c user.name=t -c user.email=t@example.com commit -q -m video
           git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" p:n8n-video-out

@@ -237,7 +237,7 @@ try {
   await click(page.locator('[data-test-id="canvas-chat"] textarea').first(), { after: 200 });
   const chat = () => page.evaluate(() => document.querySelector('[data-test-id=canvas-chat]')?.innerText || '');
   const full = (s) => /example\.net/.test(s) && /nile-books\.com/.test(s);
-  await type('Use the ArabyHost tool: which domains do I own, and on what date does each one expire?', 34); await sleep(300);
+  await type('Get my domains from ArabyHost and list each one with its expiry date.', 34); await sleep(300);
   await page.keyboard.press('Enter'); log('asked');
   for (let round = 0; round < 2; round++) {
     const from = Date.now();
