@@ -1,0 +1,30 @@
+Xlib:  extension "DPMS" missing on display ":99".
+
+(cinnamon:14203): mutter-WARNING **: 04:02:00.985: Failed to use linear monitor configuration: Invalid mode 1100x760 (-nan) for monitor 'unknown unknown'
+
+(cinnamon:14203): mutter-WARNING **: 04:02:00.985: Failed to use fallback monitor configuration: Invalid mode 1100x760 (-nan) for monitor 'unknown unknown'
+Xlib:  extension "DPMS" missing on display ":99".
+Gjs-Message: 04:02:01.017: Profiler is disabled. Not setting up signals.
+Gjs-Message: 04:02:01.119: JS LOG: About to start Cinnamon (X11 backend)
+Gjs-Message: 04:02:01.142: JS LOG: [LookingGlass/info] Cinnamon.AppSystem.get_default() started in 22 ms
+Gjs-Message: 04:02:01.144: JS LOG: [LookingGlass/info] loading default theme
+Gjs-Message: 04:02:01.307: JS LOG: [LookingGlass/info] loaded at Fri Dec 25 2026 04:02:01 GMT+0000 (التوقيت العالمي المنسق)
+Gjs-Message: 04:02:01.307: JS LOG: Cinnamon started at Fri Dec 25 2026 04:02:01 GMT+0000 (التوقيت العالمي المنسق)
+Gjs-Message: 04:02:01.310: JS LOG: [LookingGlass/info] ExtensionSystem started in 0 ms
+Gjs-Message: 04:02:01.311: JS LOG: [LookingGlass/info] DeskletManager started in 1 ms
+Gjs-Message: 04:02:01.311: JS LOG: [LookingGlass/info] SearchProviderManager started in 1 ms
+Gjs-Message: 04:02:01.336: JS LOG: [LookingGlass/info] Installing settings for domain-expiry@arabyhost
+Gjs-Message: 04:02:01.336: JS LOG: [LookingGlass/info] Settings successfully installed for domain-expiry@arabyhost
+Gjs-Message: 04:02:01.353: JS LOG: [LookingGlass/info] Loaded applet domain-expiry@arabyhost in 31 ms
+Gjs-Message: 04:02:01.371: JS LOG: [LookingGlass/info] Installing settings for calendar@cinnamon.org
+Gjs-Message: 04:02:01.371: JS LOG: [LookingGlass/info] Settings successfully installed for calendar@cinnamon.org
+Gjs-Message: 04:02:01.397: JS LOG: [LookingGlass/info] Loaded applet calendar@cinnamon.org in 44 ms
+
+(cinnamon:14203): XApp-WARNING **: 04:02:01.442: Switcheroo-control doesn't appear to be running, checking for Ubuntu support...
+Gjs-Message: 04:02:01.456: JS LOG: [LookingGlass/info] GPU offload supported: false
+Gjs-Message: 04:02:01.464: JS LOG: [LookingGlass/info] Installing settings for menu@cinnamon.org
+Gjs-Message: 04:02:01.465: JS LOG: [LookingGlass/info] Settings successfully installed for menu@cinnamon.org
+Gjs-Message: 04:02:01.511: JS LOG: [LookingGlass/info] Loaded applet menu@cinnamon.org in 114 ms
+Gjs-Message: 04:02:01.511: JS LOG: [LookingGlass/info] AppletManager started in 203 ms
+Gjs-Message: 04:02:01.513: JS LOG: [LookingGlass/info] Cinnamon took 394 ms to start
+Gjs-Message: 04:02:05.490: JS LOG: Enabling WindowAttentionHandler
