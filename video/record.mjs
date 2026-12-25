@@ -174,7 +174,7 @@ try {
 
   // 3. which names are free
   await part('check', async () => {
-  await fill('domains', 'nile-books.com, taken-name.com, example.com');
+  await fill('domains', 'nile-books.com');
   await execute(); await hover('output-panel', 2600); await picture('05-check'); log('checked'); await closeNdv();
   });
 
@@ -186,24 +186,18 @@ try {
   await execute(); await hover('output-panel', 2600); await picture('06-register'); log('registered'); await closeNdv();
   });
 
-  // 5. a DNS record on it, chosen from the account's own list
+  // 5. a DNS record on a name of the account, chosen from the node's own list, and the whole zone after it
   await part('record', async () => {
   await addAfterLast('Create DNS record');
-  await fromList('domain', 'nile-books.com');
+  await fromList('domain', 'example.net');
   await choose('type', 'A');
   await fill('host', 'shop'); await fill('value', '203.0.113.10');
   await execute(); await hover('output-panel', 2200); await picture('07-record'); log('record added'); await closeNdv();
   await addAfterLast('Get many DNS records');
-  await fromList('domain', 'nile-books.com');
-  await execute(); await hover('output-panel', 2200); await picture('08-records'); log('records read'); await closeNdv();
+  await fromList('domain', 'example.net');
+  await execute(); await hover('output-panel', 2600); await picture('08-records'); log('records read'); await closeNdv();
   });
-
-  // 6. every domain of the account
-  await part('domains', async () => {
-  await addAfterLast('Get many domains');
-  await execute(); await hover('output-panel', 2600); await picture('09-domains'); log('domains read'); await closeNdv();
-  await click('zoom-to-fit', { after: 2000 }); await picture('10-canvas');
-  });
+  await part('domains', async () => { await click('zoom-to-fit', { after: 2000 }); await picture('10-canvas'); });
 
   // 7. the trigger
   await part('trigger', async () => {
@@ -241,9 +235,17 @@ try {
   await picture('16-agent-canvas');
   await click(page.getByRole('button', { name: 'Open chat' }).first(), { after: 900 });
   await click(page.locator('[data-test-id="canvas-chat"] textarea').first(), { after: 200 });
-  await type('Which domains do I own, and on what date does each one expire?', 34); await sleep(300);
+  const chat = () => page.evaluate(() => document.querySelector('[data-test-id=canvas-chat]')?.innerText || '');
+  const full = (s) => /example\.net/.test(s) && /nile-books\.com/.test(s);
+  await type('Use the ArabyHost tool: which domains do I own, and on what date does each one expire?', 34); await sleep(300);
   await page.keyboard.press('Enter'); log('asked');
-  await page.waitForFunction(() => { const c = document.querySelector('[data-test-id=canvas-chat]'); return c && /example\.net/.test(c.innerText) && /nile-books\.com/.test(c.innerText); }, null, { timeout: 90000 }).catch((e) => { code = 1; log('no full answer: ' + e.message.slice(0, 80)); });
+  for (let round = 0; round < 2; round++) {
+    const from = Date.now();
+    for (let quiet = 0, last = ''; Date.now() - from < 95000 && quiet < 5;) { await sleep(1000); const s = await chat(); const run = await page.locator('[data-test-id="stop-execution-button"]').locator('visible=true').count(); quiet = !run && s === last && Date.now() - from > 6000 ? quiet + 1 : 0; last = s; if (full(s) && quiet >= 2) break; }
+    if (full(await chat())) { log('full answer'); break; }
+    if (round) { code = 1; log('no full answer'); break; }
+    await click(page.locator('[data-test-id="canvas-chat"] textarea').first(), { after: 200 }); await type('Call the ArabyHost tool and list them with their dates.', 34); await page.keyboard.press('Enter'); log('asked again');
+  }
   await sleep(1200); log('answered'); await picture('17-answer');
   let grip = null;
   for (const h of await page.locator('[data-test-id="resize-handle"]').all()) { const b = await h.boundingBox(); if (b && b.width > 900 && b.y > H * 0.4) { grip = b; break; } }
