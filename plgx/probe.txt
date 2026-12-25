@@ -1,0 +1,20 @@
+    example.com | 2 |  | 
+    example.com.eg | 1 |  | 
+    example.net | 1 |  | 
+    example.org | 1 |  | 
+ok  four domains
+ok  example.com counts two entries
+ok  nothing is ticked, so nobody is asked
+ok  every domain is ticked
+    example.com | 2 | 2027-08-13 | Days left: 231
+    example.com.eg | 1 |  | No public registry service
+    example.net | 1 | 2027-08-30 | Days left: 248
+    example.org | 1 | 2027-08-30 | Days left: 248
+ok  example.com has a date
+ok  an Egyptian name has no public registry
+ok  the window is closed
+ok  the column is on offer
+ok  the column shows 2027-08-13
+ok  nothing for the router
+ok  the database did not change
+end
