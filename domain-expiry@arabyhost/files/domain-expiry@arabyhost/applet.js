@@ -103,7 +103,8 @@ class DomainExpiry extends Applet.TextIconApplet {
             const expires = record.expires || date;
             rows.push({
                 name,
-                shown: GLib.hostname_to_unicode(name) || name,
+                // Left to right even when the name itself is Arabic or Hebrew.
+                shown: '\u200E' + (GLib.hostname_to_unicode(name) || name),
                 valid: Rdap.isName(name),
                 byHand: !record.expires && date !== null,
                 days: expires ? Rdap.daysLeft(expires, Date.now()) : null,
@@ -296,16 +297,18 @@ class DomainExpiry extends Applet.TextIconApplet {
     // ---- One notification at each step, not one every hour
 
     _warn() {
-        const known = { ...this.known };
+        const rows = this._rows();
+        const known = {};
+        for (const row of rows)
+            known[row.name] = row.record;
         let changed = false;
-        for (const row of this._rows()) {
+        for (const row of rows) {
             if (row.days === null)
                 continue;
             const step = Rdap.warningStep(row.days, this.warnDays);
-            const record = known[row.name] || {};
-            if (step === null || record.warned === step)
+            if (step === null || row.record.warned === step)
                 continue;
-            known[row.name] = { ...record, warned: step };
+            known[row.name] = { ...row.record, warned: step };
             changed = true;
             if (!this.notify)
                 continue;

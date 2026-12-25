@@ -20,7 +20,7 @@ jobs:
       - name: Install Cinnamon
         run: |
           sudo apt-get update -q
-          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -q cinnamon xvfb xdotool xclip imagemagick gettext python3-pil fonts-noto-core dbus-x11 libgl1-mesa-dri > apt.log 2>&1 || tail -20 apt.log
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -q cinnamon xvfb xdotool xclip imagemagick gettext python3-pil python3-polib fonts-noto-core dbus-x11 libgl1-mesa-dri > apt.log 2>&1 || tail -20 apt.log
           cinnamon --version
       - name: Linux Mint's own check
         run: |
