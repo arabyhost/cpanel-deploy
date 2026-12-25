@@ -1,0 +1,25 @@
+name: Agent
+on:
+  push:
+    branches: [ai-agent]
+permissions:
+  contents: write
+jobs:
+  agent:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env: { MODEL: 'qwen2.5:7b' }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 24 }
+      - run: |
+          set +e
+          curl -fsSL https://ollama.com/install.sh | sh > /dev/null 2>&1; sudo systemctl stop ollama
+          OLLAMA_KEEP_ALIVE=-1 OLLAMA_CONTEXT_LENGTH=8192 nohup ollama serve > /tmp/ollama.log 2>&1 &
+          sleep 4; ollama pull "$MODEL" > /dev/null 2>&1
+          npm pack ./pkg > /dev/null; mkdir /tmp/a; cp agent.mjs /tmp/a; T=$PWD/$(ls *.tgz); cd /tmp/a; npm init -y > /dev/null
+          npm install "$T" ai zod @ai-sdk/openai-compatible --no-audit --no-fund > /tmp/out.txt 2>&1; npm ls --depth 0 >> /tmp/out.txt 2>&1
+          timeout 900 node agent.mjs >> /tmp/out.txt 2>&1; echo "exit $?" >> /tmp/out.txt
+          mkdir /tmp/r && echo "${{ github.sha }}" > /tmp/r/sha && cp /tmp/out.txt /tmp/r/ && cd /tmp/r && git init -q -b r && git add -A && git -c user.name=t -c user.email=t@example.com commit -q -m r
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" r:ai-agent-report
