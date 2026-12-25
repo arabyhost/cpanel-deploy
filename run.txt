@@ -1,0 +1,16 @@
+nothing to repair
+momken 2a3raf el order hayewsal emta? w bekam el se3r law sama7t
+
+real	0m0.004s
+user	0m0.002s
+sys	0m0.004s
+UTF-8 read as Windows-1252
+السلام,plain,250
+
+real	0m0.056s
+user	0m0.048s
+sys	0m0.011s
+UTF-8 read as Windows-1252
+00000000: efbb bfd8 a7d9 84d8 b3d9 84d8 a7d9 850a  ................
+-rw-r--r-- 1 runner runner  35570 Dec 25 06:35 target/package/fix-arabic-text-1.0.0.crate
+-rwxr-xr-x 2 runner runner 390752 Dec 25 06:34 target/release/fix-arabic-text

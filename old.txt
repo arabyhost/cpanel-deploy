@@ -1,0 +1,4 @@
+    Updating crates.io index
+   Compiling fix-arabic-text v1.0.0 (/home/runner/work/cpanel-deploy/cpanel-deploy/rust)
+    Finished release [optimized] target(s) in 5.46s
+1.70 exit 0

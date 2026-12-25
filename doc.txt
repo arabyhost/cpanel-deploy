@@ -1,0 +1,4 @@
+ Documenting fix-arabic-text v1.0.0 (/home/runner/work/cpanel-deploy/cpanel-deploy/rust)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.14s
+   Generated /home/runner/work/cpanel-deploy/cpanel-deploy/rust/target/doc/fix_arabic_text/index.html
+doc exit 0

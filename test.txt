@@ -1,0 +1,50 @@
+    Updating crates.io index
+     Locking 11 packages to highest compatible versions
+ Downloading crates ...
+  Downloaded itoa v1.0.19
+  Downloaded serde_core v1.0.230
+  Downloaded zmij v1.0.23
+  Downloaded serde_json v1.0.157
+  Downloaded memchr v2.8.4
+   Compiling zmij v1.0.23
+   Compiling serde_core v1.0.230
+   Compiling serde_json v1.0.157
+   Compiling memchr v2.8.4
+   Compiling itoa v1.0.19
+   Compiling fix-arabic-text v1.0.0 (/home/runner/work/cpanel-deploy/cpanel-deploy/rust)
+    Finished `release` profile [optimized] target(s) in 13.29s
+     Running unittests src/lib.rs (target/release/build/fix-arabic-text/6bb1ffc0edc1c9c5/out/fix_arabic_text-6bb1ffc0edc1c9c5)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/release/build/fix-arabic-text/653fefdf5d8d2768/out/fix_arabic_text-653fefdf5d8d2768)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/same_as_javascript.rs (target/release/build/fix-arabic-text/33a15824d10e39e2/out/same_as_javascript-33a15824d10e39e2)
+
+running 6 tests
+test files ... ok
+test there_and_back ... ok
+test what_happened_in_words ... ok
+test same_as_javascript ... ok
+test long_text ... ok
+test any_input ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+
+   Doc-tests fix_arabic_text
+
+running 4 tests
+test src/lib.rs - decode (line 116) ... ok
+test src/lib.rs - garble (line 139) ... ok
+test src/lib.rs - fix (line 81) ... ok
+test src/lib.rs - (line 25) ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.06s
+
+test exit 0

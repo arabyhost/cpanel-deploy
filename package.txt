@@ -1,0 +1,8 @@
+   Packaging fix-arabic-text v1.0.0 (/home/runner/work/cpanel-deploy/cpanel-deploy/rust)
+    Updating crates.io index
+    Packaged 14 files, 155.8KiB (34.7KiB compressed)
+   Verifying fix-arabic-text v1.0.0 (/home/runner/work/cpanel-deploy/cpanel-deploy/rust)
+   Compiling fix-arabic-text v1.0.0 (/home/runner/work/cpanel-deploy/cpanel-deploy/rust/target/package/fix-arabic-text-1.0.0)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.55s
+package exit 0
+    Finished `release` profile [optimized] target(s) in 0.01s

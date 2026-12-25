@@ -1,0 +1,8 @@
+   Compiling zmij v1.0.23
+   Compiling serde_core v1.0.230
+   Compiling serde_json v1.0.157
+    Checking itoa v1.0.19
+    Checking memchr v2.8.4
+    Checking fix-arabic-text v1.0.0 (/home/runner/work/cpanel-deploy/cpanel-deploy/rust)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 2.00s
+clippy exit 0
