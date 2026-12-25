@@ -1,0 +1,96 @@
+
+added 35 packages in 3s
+
+added 2 packages, removed 22 packages, and changed 5 packages in 968ms
+@arabyhost/ai-sdk@1.0.0 /home/runner/work/cpanel-deploy/cpanel-deploy
+├─┬ ai@6.0.353 invalid: "^7.0.0" from the root project
+│ ├─┬ @ai-sdk/gateway@3.0.258
+│ │ └── zod@4.6.7 deduped
+│ ├─┬ @ai-sdk/provider-utils@4.0.69
+│ │ └── zod@4.6.7 deduped
+│ └── zod@4.6.7 deduped
+└── zod@4.6.7
+
+npm error code ELSPROBLEMS
+npm error invalid: ai@6.0.353 /home/runner/work/cpanel-deploy/cpanel-deploy/node_modules/ai
+npm error A complete log of this run can be found in: /home/runner/.npm/_logs/2026-12-25T04_24_32_772Z-debug-0.log
+
+> @arabyhost/ai-sdk@1.0.0 test
+> node --test test/tools.test.js
+
+TAP version 13
+# Subtest: without a key: expiry dates and DNS only
+ok 1 - without a key: expiry dates and DNS only
+  ---
+  duration_ms: 1.921692
+  type: 'test'
+  ...
+# Subtest: a key alone reads; every right is given by name
+ok 2 - a key alone reads; every right is given by name
+  ---
+  duration_ms: 1.571751
+  type: 'test'
+  ...
+# Subtest: does not start with half a permission
+ok 3 - does not start with half a permission
+  ---
+  duration_ms: 0.377643
+  type: 'test'
+  ...
+# Subtest: every tool has a description and a schema a model can read
+ok 4 - every tool has a description and a schema a model can read
+  ---
+  duration_ms: 4.187107
+  type: 'test'
+  ...
+# Subtest: buys once a day at most, under the owner given in code
+ok 5 - buys once a day at most, under the owner given in code
+  ---
+  duration_ms: 1.818079
+  type: 'test'
+  ...
+# Subtest: a full name becomes the domain and the part before it
+ok 6 - a full name becomes the domain and the part before it
+  ---
+  duration_ms: 0.747804
+  type: 'test'
+  ...
+# Subtest: refuses above the limit, taken names and unsold extensions without an order
+ok 7 - refuses above the limit, taken names and unsold extensions without an order
+  ---
+  duration_ms: 0.691911
+  type: 'test'
+  ...
+# Subtest: streamText runs a tool too
+ok 8 - streamText runs a tool too
+  ---
+  duration_ms: 21.314823
+  type: 'test'
+  ...
+# Subtest: ArabyHost's test account answers (live)
+ok 9 - ArabyHost's test account answers (live)
+  ---
+  duration_ms: 1698.543192
+  type: 'test'
+  ...
+# Subtest: registries and DNS answer (live)
+ok 10 - registries and DNS answer (live)
+  ---
+  duration_ms: 566.08029
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2426.760404
+tests exit 0
+
+> @arabyhost/ai-sdk@1.0.0 types
+> tsc -p test
+
+types exit 0
