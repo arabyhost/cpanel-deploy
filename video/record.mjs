@@ -125,12 +125,21 @@ async function newWorkflow() {
 }
 
 let code = 0;
+const ids = (n) => page.evaluate(() => [...new Set([...document.querySelectorAll('[data-test-id]')].filter((e) => e.offsetParent).map((e) => e.getAttribute('data-test-id') + ' :: ' + (e.innerText || '').trim().slice(0, 60).replace(/\n/g, ' | ')))].join('\n')).then((x) => fs.writeFileSync(`${OUT}/ids-${n}.txt`, x)).catch(() => {});
+async function part(name, run) {
+  try { await run(); log('done: ' + name); } catch (e) {
+    code = 1; log(`FAILED ${name}: ` + e.message.slice(0, 400).replace(/\n/g, ' ')); await picture('fail-' + name).catch(() => {}); await ids(name);
+    if (!process.env.REHEARSE) throw e;
+    for (let i = 0; i < 3; i++) { await page.keyboard.press('Escape').catch(() => {}); await sleep(400); }
+  }
+}
 try {
   await page.goto(B + '/home/workflows', { waitUntil: 'networkidle' }); await sleep(1500);
   await page.mouse.move(pos.x, pos.y);
   await startCapture(); log('start'); await sleep(1200);
 
   // 1. the package from npm
+  await part('install', async () => {
   await click('main-sidebar-settings', { after: 900 });
   if (!/settings/.test(page.url())) { await picture('settings-menu'); await click(page.getByText('Settings', { exact: true }).locator('visible=true').first(), { after: 900 }); }
   await click('settings-community-nodes', { after: 1000 });
@@ -141,8 +150,10 @@ try {
   await q('community-package-card').waitFor({ timeout: 150000 }); await sleep(500);
   await hover('community-package-card', 2200); await picture('01-installed'); log('installed');
   for (let i = 0; i < 3 && page.url().includes('/settings'); i++) await click('settings-back', { dx: 45, after: 1200 });
+  });
 
   // 2. a workflow, the node, and its credential
+  await part('credential', async () => {
   await newWorkflow();
   await click('canvas-add-button', { after: 600 }); await pickAction('Check domain availability'); log('first node');
   await picture('02-ndv');
@@ -155,18 +166,24 @@ try {
   await q('credentials-config-container-test-success').waitFor({ timeout: 30000 }); await sleep(500);
   await hover('credentials-config-container-test-success', 1800); await picture('04-tested'); log('credential tested');
   await click(page.locator('[data-test-id="editCredential-modal"] .el-dialog__headerbtn, [data-test-id="editCredential-modal"] button[aria-label=Close], [data-test-id="credential-edit-dialog"] button[aria-label=Close]').locator('visible=true').first(), { after: 800 });
+  });
 
   // 3. which names are free
+  await part('check', async () => {
   await fill('domains', 'nile-books.com, taken-name.com, example.com');
   await execute(); await hover('output-panel', 2600); await picture('05-check'); log('checked'); await closeNdv();
+  });
 
   // 4. register one of them
+  await part('register', async () => {
   await addAfterLast('Register domain');
   await fill('newDomain', 'nile-books.com');
   for (const [n, v] of [['ownerName', 'Omar Said'], ['ownerEmail', 'omar@example.org'], ['ownerPhoneCode', '+20'], ['ownerPhone', '1001234567'], ['ownerAddress', '12 Tahrir St'], ['ownerCity', 'Cairo'], ['ownerZip', '11511'], ['ownerCountry', 'EG']]) await fill(n, v, 26);
   await execute(); await hover('output-panel', 2600); await picture('06-register'); log('registered'); await closeNdv();
+  });
 
   // 5. a DNS record on it, chosen from the account's own list
+  await part('record', async () => {
   await addAfterLast('Create DNS record');
   await fromList('domain', 'nile-books.com');
   await choose('type', 'A');
@@ -175,13 +192,17 @@ try {
   await addAfterLast('Get many DNS records');
   await fromList('domain', 'nile-books.com');
   await execute(); await hover('output-panel', 2200); await picture('08-records'); log('records read'); await closeNdv();
+  });
 
   // 6. every domain of the account
+  await part('domains', async () => {
   await addAfterLast('Get many domains');
   await execute(); await hover('output-panel', 2600); await picture('09-domains'); log('domains read'); await closeNdv();
   await click('zoom-to-fit', { after: 2000 }); await picture('10-canvas');
+  });
 
   // 7. the trigger
+  await part('trigger', async () => {
   await click('project-home-menu-item', { after: 1500 });
   if (await page.getByRole('button', { name: /leave without saving|discard/i }).isVisible().catch(() => false)) { await picture('leave'); await click(page.getByRole('button', { name: /leave without saving|discard/i }), { after: 900 }); }
   await newWorkflow();
@@ -192,8 +213,10 @@ try {
   await click('node-execute-button', { after: 300 });
   await page.waitForFunction(() => /\d+ items?/.test(document.querySelector('[data-test-id=output-panel]')?.innerText || ''), null, { timeout: 30000 });
   await sleep(400); await hover('output-panel', 2400); await picture('11-trigger'); log('trigger'); await closeNdv();
+  });
 
   // 8. the node as a tool of an AI agent, with a small model on this machine
+  await part('agent', async () => {
   await click('project-home-menu-item', { after: 1500 });
   if (await page.getByRole('button', { name: /leave without saving|discard/i }).isVisible().catch(() => false)) await click(page.getByRole('button', { name: /leave without saving|discard/i }), { after: 900 });
   await newWorkflow();
@@ -222,6 +245,7 @@ try {
   for (const h of await page.locator('[data-test-id="resize-handle"]').all()) { const b = await h.boundingBox(); if (b && b.width > 900 && b.y > H * 0.4) { grip = b; break; } }
   if (grip) { await moveTo(W * 0.55, grip.y + 2); await sleep(250); await page.mouse.down(); await sleep(120); await moveTo(W * 0.55, 230); await sleep(200); await page.mouse.up(); await sleep(700); }
   await moveTo(W * 0.15, H * 0.2); await sleep(5000); log('end');
+  });
 } catch (e) { code = 1; log('FAILED: ' + e.message.slice(0, 600)); await picture('fail').catch(() => {});
   fs.writeFileSync(OUT + '/fail-ids.txt', await page.evaluate(() => [...new Set([...document.querySelectorAll('[data-test-id]')].filter((e) => e.offsetParent).map((e) => e.getAttribute('data-test-id') + ' :: ' + (e.innerText || '').trim().slice(0, 60).replace(/\n/g, ' | ')))].join('\n')).catch(() => '')); }
 await stopCapture(); await picture('last').catch(() => {});
