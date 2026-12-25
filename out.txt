@@ -1,0 +1,44 @@
+
+added 35 packages in 4s
+
+up to date in 371ms
+@arabyhost/ai-sdk@1.0.0 /home/runner/work/cpanel-deploy/cpanel-deploy
+├─┬ ai@7.1.20
+│ ├─┬ @ai-sdk/gateway@4.0.180
+│ │ ├─┬ @vercel/oidc@6.0.4
+│ │ │ └─┬ @vercel/cli-config@0.6.1
+│ │ │   └── zod@4.6.7 deduped
+│ │ └── zod@4.6.7 deduped
+│ ├─┬ @ai-sdk/provider-utils@5.0.99
+│ │ └── zod@4.6.7 deduped
+│ └── zod@4.6.7 deduped
+└── zod@4.6.7
+
+
+> @arabyhost/ai-sdk@1.0.0 test
+> node --test test/tools.test.js
+
+✔ without a key: expiry dates and DNS only (1.733265ms)
+✔ a key alone reads; every right is given by name (1.791733ms)
+✔ does not start with half a permission (0.437982ms)
+✔ every tool has a description and a schema a model can read (4.404088ms)
+✔ buys once a day at most, under the owner given in code (2.131196ms)
+✔ a full name becomes the domain and the part before it (0.774551ms)
+✔ refuses above the limit, taken names and unsold extensions without an order (0.857115ms)
+✔ streamText runs a tool too (31.198847ms)
+✔ ArabyHost's test account answers (live) (1808.991513ms)
+✔ registries and DNS answer (live) (600.067087ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2632.720321
+tests exit 0
+
+> @arabyhost/ai-sdk@1.0.0 types
+> tsc -p test
+
+types exit 0
