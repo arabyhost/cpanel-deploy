@@ -1,0 +1,4 @@
+{
+  "compilerOptions": { "target": "es2022", "module": "node16", "moduleResolution": "node16", "strict": true, "noEmit": true, "skipLibCheck": true, "types": [] },
+  "files": ["types.ts", "../config.d.ts"]
+}
