@@ -1,0 +1,23 @@
+[package]
+name = "fix-arabic-text"
+version = "1.0.0"
+edition = "2021"
+rust-version = "1.70"
+description = "Repairs Arabic text that shows as symbols (Ø§Ù„, ط§ظ„, ÇáÓáÇã) or backwards, and tells what happened to it"
+license = "MIT"
+authors = ["ArabyHost <support@arabyhost.com>"]
+homepage = "https://arabyhost.com/en/tools/fix-arabic-text/"
+repository = "https://github.com/arabyhost/fix-arabic-text"
+documentation = "https://docs.rs/fix-arabic-text"
+readme = "README.md"
+keywords = ["arabic", "mojibake", "encoding", "windows-1256", "unicode"]
+categories = ["encoding", "text-processing", "internationalization", "command-line-utilities"]
+include = ["src/**", "tests/**", "README.md", "LICENSE"]
+
+[dev-dependencies]
+serde_json = "1"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true

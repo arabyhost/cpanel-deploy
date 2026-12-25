@@ -1,0 +1,29 @@
+name: Rust trial
+on:
+  push:
+    branches: [rust-trial]
+permissions:
+  contents: write
+jobs:
+  rust:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: |
+          set +e
+          mkdir /tmp/r; cd rust
+          { rustup toolchain install 1.70.0 --profile minimal && rustup toolchain install stable --profile minimal -c clippy -c rustfmt && cargo +stable --version; } > /tmp/r/setup.txt 2>&1
+          cargo +stable fmt > /tmp/r/fmt.txt 2>&1; echo "fmt exit $?" >> /tmp/r/fmt.txt
+          cargo +stable test --release > /tmp/r/test.txt 2>&1; echo "test exit $?" >> /tmp/r/test.txt
+          cargo +stable clippy --all-targets -- -D warnings > /tmp/r/clippy.txt 2>&1; echo "clippy exit $?" >> /tmp/r/clippy.txt
+          RUSTDOCFLAGS="-D warnings" cargo +stable doc --no-deps > /tmp/r/doc.txt 2>&1; echo "doc exit $?" >> /tmp/r/doc.txt
+          cargo +1.70.0 build --release > /tmp/r/old.txt 2>&1; echo "1.70 exit $?" >> /tmp/r/old.txt
+          cargo +stable package --allow-dirty > /tmp/r/package.txt 2>&1; echo "package exit $?" >> /tmp/r/package.txt
+          cargo +stable build --release >> /tmp/r/package.txt 2>&1
+          b=$(ls target/release/franco-arabic target/release/fix-arabic-text 2>/dev/null | head -1)
+          for i in $(seq 200); do echo "momken 2a3raf el order hayewsal emta? w bekam el se3r law sama7t"; done > /tmp/t.txt
+          for i in $(seq 20000); do echo "Ø§Ù„Ø³Ù„Ø§Ù…,plain,250"; done > /tmp/u.txt
+          { time $b < /tmp/t.txt | tail -1; time $b < /tmp/u.txt | tail -1; echo "Ø§Ù„Ø³Ù„Ø§Ù…" | $b --bom | xxd | head -2; ls -la $b target/package/*.crate; } > /tmp/r/run.txt 2>&1
+          cp -r src tests Cargo.lock /tmp/r/; cp target/doc/*/index.html /tmp/r/doc.html
+          echo "${{ github.sha }}" > /tmp/r/sha; cd /tmp/r && git init -q -b r && git add -A && git -c user.name=t -c user.email=t@example.com commit -q -m r
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" r:rust-report
