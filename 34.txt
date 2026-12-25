@@ -1,0 +1,39 @@
+431c3ab1d1dbd6dc658fea3af85a32bb8c98097ff9a2e87de9c72406c22ff36f
+versionstring: 34.0.7
+ok   the app turns on 
+ok   an empty list says what to do 
+ok   it is in the menu 
+ok   a text without a name 
+ok   no list, no guess 
+ok   the names in a text 
+ok   days and registrar 
+ok   a name that is there already 
+ok   the same domain again, and a file name, disappear 
+ok   a lost domain says so 
+ok   a free name says so 
+ok   a registry without dates says so 
+ok   the nearest date comes first 
+ok   a row can be removed 
+ok   reminders for what is near 
+ok   with the date and the registrar 
+     Next execution:       2026-12-25T23:38:10+00:00
+ok   the job asks once about each name 
+ok   and reminds nobody twice 
+     Next execution:       2026-12-25T23:38:11+00:00
+ok   a week before, the next reminder takes the place of the last 
+ok   a registry that is down does not lose the date 
+     Next execution:       2026-12-25T23:38:13+00:00
+ok   after renewing, the reminder is gone 
+ok   the widget has the nearest dates 
+ok   and the dashboard draws it 
+ok   nobody sees another's list 
+ok   nor changes it 
+     Next execution:       2026-12-25T23:38:20+00:00
+ok   one question for two people 
+ok   it fits a phone 
+ok   Arabic 
+ok   Arabic reminders 
+ok   no errors in the browser 
+ok   a deleted account leaves nothing 
+ok   no errors of ours in the log 
+exit 0
