@@ -1,0 +1,45 @@
+name: Trial
+on:
+  push:
+    branches: [hermes-trial]
+permissions:
+  contents: write
+jobs:
+  trial:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with: {repository: NousResearch/hermes-agent, fetch-depth: 1, persist-credentials: false}
+      - uses: actions/checkout@v4
+        with: {path: ours, persist-credentials: true}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: mkdir -p rep; cp ours/entries/*.yaml plugin-catalog/
+      - run: |
+          pip install -q ruamel.yaml==0.18.17
+          python3 scripts/validate_plugin_catalog.py plugin-catalog/ > rep/structural.txt 2>&1; echo "exit $?" >> rep/structural.txt
+      - uses: ./.github/actions/setup-pm
+        with: {toolchain: python, extras: '[]'}
+        continue-on-error: true
+      - env: {GH_TOKEN: "${{ github.token }}", GIT_TERMINAL_PROMPT: "0"}
+        run: |
+          export CHANGED_FILES="$(cd ours/entries && ls *.yaml | sed 's#^#plugin-catalog/#')"
+          python3 -I scripts/ci/catalog_validate_pinned_entries.py --warn-sdk-for-added > rep/pinned.txt 2>&1; echo "exit $?" >> rep/pinned.txt
+      - run: |
+          set +e
+          export HOME=$RUNNER_TEMP/h; mkdir -p $HOME
+          H="$(command -v hermes || ls .venv/bin/hermes venv/bin/hermes 2>/dev/null | head -1)"; echo "hermes: $H" > rep/use.txt
+          $H --version >> rep/use.txt 2>&1
+          $H plugins install --help >> rep/use.txt 2>&1
+          $H mcp --help >> rep/use.txt 2>&1
+          for r in $(sed -n 's/^repo: //p' ours/entries/*.yaml); do echo "== $r" >> rep/use.txt; timeout 120 $H plugins install "$r" --enable < /dev/null >> rep/use.txt 2>&1; echo "exit $?" >> rep/use.txt; done
+          timeout 60 $H plugins list >> rep/use.txt 2>&1
+          timeout 60 $H skills list >> rep/use.txt 2>&1
+          timeout 60 $H mcp list >> rep/use.txt 2>&1
+          find $HOME/.hermes -maxdepth 4 | head -60 >> rep/use.txt
+      - if: always()
+        run: |
+          cd ours; B="${GITHUB_REF_NAME%-trial}-report"
+          git checkout -q --orphan rep; git rm -rfq --cached .; mkdir -p out; cp ../rep/* out/ 2>/dev/null
+          git add -f out; git -c user.name=t -c user.email=t@users.noreply.github.com commit -qm report; git push -qf origin rep:"$B"

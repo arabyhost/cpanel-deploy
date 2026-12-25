@@ -1,0 +1,17 @@
+name: arabyhost
+title: ArabyHost
+repo: https://github.com/arabyhost/arabyhost-mcp
+sha: 737899cabf19c222e84eb6eaa056f01c1f2dbda0
+description: "Four website skills that work on any cPanel host (fix a broken website, put a project online, stop email going to spam, check a site before launch), plus ArabyHost's hosted MCP server for people who host there (Streamable HTTP at https://panel.arabyhost.com/mcp, OAuth sign-in, no keys in config). Agent Plugins v1 package (plugin.json + mcp.json + skills/), no executable code or hooks. Disclosure — every tool call goes to panel.arabyhost.com and acts on the hosting account and the one site the user allows at sign-in, as read only or with changes. The server offers up to 62 tools; the write-capable ones edit, upload and delete files (deleted files go to a trash), run database changes, create mailboxes and databases, change DNS, PHP and cron settings, and install or update WordPress. Results can hold personal data of the site and reach the user's model provider. The tool list comes from the server at run time, so the pinned commit does not cover it. The skills need no account; the server needs a paid ArabyHost hosting account."
+maintainer: ArabyHost
+tier: community
+category: tools
+docs_url: https://arabyhost.com/en/ai/
+version: "1.2.5"
+readme: true
+platforms: []
+capabilities:
+  provides_tools: []
+  provides_hooks: []
+  provides_middleware: []
+  requires_env: []
