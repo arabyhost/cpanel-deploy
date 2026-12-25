@@ -20,7 +20,7 @@
   "engines": { "node": ">=20" },
   "publishConfig": { "access": "public" },
   "scripts": {
-    "test": "node --test test/watch.test.js test/backend.test.js",
+    "test": "node --test --test-force-exit test/watch.test.js test/backend.test.js",
     "types": "tsc -p test"
   },
   "peerDependencies": {
