@@ -88,6 +88,8 @@ test('refuses above the limit, taken names and unsold extensions without an orde
   assert.equal((await run('register_domain', { domain: 'taken-books.com' })).code, 'taken');
   assert.equal((await run('renew_domain', { domain: 'nile-books.xyz' })).code, 'tld_unsupported');
   assert.match((await run('register_domain', { domain: 'nile books' })).error, /not a domain name/);
+  assert.match((await run('register_domain', { domain: 'shop.nile-books.com' })).error, /part of nile-books\.com/);
+  assert.match((await run('renew_domain', { domain: 'shop.nile-books.com' })).error, /part of nile-books\.com/);
   assert.equal(calls.length, 0);
 });
 

@@ -21,6 +21,13 @@ function split(value) {
   return [labels.slice(-2).join('.'), labels.slice(0, -2).join('.') || '@'];
 }
 
+/** A purchase is for the name itself: shop.example.com never becomes an order for example.com. */
+function whole(value) {
+  const [domain, host] = split(value);
+  if (host !== '@' && host !== 'www') throw new Error(`"${host}.${domain}" is a part of ${domain}. Only ${domain} itself can be bought or renewed.`);
+  return domain;
+}
+
 /** The model reads what a tool returns, so a refusal goes back to it as an answer instead of ending the run. */
 const answering = run => async (input, config) => {
   try {
@@ -120,7 +127,7 @@ export class ArabyHostDomainToolkit extends BaseToolkit {
     return make('register_domain', `Buy a free domain name. It is paid from the account's balance and cannot be undone. Orders above ${this.maxPrice} are refused.`,
       { domain: { type: 'string', description: ENDING }, years: { type: 'integer', minimum: 1, maximum: 10, description: 'Default 1' } }, ['domain'],
       async ({ domain, years = 1 }) => {
-        const [name] = split(domain);
+        const name = whole(domain);
         const found = await this.api.check(name);
         if (!found.available || !found.price) return { error: `${name} cannot be registered.`, code: found.reason ?? 'not_available' };
         this.#within(found.price.register, years, found.price.currency);
@@ -132,7 +139,7 @@ export class ArabyHostDomainToolkit extends BaseToolkit {
     return make('renew_domain', `Add years to a domain in this ArabyHost account. It is paid from the account's balance and cannot be undone. Orders above ${this.maxPrice} are refused.`,
       { domain: { type: 'string', description: ENDING }, years: { type: 'integer', minimum: 1, maximum: 10, description: 'Default 1' } }, ['domain'],
       async ({ domain, years = 1 }) => {
-        const [name] = split(domain);
+        const name = whole(domain);
         const { currency, tlds } = await this.api.prices([name.slice(name.indexOf('.') + 1)]);
         if (!tlds[0]) return { error: `${name} has an extension that is not sold.`, code: 'tld_unsupported' };
         this.#within(tlds[0].renew, years, currency);
