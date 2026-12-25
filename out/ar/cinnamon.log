@@ -1,0 +1,33 @@
+Xlib:  extension "DPMS" missing on display ":99".
+
+(cinnamon:11221): mutter-WARNING **: 04:01:52.352: Failed to use linear monitor configuration: Invalid mode 1100x760 (-nan) for monitor 'unknown unknown'
+
+(cinnamon:11221): mutter-WARNING **: 04:01:52.352: Failed to use fallback monitor configuration: Invalid mode 1100x760 (-nan) for monitor 'unknown unknown'
+Xlib:  extension "DPMS" missing on display ":99".
+Cjs-Message: 04:01:52.464: JS LOG: About to start Cinnamon (X11 backend)
+Cjs-Message: 04:01:52.477: JS LOG: [LookingGlass/info] Cinnamon.AppSystem.get_default() started in 0 ms
+Cjs-Message: 04:01:52.479: JS LOG: [LookingGlass/info] loading default theme
+Cjs-Message: 04:01:52.561: JS LOG: [LookingGlass/info] NetworkManager agent: enabled
+Cjs-Message: 04:01:52.562: JS LOG: [LookingGlass/warning] Failed to register Polkit Agent
+Cjs-Message: 04:01:52.562: JS LOG: [LookingGlass/info] Polkit agent: enabled
+Cjs-Message: 04:01:52.562: JS LOG: [LookingGlass/info] SSH agent: enabled
+Cjs-Message: 04:01:52.565: JS LOG: [LookingGlass/info] loaded at Fri Dec 25 2026 04:01:52 GMT+0000 (التوقيت العالمي المنسق)
+Cjs-Message: 04:01:52.565: JS LOG: Cinnamon started at Fri Dec 25 2026 04:01:52 GMT+0000 (التوقيت العالمي المنسق)
+Cjs-Message: 04:01:52.567: JS LOG: [LookingGlass/info] ExtensionSystem started in 1 ms
+Cjs-Message: 04:01:52.567: JS LOG: [LookingGlass/info] DeskletManager started in 1 ms
+Cjs-Message: 04:01:52.567: JS LOG: [LookingGlass/info] SearchProviderManager started in 1 ms
+Cjs-Message: 04:01:52.591: JS LOG: [LookingGlass/info] Installing settings for calendar@cinnamon.org
+Cjs-Message: 04:01:52.591: JS LOG: [LookingGlass/info] Settings successfully installed for calendar@cinnamon.org
+Cjs-Message: 04:01:52.612: JS LOG: [LookingGlass/info] Loaded applet calendar@cinnamon.org in 35 ms
+Cjs-Message: 04:01:52.617: JS LOG: [LookingGlass/info] Installing settings for domain-expiry@arabyhost
+Cjs-Message: 04:01:52.617: JS LOG: [LookingGlass/info] Settings successfully installed for domain-expiry@arabyhost
+Cjs-Message: 04:01:52.632: JS LOG: [LookingGlass/info] Loaded applet domain-expiry@arabyhost in 20 ms
+Cjs-Message: 04:01:52.704: JS LOG: [LookingGlass/info] Installing settings for menu@cinnamon.org
+Cjs-Message: 04:01:52.704: JS LOG: [LookingGlass/info] Settings successfully installed for menu@cinnamon.org
+Cjs-Message: 04:01:52.734: JS LOG: [LookingGlass/info] Loaded applet menu@cinnamon.org in 102 ms
+Cjs-Message: 04:01:52.734: JS LOG: [LookingGlass/info] AppletManager started in 169 ms
+Cjs-Message: 04:01:52.736: JS LOG: [LookingGlass/info] Cinnamon took 272 ms to start
+
+(cinnamon:11221): XApp-WARNING **: 04:01:52.756: Switcheroo-control doesn't appear to be running, checking for Ubuntu support...
+Cjs-Message: 04:01:52.768: JS LOG: [LookingGlass/info] GPU offload supported: false
+Cjs-Message: 04:01:56.792: JS LOG: Enabling WindowAttentionHandler

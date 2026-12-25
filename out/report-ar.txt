@@ -1,0 +1,28 @@
+dbus-daemon[11196]: [session uid=1001 pid=11196 pidfd=5] Activating service name='ca.desrt.dconf' requested by ':1.0' (uid=1001 pid=11201 comm="gsettings set org.cinnamon enabled-applets ['panel" label="unconfined")
+dbus-daemon[11196]: [session uid=1001 pid=11196 pidfd=5] Successfully activated service 'ca.desrt.dconf'
+dbus-daemon[11196]: [session uid=1001 pid=11196 pidfd=5] Activating service name='org.gtk.vfs.Daemon' requested by ':1.4' (uid=1001 pid=11221 comm="cinnamon" label="unconfined")
+dbus-daemon[11196]: [session uid=1001 pid=11196 pidfd=5] Successfully activated service 'org.gtk.vfs.Daemon'
+dbus-daemon[11196]: [session uid=1001 pid=11196 pidfd=5] Activating service name='org.a11y.Bus' requested by ':1.7' (uid=1001 pid=11221 comm="cinnamon" label="unconfined")
+dbus-daemon[11196]: [session uid=1001 pid=11196 pidfd=5] Successfully activated service 'org.a11y.Bus'
+dbus-daemon[11196]: [session uid=1001 pid=11196 pidfd=5] Activating service name='org.gtk.vfs.UDisks2VolumeMonitor' requested by ':1.4' (uid=1001 pid=11221 comm="cinnamon" label="unconfined")
+dbus-daemon[11196]: [session uid=1001 pid=11196 pidfd=5] Successfully activated service 'org.gtk.vfs.UDisks2VolumeMonitor'
+dbus-daemon[11260]: Activating service name='org.a11y.atspi.Registry' requested by ':1.0' (uid=1001 pid=11221 comm="cinnamon" label="unconfined")
+dbus-daemon[11260]: Successfully activated service 'org.a11y.atspi.Registry'
+SpiRegistry daemon is running with well-known name - org.a11y.atspi.Registry
+dbus-daemon[11196]: [session uid=1001 pid=11196 pidfd=5] Activating service name='org.gtk.vfs.Metadata' requested by ':1.4' (uid=1001 pid=11221 comm="cinnamon" label="unconfined")
+dbus-daemon[11196]: [session uid=1001 pid=11196 pidfd=5] Successfully activated service 'org.gtk.vfs.Metadata'
+Cinnamon Cinnamon 6.4.13 ready after 1s
+running: (true, '"true"')
+settings file: found
+asked in 7s
+(true, '"[[\\"\u200eexample.sa\\",-2,\\"hidden\\",null,true],[\\"\u200eexample.com.eg\\",9,\\"hidden\\",null,true],[\\"\u200eمتجر.com\\",61,\\"known\\",\\"Porkbun LLC\\",false],[\\"\u200eexample.com\\",230,\\"known\\",\\"RESERVED-Internet Assigned Numbers Authority\\",false],[\\"\u200ewww.wikipedia.org\\",383,\\"known\\",\\"MarkMonitor Inc.\\",false],[\\"\u200elinuxmint.com\\",1625,\\"known\\",\\"Ascio Technologies, Inc. Danmark - Filial af Ascio technologies, Inc. USA\\",false],[\\"\u200eshop.example.co.uk\\",null,\\"hidden\\",\\"Nominet UK\\",false],[\\"\u200eexample.de\\",null,\\"hidden\\",null,false],[\\"\u200enot a name\\",null,null,null,false]]"')
+label: (true, '"9 ي"')  tooltip: (true, '"\u200eexample.com.eg: 9 أيام"')
+warned: (true, '"[[\\"example.com.eg\\",14],[\\"example.com\\",null],[\\"example.org\\",null],[\\"iana.org\\",null],[\\"wikipedia.org\\",null],[\\"save\\",null]]"')
+warned again: (true, '"ok"')
+removed: (true, 'true')
+still running: (true, '"false"')
+--- errors of the applet
+22:Cjs-Message: 04:01:52.617: JS LOG: [LookingGlass/info] Installing settings for domain-expiry@arabyhost
+23:Cjs-Message: 04:01:52.617: JS LOG: [LookingGlass/info] Settings successfully installed for domain-expiry@arabyhost
+A connection to the bus can't be made
+X connection to :99 broken (explicit kill or server shutdown).
