@@ -1,0 +1,30 @@
+slot       select: id  0 | task -1 |  - checking sim = 0.309 (180/583) > 0.100
+slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.309 (> 0.100 thold), f_keep = 0.918
+srv   find_better:  - looking for better prompt, base f_keep = 0.918, f_sim = 0.309
+srv   find_better:    - prompt with length      40, lcp =      18, f_keep = 0.450, f_sim = 0.031
+slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> ?min-p -> ?xtc -> temp-ext -> dist 
+slot launch_slot_: id  0 | task -1 | sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 40, top_p = 0.900, min_p = 0.000, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.800
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+slot launch_slot_: id  0 | task 50 | processing task, is_child = 0
+slot   operator(): id  0 | task 50 | new prompt, n_ctx_slot = 8192, n_keep = 4, task.n_tokens = 583
+slot   operator(): id  0 | task 50 | cached n_tokens = 180, memory_seq_rm [180, end)
+slot init_sampler: id  0 | task 50 | init sampler, took 0.09 ms, tokens: text = 583, total = 583
+slot print_timing: id  0 | task 50 | n_gen =    100, tg =   4.44 t/s, tg_3s =   4.49 t/s
+slot print_timing: id  0 | task 50 | n_gen =    114, tg =   4.44 t/s, tg_3s =   4.39 t/s
+slot print_timing: id  0 | task 50 | n_gen =    128, tg =   4.44 t/s, tg_3s =   4.49 t/s
+slot print_timing: id  0 | task 50 | n_gen =    141, tg =   4.42 t/s, tg_3s =   4.18 t/s
+slot print_timing: id  0 | task 50 | n_gen =    154, tg =   4.39 t/s, tg_3s =   4.14 t/s
+slot print_timing: id  0 | task 50 | n_gen =    168, tg =   4.40 t/s, tg_3s =   4.55 t/s
+slot print_timing: id  0 | task 50 | n_gen =    182, tg =   4.41 t/s, tg_3s =   4.42 t/s
+slot print_timing: id  0 | task 50 | n_gen =    196, tg =   4.40 t/s, tg_3s =   4.38 t/s
+slot print_timing: id  0 | task 50 | prompt eval time =   28026.43 ms /   403 tokens (   69.54 ms per token,    14.38 tokens per second)
+slot print_timing: id  0 | task 50 |        eval time =   46591.89 ms /   206 tokens (  227.28 ms per token,     4.40 tokens per second)
+slot print_timing: id  0 | task 50 |       total time =   74618.32 ms /   609 tokens
+slot print_timing: id  0 | task 50 |    graphs reused =        248
+slot print_timing: id  0 | task 50 |   graph reallocs =          0    /     0        (same size) / (changed size)
+slot      release: id  0 | task 50 | stop processing: n_tokens = 788, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/12/25 - 03:10:44 | 200 |    1m10s |      172.17.0.2 | POST     "/api/chat"

@@ -1,0 +1,60 @@
+Starting migration DropProjectExecutionLimitTable1796389107112
+Finished migration DropProjectExecutionLimitTable1796389107112
+Starting migration AddExecutionLedgerParkedOccurredAtIndex1796649787897
+Finished migration AddExecutionLedgerParkedOccurredAtIndex1796649787897
+Starting migration AddSkillVersionTransferMetadata1796653895697
+Finished migration AddSkillVersionTransferMetadata1796653895697
+Starting migration AddLastUsedAtToOAuthUserConsents1796655486628
+Finished migration AddLastUsedAtToOAuthUserConsents1796655486628
+Starting migration IndexOpenSelfHealingResults1796723310620
+Finished migration IndexOpenSelfHealingResults1796723310620
+Starting migration AddDescriptionAndCreatorToServiceAccountDetails1796802985407
+Finished migration AddDescriptionAndCreatorToServiceAccountDetails1796802985407
+Starting migration AddCredentialToOAuthAccessTokens1796810781930
+Finished migration AddCredentialToOAuthAccessTokens1796810781930
+Starting migration MoveInstanceExecutionLimitIntoPolicy1796812286942
+Finished migration MoveInstanceExecutionLimitIntoPolicy1796812286942
+Starting migration AddLeaseRemovedAt1796828625594
+Finished migration AddLeaseRemovedAt1796828625594
+Starting migration ReplaceExecutionLimitAuditTable1796836889832
+Finished migration ReplaceExecutionLimitAuditTable1796836889832
+Starting migration CreateAgentGoldCaseAndComparisonTables1796836889833
+Finished migration CreateAgentGoldCaseAndComparisonTables1796836889833
+Starting migration AddTestTaskIdToAgentExecutionThreads1796908993063
+Finished migration AddTestTaskIdToAgentExecutionThreads1796908993063
+Starting migration DeleteExecutionLimitSettingsRow1796979185510
+Finished migration DeleteExecutionLimitSettingsRow1796979185510
+Starting migration CreateModelUsageTable1797258934218
+Finished migration CreateModelUsageTable1797258934218
+Starting migration AddFromUserRequestToWorkflowPublicationRetryState1797262864209
+Finished migration AddFromUserRequestToWorkflowPublicationRetryState1797262864209
+n8n Task Broker ready on 127.0.0.1, port 5679
+Failed to start Python task runner in internal mode. because Python 3 is missing from this system. Launching a Python runner in internal mode is intended only for debugging and is not recommended for production. Users are encouraged to deploy in external mode. See: https://docs.n8n.io/hosting/configuration/task-runners/#setting-up-external-mode
+
+There is a deprecation related to your n8n setup. Please take the recommended actions to update your configuration:
+ - N8N_RUNNERS_MODE -> Internal task runner mode is deprecated and will be removed in a future version. For isolation and scaling, run the task runner launcher as a separate process, set this variable to `external` and share `N8N_RUNNERS_AUTH_TOKEN` with the launcher. See https://docs.n8n.io/deploy/host-n8n/configure-n8n/set-up-task-runners
+
+[license SDK] Skipping renewal on init: license cert is not initialized
+Seeded the system trusted source
+Generated new OAuth access-token signing key
+Instance registered
+Cluster aligned on version 3.7.6
+Discovered 4 cluster checks
+Recorded version change: (none) -> 3.7.6
+Registered runner "JS Task Runner" (KDQF6GDP8ZfxK3wnpHlMJ) 
+Generated new instance OAuth JWE key pair
+Sandbox: enabled=false provider=n8n-sandbox (from env)
+Version: 3.7.6
+Building workflow dependency index...
+Finished building workflow dependency index. Processed 0 draft workflows, 0 published workflows, 0 unpublished workflows.
+Scheduler started
+
+Editor is now accessible via:
+http://localhost:5678
+Pruning old insights data
+Skipped invalid MCP registry entries
+Owner was set up successfully
+Community package installed: n8n-nodes-arabyhost
+Node does not have any credentials set
+Node does not have any credentials set
+Custom data value over 512 characters long. Truncating to 512 characters.

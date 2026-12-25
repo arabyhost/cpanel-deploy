@@ -1,0 +1,26 @@
+[0.2s] owner 200
+[0.2s] model credential 200
+[0.0s] start
+[42.4s] installed
+[44.5s] done: install
+[55.1s] first node
+[66.3s] credential tested
+[68.3s] done: credential
+[74.2s] checked
+[75.6s] done: check
+[98.2s] registered
+[99.5s] done: register
+[119.2s] record added
+[136.1s] records read
+[137.4s] done: record
+[140.3s] done: domains
+[156.2s] trigger
+[157.4s] done: trigger
+[178.6s] model set
+[190.5s] tool set
+[196.1s] asked
+[291.5s] full answer
+[292.7s] answered
+[300.4s] end
+[300.5s] done: agent
+frames 10209 seconds 300.5
