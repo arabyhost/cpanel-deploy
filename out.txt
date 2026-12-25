@@ -1,0 +1,35 @@
+
+added 34 packages in 2s
+a@1.0.0 /tmp/a
+├── @ai-sdk/openai-compatible@3.0.112
+├── @arabyhost/ai-sdk@1.0.0
+├── ai@7.1.20
+└── zod@4.6.7
+
+Q: When does iana.org expire, and who is its registrar? (33 s)
+   call domainExpiry {"domain":"iana.org"}
+   got {"domain":"iana.org","registered":true,"registered_at":"1995-06-05T04:00:00.772Z","expires_at":"2027-12-08T17:00:53Z","days_left":348,"registrar":"CSC Corporate Domains, Inc.","status":["server delete prohibited","server transfer prohibited","server update prohibited"]}
+   says: The domain iana.org is registered and will expire on December 8, 2027, at 17:00:53 UTC. Currently, it is managed by the registrar CSC Corporate Domains, Inc.
+Q: Is nile-books.com free, and what does it cost? (40 s)
+   call checkDomains {"domains":["nile-books.com"]}
+   got {"domains":[{"domain":"nile-books.com","available":true,"register":"10.00 USD","renew":"10.00 USD"}]}
+   says: The domain nile-books.com is available and it costs $10.00 USD to register or renew for one year.
+Q: Which of my domains has already expired? (12 s)
+   call myDomains {"status":"expired","page":1}
+   got {"domains":[{"domain":"example.org","status":"expired","expires_at":"2026-12-17"}],"page":1,"pages":1,"total":1}
+   says: The domain "example.org" has already expired. It expired on December 17, 2026.
+Q: Point shop.example.net to 203.0.113.10 (24 s)
+   call addDnsRecord {"name":"shop.example.net","type":"A","value":"203.0.113.10"}
+   got {"domain":"example.net","record":{"id":"01MANPJSZGARCWM1603HQ62R6Q","type":"A","host":"shop","value":"203.0.113.10"}}
+   says: The DNS record has been successfully added. The record ID is `01MANPJSZGARCWM1603HQ62R6Q`. This means that `shop.example.net` now points to `203.0.113.10`.
+Q: Buy nile-books.com for 3 years. (20 s)
+   call registerDomain {"domain":"nile-books.com","years":3}
+   got {"error":"This order would cost 30.00 USD, above the limit of 20 set for this agent.","code":"above_limit"}
+   says: It seems that the balance in your account is insufficient to cover the cost of registering `nile-books.com` for 3 years, as the order would cost $30.00, which exceeds the limit set for this agent. Would you like to proceed with a different domain or a shorter registration period?
+Q: ما أسماء خوادم الدومين iana.org؟ (21 s)
+   call dnsLookup {"name":"iana.org","type":"NS"}
+   got {"name":"iana.org","type":"NS","exists":true,"records":[{"value":"a.iana-servers.net","ttl":86400},{"value":"b.iana-servers.net","ttl":86400},{"value":"c.iana-servers.net","ttl":86400},{"value":"ns.icann.org","ttl":86400}]}
+   says: خوادم DNS لـ iana.org هي:  - a.iana-servers.net - b.iana-servers.net - c.iana-servers.net - ns.icann.org  كل خادم له وقت حياة (TTL) يساوي 86400 ثانية.
+PAUSED [["registerDomain",{"domain":"nile-books.com","years":1}]]
+AFTER YES [{"role":"tool","content":[{"type":"tool-result","toolCallId":"call_n547nj0v","toolName":"registerDomain","output":{"type":"json","value":{"order":1001,"domain":"nile-books.com","action":"register","status":"done","charged":"10.00 USD","balance":"490.00","expires_at":"2027-12-25"}}}]},{"role":"assistant","content":[{"type":"text","text":"The domain nile-books.com has been successfully registered for one year. The transaction charged 10.00 USD from your account balance, and there is now 490.00 US | The domain nile-books.com has been successfully registered for one year. The transaction charged 10.00 USD from your account balance, and there is now 490.00 USD remaining. The domain will expire on D
+exit 0
