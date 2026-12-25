@@ -3,6 +3,7 @@
 // The whole way: the catalog, a real database, the scheduler and Backstage's own notifications backend.
 const assert = require('node:assert/strict');
 const { after, before, test } = require('node:test');
+const { schedulerServiceFactory } = require('@backstage/backend-defaults/scheduler');
 const { coreServices, createBackendModule } = require('@backstage/backend-plugin-api');
 const { mockServices, startTestBackend } = require('@backstage/backend-test-utils');
 const { catalogServiceMock } = require('@backstage/plugin-catalog-node/testUtils');
@@ -28,6 +29,7 @@ before(async () => {
   registry.domains['example.net'] = { expires: '2099-01-01T00:00:00Z' };
   backend = await startTestBackend({
     features: [
+      schedulerServiceFactory, // the real one: the test backend's own runs each task only once
       import('@backstage/plugin-notifications-backend'),
       import('../index.js'),
       createBackendModule({
