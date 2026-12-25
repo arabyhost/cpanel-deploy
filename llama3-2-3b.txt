@@ -1,0 +1,12 @@
+llama3.2:3b | calls 1 then 0 | 6s + 12s | ALL FOUR | Which domains do I own, and on what date does each one expire?
+      'Based on the output from the tool, it appears that you own the following domains:\n\n1. example.com - expires on January 6, 2027\n2. example.net - expires on May 14, 2027\n3. nile-books.com - expires on December 25, 2027\n\nThe domain example.org has expired on December 17, 2026.'
+llama3.2:3b | calls 1 then 0 | 2s + 13s | ALL FOUR | Use the ArabyHost tool: which domains do I own, and on what date does each one expire?
+      'Based on the output from the ArabyHost tool, here is the information you requested:\n\nYou own the following domains:\n\n* example.com - expires on January 6, 2027\n* example.net - expires on May 14, 2027\n* nile-books.com - expires on December 25, 2027\n\nNote that example.org is currently expired, with an expiration date of December 17, 2026.'
+llama3.2:3b | calls 1 then 0 | 1s + 16s | ALL FOUR | Get my domains from ArabyHost and list each one with its expiry date.
+      "Here are the domains you have with ArabyHost, along with their expiry dates:\n\n1. **example.com** - Expiry date: January 6, 2027\n2. **example.net** - Expiry date: May 14, 2027\n3. **example.org** - Expiry date: December 17, 2026 (Expired)\n4. **nile-books.com** - Expiry date: December 25, 2027\n\nPlease note that the expiry dates are subject to change and may not be up-to-date. It's always a good idea to check the current"
+llama3.2:3b | calls 1 then 0 | 1s + 13s | ALL FOUR | List all my domains in ArabyHost with the date each one expires.
+      'Here is the list of your domains in ArabyHost with the date each one expires:\n\n1. example.com - Expiration date: January 6, 2027\n2. example.net - Expiration date: May 14, 2027\n3. example.org - Expiration date: December 17, 2026 (expired)\n4. nile-books.com - Expiration date: December 25, 2027'
+llama3.2:3b | calls 0 then 0 | 2s + 0s | no | Which of my domains expire first? List every domain with its date.
+      '{"name":"Get_many_domains_in_ArabyHost","parameters":{"{}":{}"}}'
+llama3.2:3b | calls 1 then 0 | 1s + 11s | ALL FOUR | When does each of my domains expire?
+      'Based on the output, here are the expiration dates for each of your domains:\n\n* example.com: January 6, 2027\n* example.net: May 14, 2027\n* example.org: December 17, 2026 (expired)\n* nile-books.com: December 25, 2027'
