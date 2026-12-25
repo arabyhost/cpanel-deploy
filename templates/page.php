@@ -9,7 +9,7 @@
 $row = static function (array $row) use ($l): void { ?>
 	<li class="de-row" data-id="<?php p((string)$row['id']); ?>"<?php if ($row['waiting']): ?> data-waiting<?php endif; ?>>
 		<span class="de-mark" data-state="<?php p($row['state']); ?>"></span>
-		<span class="de-name"><bdi><?php p($row['name']); ?></bdi><small class="de-registrar"><?php p($row['registrar']); ?></small></span>
+		<span class="de-name"><bdi dir="ltr"><?php p($row['name']); ?></bdi><small class="de-registrar"><?php p($row['registrar']); ?></small></span>
 		<span class="de-left"><span class="de-days"><?php p($row['left']); ?></span><small class="de-expires"><?php p($row['expires']); ?></small></span>
 		<button type="button" class="de-remove icon-delete" aria-label="<?php p($l->t('Remove %s', [$row['name']])); ?>" title="<?php p($l->t('Remove')); ?>"></button>
 		<span class="de-trouble"><?php p($row['trouble']); ?></span>

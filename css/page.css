@@ -7,8 +7,8 @@
 .de-about { margin: 0 0 20px; color: var(--color-text-maxcontrast); }
 #de-add label { display: block; font-weight: 600; margin-block-end: 4px; }
 .de-line { display: flex; gap: 8px; align-items: flex-start; }
-.de-line textarea { flex: 1; min-block-size: 44px; margin: 0; resize: vertical; }
-.de-line button { margin: 0; min-block-size: 44px; padding-inline: 24px; }
+.de .de-line textarea { flex: 1; block-size: 44px; min-block-size: 44px; margin: 0; resize: vertical; }
+.de .de-line button { margin: 0; min-block-size: 44px; padding-inline: 24px; }
 #de-answer { min-block-size: 24px; margin: 4px 0 12px; }
 #de-empty { color: var(--color-text-maxcontrast); }
 .de-row { display: grid; grid-template-columns: 12px minmax(0, 1fr) auto 44px; column-gap: 14px; align-items: center; padding-block: 10px; border-block-end: 1px solid var(--color-border); }
