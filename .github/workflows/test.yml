@@ -8,7 +8,7 @@ on:
     - cron: "50 6 * * 4"
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   backstage:
@@ -36,5 +36,11 @@ jobs:
           @backstage/plugin-notifications-backend@${{ matrix.backend }}
           @backstage/backend-test-utils@${{ matrix.test }}
           @backstage/backend-defaults@${{ matrix.defaults }}
-      - run: npm test
+      - run: npm test 2>&1 | tee report.txt; exit ${PIPESTATUS[0]}
+        shell: bash
       - run: npm run types
+      - name: Leave the output
+        if: always()
+        run: |
+          mkdir out && cp report.txt out/ && cd out && git init -q -b x && git add -A && git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm report
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "x:bs-report-${{ matrix.node }}"
