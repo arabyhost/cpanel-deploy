@@ -1,0 +1,4 @@
+{
+  "compilerOptions": { "strict": true, "noEmit": true, "module": "NodeNext", "moduleResolution": "NodeNext", "target": "ES2022", "lib": ["ES2023", "DOM", "DOM.AsyncIterable"], "skipLibCheck": true, "types": ["node"] },
+  "files": ["types.ts"]
+}

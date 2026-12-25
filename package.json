@@ -1,0 +1,45 @@
+{
+  "name": "@arabyhost/ai-sdk",
+  "version": "1.0.0",
+  "description": "Domain tools for the AI SDK: expiry dates, DNS records, name search with prices, DNS changes and purchases within a limit you set",
+  "keywords": ["ai-sdk", "ai", "ai-agents", "tools", "domain", "domains", "dns", "rdap", "whois", "domain-registration", "arabyhost"],
+  "homepage": "https://arabyhost.com/en/guides/domain-tools-for-ai-agents/#ai-sdk",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/arabyhost/ai-sdk-domains.git"
+  },
+  "bugs": "https://github.com/arabyhost/ai-sdk-domains/issues",
+  "author": "ArabyHost <support@arabyhost.com> (https://arabyhost.com/en/)",
+  "license": "MIT",
+  "type": "module",
+  "main": "index.js",
+  "types": "index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    }
+  },
+  "files": ["index.js", "index.d.ts", "registry.js"],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test test/tools.test.js",
+    "types": "tsc -p test"
+  },
+  "dependencies": {
+    "@arabyhost/domain-reseller": "^1.0.0"
+  },
+  "peerDependencies": {
+    "ai": "^5.0.0 || ^6.0.0 || ^7.0.0",
+    "zod": "^3.25.76 || ^4.1.8"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "ai": "^7.0.0",
+    "typescript": "^5.0.0",
+    "zod": "^4.1.8"
+  }
+}
