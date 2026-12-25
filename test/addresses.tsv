@@ -1,0 +1,21 @@
+# address<TAB>domain, or nothing when there is none
+https://shop.example.com/login	example.com
+example.com	example.com
+WWW.Example.COM	example.com
+https://example.com:8443/a?b=c	example.com
+https://www.bbc.co.uk/	bbc.co.uk
+https://portal.example.com.eg/	example.com.eg
+https://mail.example.gov.sa	example.gov.sa
+co.uk	co.uk
+https://192.168.1.1/admin	
+http://[::1]/	
+http://router/	
+http://localhost:3000	
+cmd://notepad.exe	
+	
+my bank	
+https://مثال.موقع/	xn--mgbh0fb.xn--4gbrim
+https://example.com.	example.com
+mailto:me@example.com	
+https://t.co/x	t.co
+file:///C:/a.txt	

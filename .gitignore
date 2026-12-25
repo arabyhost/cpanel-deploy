@@ -1,0 +1,10 @@
+/bin/
+/obj/
+/dist/
+/keepass/
+/plgx/
+/results/
+*.zip
+*.exe
+*.dll
+*.kdbx

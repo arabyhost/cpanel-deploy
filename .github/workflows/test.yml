@@ -1,0 +1,22 @@
+name: KeePass trial
+on:
+  push:
+    branches: [keedomain-trial]
+permissions:
+  contents: write
+jobs:
+  test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+      - shell: powershell
+        run: |
+          test\run.ps1 results *> all.txt
+          "exit $LASTEXITCODE" | Out-File all.txt -Append
+          Copy-Item all.txt results; Copy-Item dist results -Recurse
+          exit 0
+      - shell: bash
+        if: always()
+        run: |
+          mkdir -p results; echo "${{ github.sha }}" > results/sha; cd results; git init -q -b r; git add -A; git -c user.name=t -c user.email=t@example.com commit -q -m r
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" r:keedomain-report

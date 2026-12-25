@@ -1,0 +1,9 @@
+Domains
+Shop	mona	https://www.example.com/admin
+Shop, the host	mona	https://cpanel.example.com:2083
+Charity	mona@example.org	https://example.org
+Company in Egypt	owner	https://portal.example.com.eg
+Home
+Router	admin	http://192.168.1.1
+Bank	mona.ali	https://example.net/login
+Wi-Fi		

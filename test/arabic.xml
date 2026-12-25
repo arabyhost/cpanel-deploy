@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Translation xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<Properties>
+		<Application>KeePass Password Safe</Application>
+		<ApplicationVersion>2.62</ApplicationVersion>
+		<NameEnglish>Arabic</NameEnglish>
+		<NameNative>العربية</NameNative>
+		<Iso6391Code>ar</Iso6391Code>
+		<RightToLeft>true</RightToLeft>
+		<AuthorName>ArabyHost</AuthorName>
+		<AuthorContact>https://arabyhost.com</AuthorContact>
+		<Generator>Test file with no strings, only to switch KeePass to Arabic</Generator>
+	</Properties>
+	<StringTables />
+	<Forms />
+</Translation>
