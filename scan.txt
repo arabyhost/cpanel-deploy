@@ -1,0 +1,8 @@
+1.0.0
+npm warn deprecated eslint@9.29.0: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+Checking provenance for "n8n-nodes-arabyhost@1.0.0"...✅ Provenance check passed for "n8n-nodes-arabyhost@1.0.0" 
+Fetching source for "n8n-nodes-arabyhost@1.0.0"...✅ Fetched source from "github.com/arabyhost/n8n-nodes-arabyhost@9e5a6f0" 
+Downloading "n8n-nodes-arabyhost@1.0.0"...✅ Downloaded "n8n-nodes-arabyhost@1.0.0" 
+Analyzing "n8n-nodes-arabyhost@1.0.0"...✅ Analyzed "n8n-nodes-arabyhost@1.0.0" 
+✅ Package "n8n-nodes-arabyhost@1.0.0" has passed all security checks
+exit 0
