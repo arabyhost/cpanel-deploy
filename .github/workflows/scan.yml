@@ -1,0 +1,17 @@
+name: n8n scan
+on:
+  push:
+    branches: [n8n-scan]
+permissions:
+  contents: write
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-node@v5
+        with: { node-version: 24 }
+      - run: |
+          mkdir /tmp/p && cd /tmp/p && git init -q -b p
+          { npm view n8n-nodes-arabyhost version; npx --yes @n8n/scan-community-package n8n-nodes-arabyhost; echo "exit $?"; } > scan.txt 2>&1 || true
+          cat scan.txt; git add -A && git -c user.name=t -c user.email=t@example.com commit -q -m scan
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" p:n8n-scan-report
