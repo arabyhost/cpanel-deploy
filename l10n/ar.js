@@ -1,0 +1,47 @@
+OC.L10N.register(
+    "domain_expiry",
+    {
+    "Domain expiry": "انتهاء الدومينات",
+    "All domains": "كل الدومينات",
+    "Add the domains you pay for, and their dates appear here.": "أضف الدومينات التي تدفع لها، فتظهر تواريخها هنا.",
+    "Domains to watch": "الدومينات التي تتابعها",
+    "Add": "أضف",
+    "Remove": "احذف",
+    "Remove %s": "احذف %s",
+    "The dates come from the registries, once a day. You are reminded 30, 14, 7 and 1 days before a domain ends.": "تأتي التواريخ من السجلات مرة كل يوم. يصلك تذكير قبل انتهاء الدومين بـ30 و14 و7 أيام، ثم بيوم واحد.",
+    "Nothing here yet. You can paste a whole list at once, even from an email or a spreadsheet.": "لا شيء هنا بعد. يمكنك لصق قائمة كاملة مرة واحدة، حتى من رسالة بريد أو جدول.",
+    "There is no domain name in that. Write it like example.com.": "لا يوجد اسم دومين في ما كتبته. اكتبه هكذا: example.com.",
+    "The list is full. It takes %s domains.": "القائمة ممتلئة. أقصى عدد فيها %s دومين.",
+    "It is in the list already.": "موجود في القائمة بالفعل.",
+    "Something went wrong. Reload the page and try again.": "حدث خطأ. أعد تحميل الصفحة وحاول مرة أخرى.",
+    "Expired": "انتهى",
+    "Expires today": "ينتهي اليوم",
+    "Nobody has registered this domain": "هذا الدومين غير مسجّل",
+    "Its registry does not publish the date": "سجل هذا الامتداد لا يعلن التاريخ",
+    "Its registry did not answer. It is asked again tomorrow": "لم يرد السجل. سيُسأل مرة أخرى غدًا",
+    "Reading …": "جارٍ القراءة…",
+    "On hold: its website and email do not work": "موقوف: موقعه وبريده لا يعملان",
+    "Lost after it expired. Its owner can still get it back, at a higher price": "فُقد بعد انتهائه، وما زال صاحبه يستطيع استرجاعه بسعر أعلى",
+    "Waiting to be deleted. It can no longer be renewed": "في انتظار الحذف، ولم يعد تجديده ممكنًا",
+    "%s has expired": "انتهى %s",
+    "%s expires today": "ينتهي %s اليوم",
+    "Its date is %s.": "تاريخ انتهائه %s.",
+    "Its date is %1$s. It is renewed at %2$s.": "تاريخ انتهائه %1$s، ويُجدَّد عند %2$s.",
+    "_%n day left_::_%n days left_": [
+        "ينتهي اليوم",
+        "بقي يوم واحد",
+        "بقي يومان",
+        "بقي %n أيام",
+        "بقي %n يومًا",
+        "بقي %n يوم"
+    ],
+    "_%1$s expires in %n day_::_%1$s expires in %n days_": [
+        "ينتهي %1$s اليوم",
+        "ينتهي %1$s بعد يوم واحد",
+        "ينتهي %1$s بعد يومين",
+        "ينتهي %1$s بعد %n أيام",
+        "ينتهي %1$s بعد %n يومًا",
+        "ينتهي %1$s بعد %n يوم"
+    ]
+},
+"nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;");
