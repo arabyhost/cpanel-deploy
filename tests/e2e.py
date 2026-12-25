@@ -233,6 +233,8 @@ wait[0] = 3
 started = time.time()
 rpc(token, "createAction", project_id=other, event_name="task.create", action_name=RULE, params={"duration": "0"})
 rpc(token, "createAction", project_id=other, event_name="task.cronjob.daily", action_name=RULE, params={"duration": "0"})
+# Kanboard runs the rules of the projects a signed-in person belongs to.
+rpc(token, "addProjectUser", project_id=other, user_id=1, role="project-manager")
 column = rpc(token, "getColumns", project_id=other)[0]["id"]
 lane = rpc(token, "getActiveSwimlanes", project_id=other)[0]["id"]
 admin.submit("TaskBulkController", "show", {"project_id": other, "column_id": column, "swimlane_id": lane}, action="save", swimlane_id=lane, column_id=column,
