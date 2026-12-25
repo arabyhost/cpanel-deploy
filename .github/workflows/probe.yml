@@ -4,17 +4,18 @@ permissions: { contents: write }
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
-    strategy: { fail-fast: false, matrix: { m: ['qwen2.5:3b', 'llama3.2:3b', 'granite4:3b', 'qwen3:4b'] } }
+    timeout-minutes: 14
+    strategy: { fail-fast: false, matrix: { m: ['qwen2.5:3b', 'llama3.2:3b', 'granite4:3b', 'qwen2.5:7b'] } }
     steps:
       - uses: actions/checkout@v4
       - run: |
-          curl -fsSL https://ollama.com/install.sh | sh > /dev/null 2>&1; sleep 3
-          ollama pull '${{ matrix.m }}' > /dev/null 2>&1
+          for i in 1 2 3; do curl -fsSL https://ollama.com/install.sh | sh > /dev/null 2>&1 && break; sleep 5; done
+          for i in $(seq 30); do curl -sf localhost:11434/api/version && break; sleep 2; done
+          for i in 1 2 3; do ollama pull '${{ matrix.m }}' > /dev/null 2>&1 && break; sleep 5; done
           curl -s -H "Authorization: Bearer ahdp_test_probe" https://panel.arabyhost.com/api/partner/v1/domains > domains.json
           timeout 540 python3 -u probe.py '${{ matrix.m }}' > out.txt 2>&1 || true
           cat out.txt
       - run: |
-          n=$(echo '${{ matrix.m }}' | tr -c 'a-z0-9' '-'); mkdir o; cp out.txt o/$n.txt; cd o
+          n=$(printf %s '${{ matrix.m }}' | tr -d '\n' | tr -c 'a-z0-9' '-'); mkdir o; cp out.txt o/$n.txt; cd o
           git init -q -b "n8n-probe-$n"; git add .; git -c user.name=ci -c user.email=ci@example.com commit -qm out
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "n8n-probe-$n"
