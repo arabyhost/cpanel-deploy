@@ -28,8 +28,8 @@ jobs:
           python3 validate-spice "$UUID" | tee check.txt
       - name: A real desktop
         run: |
-          (cinnamon-xlet-makepot "$UUID/files/$UUID" || true) 2>&1 | tail -3
-          mkdir -p out; cp "$UUID"/files/"$UUID"/po/*.pot out/ || true
+          mkdir -p out; (cd "$UUID/files/$UUID" && cinnamon-xlet-makepot . ) > out/makepot.txt 2>&1 || true
+          cp "$UUID"/files/"$UUID"/po/*.pot out/ || true
           timeout 240 xvfb-run -a -s "-screen 0 1100x760x24 +extension GLX" dbus-run-session -- bash ci/desktop.sh "$UUID" "$PWD/out" 2>&1 | tee out/report.txt
       - name: Keep the pictures
         if: always()
