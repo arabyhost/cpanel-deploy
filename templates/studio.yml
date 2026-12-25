@@ -1,0 +1,53 @@
+# Builds Sanity Studio and uploads it to cPanel, on a subdomain of yours. Copy it to .github/workflows/studio.yml.
+name: Studio
+
+on:
+  push:
+    branches: [main]
+    # the folder that holds sanity.config.ts, when the Studio shares a repository with the site
+    # paths: [studio/**]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency: studio
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx sanity build --yes
+      # the Studio draws its own pages, so every address that is not a file gets index.html
+      - run: |
+          cat > dist/.htaccess <<'END'
+          <IfModule mod_headers.c>
+            <Files "index.html">
+              Header set Cache-Control "no-cache"
+            </Files>
+          </IfModule>
+          <IfModule mod_rewrite.c>
+            RewriteEngine On
+            RewriteRule ^index\.html$ - [L]
+            RewriteCond %{REQUEST_URI} !^/(static|vendor)/
+            RewriteCond %{REQUEST_FILENAME} !-f
+            RewriteCond %{REQUEST_FILENAME} !-d
+            RewriteRule . /index.html [L]
+          </IfModule>
+          END
+      - uses: arabyhost/cpanel-deploy@v1
+        with:
+          host: ${{ vars.CPANEL_HOST }}
+          username: ${{ vars.CPANEL_USERNAME }}
+          token: ${{ secrets.CPANEL_TOKEN }}
+          source: dist
+          # the document root of the subdomain, as cPanel shows it under Domains
+          target: studio.example.com
+          clean: true

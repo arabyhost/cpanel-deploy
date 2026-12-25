@@ -1,0 +1,47 @@
+# Builds the site from Sanity's content and uploads it to cPanel. Copy it to .github/workflows/site.yml of the site.
+name: Site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      reason:
+        description: What changed
+        default: started by hand
+
+run-name: ${{ inputs.reason || github.event.head_commit.message }}
+
+permissions:
+  contents: read
+
+# One build at a time. While it runs, only the newest of the waiting ones is kept, so ten edits in a row are two builds.
+concurrency:
+  group: site
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+        env:
+          SANITY_PROJECT_ID: ${{ vars.SANITY_PROJECT_ID }}
+          SANITY_DATASET: ${{ vars.SANITY_DATASET }}
+          # only for a private dataset
+          SANITY_API_READ_TOKEN: ${{ secrets.SANITY_API_READ_TOKEN }}
+      - uses: arabyhost/cpanel-deploy@v1
+        with:
+          host: ${{ vars.CPANEL_HOST }}
+          username: ${{ vars.CPANEL_USERNAME }}
+          token: ${{ secrets.CPANEL_TOKEN }}
+          source: dist
+          # a page that was unpublished in Sanity leaves the server too
+          clean: true
