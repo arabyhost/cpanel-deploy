@@ -2,7 +2,7 @@
 # Runs the applet inside a real Cinnamon desktop on a virtual screen. Usage: desktop.sh <uuid> <out folder>
 U=$1; O=$2; mkdir -p "$O"; export HOME_OUT=$O
 mkdir -p ~/.local/share/cinnamon/applets; cp -r "$U/files/$U" ~/.local/share/cinnamon/applets/
-export XDG_SESSION_TYPE=x11 XDG_CURRENT_DESKTOP=X-Cinnamon LIBGL_ALWAYS_SOFTWARE=1 LANG=en_US.UTF-8
+export XDG_SESSION_TYPE=x11 XDG_CURRENT_DESKTOP=X-Cinnamon LIBGL_ALWAYS_SOFTWARE=1 LANG=${DESK_LANG:-en_US.UTF-8} LANGUAGE=
 gsettings set org.cinnamon enabled-applets "['panel1:left:0:menu@cinnamon.org:0', 'panel1:right:0:$U:1', 'panel1:right:1:calendar@cinnamon.org:2']"
 gsettings set org.cinnamon.desktop.background picture-options none
 gsettings set org.cinnamon.desktop.background primary-color '#3b4a54'

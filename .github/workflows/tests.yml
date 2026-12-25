@@ -20,7 +20,7 @@ jobs:
       - name: Install Cinnamon
         run: |
           sudo apt-get update -q
-          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -q cinnamon xvfb xdotool xclip imagemagick gettext python3-pil python3-polib fonts-noto-core dbus-x11 libgl1-mesa-dri > apt.log 2>&1 || tail -20 apt.log
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -q cinnamon xvfb xdotool xclip imagemagick gettext python3-pil python3-polib language-pack-ar language-pack-gnome-ar fonts-noto-core dbus-x11 libgl1-mesa-dri > apt.log 2>&1 || tail -20 apt.log
           cinnamon --version
       - name: Linux Mint's own check
         run: |
@@ -31,6 +31,10 @@ jobs:
           mkdir -p out; (cd "$UUID/files/$UUID" && cinnamon-xlet-makepot . ) > out/makepot.txt 2>&1 || true
           cp "$UUID"/files/"$UUID"/po/*.pot out/ || true
           timeout 240 xvfb-run -a -s "-screen 0 1100x760x24 +extension GLX" dbus-run-session -- bash ci/desktop.sh "$UUID" "$PWD/out" 2>&1 | tee out/report.txt
+          for l in ar fr; do mkdir -p ~/.local/share/locale/$l/LC_MESSAGES; msgfmt "$UUID/files/$UUID/po/$l.po" -o ~/.local/share/locale/$l/LC_MESSAGES/$UUID.mo; done
+          rm -rf ~/.config/cinnamon/spices ~/.local/share/cinnamon/applets
+          sudo locale-gen ar_EG.UTF-8 > /dev/null
+          DESK_LANG=ar_EG.UTF-8 timeout 200 xvfb-run -a -s "-screen 0 1100x760x24 +extension GLX" dbus-run-session -- bash ci/desktop.sh "$UUID" "$PWD/out/ar" 2>&1 | tee out/report-ar.txt
       - name: Keep the pictures
         if: always()
         run: |
