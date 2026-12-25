@@ -1,0 +1,22 @@
+name: BIND trial
+on: push
+permissions:
+  contents: read
+jobs:
+  bind:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        tag: ['9.18', '9.20', '9.21']
+    steps:
+      - uses: actions/checkout@v7
+      - name: Says OK
+        run: |
+          docker run --rm -v "$PWD/zone.txt:/z:ro" --entrypoint named-checkzone internetsystemsconsortium/bind9:${{ matrix.tag }} example.com /z > out.txt 2>&1 || true
+          cat out.txt
+          grep -qx OK out.txt
+      - name: Says nothing about the three mistakes
+        run: |
+          docker run --rm -v "$PWD/zone.txt:/z:ro" --entrypoint named-checkzone internetsystemsconsortium/bind9:${{ matrix.tag }} example.com /z > out.txt 2>&1 || true
+          test "$(wc -l < out.txt)" -le 2
