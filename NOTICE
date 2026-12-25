@@ -1,0 +1,9 @@
+Domain Names for Apache Spark
+Copyright (c) 2026 ArabyHost, https://arabyhost.com/en/
+
+The code is under the MIT License: see LICENSE.
+
+The file com/arabyhost/spark/public_suffix_list.dat is the Public Suffix List, https://publicsuffix.org/list/, unchanged.
+It is under the Mozilla Public License 2.0, https://mozilla.org/MPL/2.0/
+
+Apache Spark, Spark and the Spark logo are trademarks of the Apache Software Foundation, which has no part in this project.

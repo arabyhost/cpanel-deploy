@@ -1,0 +1,5 @@
+target/
+__pycache__/
+*.class
+spark-warehouse/
+metastore_db/
