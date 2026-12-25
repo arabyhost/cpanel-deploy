@@ -1,0 +1,73 @@
+
+added 16 packages in 2s
+npm warn deprecated uuid@10.0.0: uuid@10 and below is no longer supported.  For ESM codebases, update to uuid@latest.  For CommonJS codebases, use uuid@11 (but be aware this version will likely be deprecated in 2028).
+
+added 17 packages, removed 1 package, and changed 2 packages in 971ms
+@arabyhost/langchain@1.0.0 /home/runner/work/cpanel-deploy/cpanel-deploy
+└── @langchain/core@1.0.0
+
+
+> @arabyhost/langchain@1.0.0 test
+> node --test test/toolkit.test.js
+
+TAP version 13
+# Subtest: without a key: expiry dates and DNS only
+ok 1 - without a key: expiry dates and DNS only
+  ---
+  duration_ms: 1.489144
+  ...
+# Subtest: a key alone reads; every right is given by name
+ok 2 - a key alone reads; every right is given by name
+  ---
+  duration_ms: 0.509501
+  ...
+# Subtest: does not start with half a permission
+ok 3 - does not start with half a permission
+  ---
+  duration_ms: 0.370863
+  ...
+# Subtest: every tool has a name, a description and a schema a model can read
+ok 4 - every tool has a name, a description and a schema a model can read
+  ---
+  duration_ms: 0.47557
+  ...
+# Subtest: buys once a day at most, under the owner given in code
+ok 5 - buys once a day at most, under the owner given in code
+  ---
+  duration_ms: 4.985995
+  ...
+# Subtest: a full name becomes the domain and the part before it
+ok 6 - a full name becomes the domain and the part before it
+  ---
+  duration_ms: 1.136677
+  ...
+# Subtest: refuses above the limit, taken names and unsold extensions without an order
+ok 7 - refuses above the limit, taken names and unsold extensions without an order
+  ---
+  duration_ms: 1.656874
+  ...
+# Subtest: ArabyHost's test account answers (live)
+ok 8 - ArabyHost's test account answers (live)
+  ---
+  duration_ms: 2004.696959
+  ...
+# Subtest: registries and DNS answer (live)
+ok 9 - registries and DNS answer (live)
+  ---
+  duration_ms: 538.082952
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2745.879193
+tests exit 0
+
+> @arabyhost/langchain@1.0.0 types
+> tsc -p test
+
+types exit 0
