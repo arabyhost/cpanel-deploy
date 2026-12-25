@@ -31,7 +31,7 @@ namespace KeeDomainExpiry
     {
       if (strColumnName != Words.Column || pe == null) return string.Empty;
       Registration found = Results.Of(DomainName.From(pe.Strings.ReadSafe(PwDefs.UrlField)));
-      return found == null ? string.Empty : found.State == State.Known ? found.Expires.ToString("yyyy-MM-dd") : Words.Status(found, DateTime.Today);
+      return found == null ? string.Empty : found.State == State.Known ? found.Day : Words.Status(found, DateTime.Today);
     }
   }
 }

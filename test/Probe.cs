@@ -92,7 +92,7 @@ namespace Probe
         var list = (ListView)Part("Domains");
         if (list.Items.Cast<ListViewItem>().Any(r => r.SubItems[3].Text.Length == 0) && ++m_waited < 70) return;
         foreach (ListViewItem row in list.Items) Say("    " + Row(row));
-        Check("example.com has a date", list.Items[0].SubItems[2].Text.Length == 10);
+        Check("example.com has a date", list.Items[0].SubItems[2].Text.StartsWith("20"));
         Check("an Egyptian name has no public registry", list.Items[1].SubItems[2].Text.Length == 0 && list.Items[1].SubItems[3].Text.Length > 0);
         Photo(Window, "after");
         Press("CloseButton");
@@ -106,7 +106,7 @@ namespace Probe
         string column = m_host.ColumnProviderPool.GetColumnNames()[0];
         PwEntry shop = m_host.Database.RootGroup.GetEntries(true).First(e => e.Strings.ReadSafe(PwDefs.TitleField) == "Shop");
         PwEntry router = m_host.Database.RootGroup.GetEntries(true).First(e => e.Strings.ReadSafe(PwDefs.TitleField) == "Router");
-        Check("the column shows " + m_host.ColumnProviderPool.GetCellData(column, shop), m_host.ColumnProviderPool.GetCellData(column, shop).Length == 10);
+        Check("the column shows " + m_host.ColumnProviderPool.GetCellData(column, shop), m_host.ColumnProviderPool.GetCellData(column, shop).StartsWith("20"));
         Check("nothing for the router", m_host.ColumnProviderPool.GetCellData(column, router).Length == 0);
         Check("the database did not change", !m_host.Database.Modified);
         End();

@@ -19,3 +19,5 @@ https://example.com.	example.com
 mailto:me@example.com	
 https://t.co/x	t.co
 file:///C:/a.txt	
+ssh://root@server.example.com:22	example.com
+mona@example.com:22	example.com

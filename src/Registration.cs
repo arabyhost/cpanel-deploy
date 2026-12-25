@@ -27,6 +27,9 @@ namespace KeeDomainExpiry
     internal State State;
     internal DateTime Expires;
 
+    /// <summary>The same digits in every language: Windows writes Hijri dates for an Arabic program.</summary>
+    internal string Day { get { return Expires.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture); } }
+
     internal int DaysLeft(DateTime today) { return (int)(Expires.Date - today.Date).TotalDays; }
   }
 

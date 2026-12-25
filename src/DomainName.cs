@@ -13,15 +13,19 @@ namespace KeeDomainExpiry
       "ac", "co", "com", "edu", "go", "gob", "gouv", "gov", "gv", "id", "in", "info", "ltd", "me", "mil", "net", "ne", "nom", "or", "org", "plc", "sch", "school", "web"
     };
 
+    // KeePass also keeps cmd://, file:// and mailto: in this field, and they name no website
+    private static readonly HashSet<string> Schemes = new HashSet<string>(StringComparer.Ordinal) { "http", "https", "ftp", "ftps", "sftp", "ssh", "rdp" };
+
     /// <summary>Null when the address holds no domain: an IP address, a machine on the local network, a file.</summary>
     internal static string From(string address)
     {
       string text = (address ?? string.Empty).Trim();
       if (text.Length == 0 || text.IndexOf(' ') >= 0) return null;
+      if (text.StartsWith("mailto:", StringComparison.OrdinalIgnoreCase)) return null;
       if (text.IndexOf("://", StringComparison.Ordinal) < 0) text = "http://" + text;
 
       Uri uri;
-      if (!Uri.TryCreate(text, UriKind.Absolute, out uri) || uri.HostNameType != UriHostNameType.Dns) return null;
+      if (!Uri.TryCreate(text, UriKind.Absolute, out uri) || !Schemes.Contains(uri.Scheme) || uri.HostNameType != UriHostNameType.Dns) return null;
 
       string host;
       try { host = new IdnMapping().GetAscii(uri.Host.TrimEnd('.').ToLowerInvariant()); }

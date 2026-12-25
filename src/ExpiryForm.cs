@@ -198,7 +198,7 @@ namespace KeeDomainExpiry
     private void Show(Registration found)
     {
       ListViewItem row = m_rows[found.Domain];
-      row.SubItems[2].Text = found.State == State.Known ? found.Expires.ToString("yyyy-MM-dd") : string.Empty;
+      row.SubItems[2].Text = found.State == State.Known ? found.Day : string.Empty;
       row.SubItems[3].Text = Words.Status(found, DateTime.Today);
       bool soon = found.State == State.Known && found.DaysLeft(DateTime.Today) <= Soon;
       row.Font = soon ? new Font(m_list.Font, FontStyle.Bold) : m_list.Font;
