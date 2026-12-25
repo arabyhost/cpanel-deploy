@@ -9,9 +9,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          for i in 1 2 3; do curl -fsSL https://ollama.com/install.sh | sh > /dev/null 2>&1 && break; sleep 5; done
-          for i in $(seq 30); do curl -sf localhost:11434/api/version && break; sleep 2; done
-          for i in 1 2 3; do ollama pull '${{ matrix.m }}' > /dev/null 2>&1 && break; sleep 5; done
+          curl -fsSL https://ollama.com/install.sh | sh > /dev/null 2>&1 || true
+          sudo systemctl stop ollama || true
+          OLLAMA_KEEP_ALIVE=-1 OLLAMA_CONTEXT_LENGTH=8192 nohup ollama serve > /tmp/ollama.log 2>&1 &
+          sleep 4; ollama pull '${{ matrix.m }}' > /dev/null 2>&1 || tail -5 /tmp/ollama.log
           curl -s -H "Authorization: Bearer ahdp_test_probe" https://panel.arabyhost.com/api/partner/v1/domains > domains.json
           timeout 540 python3 -u probe.py '${{ matrix.m }}' > out.txt 2>&1 || true
           cat out.txt
