@@ -1,0 +1,5 @@
+/*
+ * SPDX-FileCopyrightText: 2026 ArabyHost
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+.icon-domain-expiry { background-image: url('../img/app-dark.svg'); filter: var(--background-invert-if-dark); }

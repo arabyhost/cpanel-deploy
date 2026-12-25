@@ -1,0 +1,31 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  nextcloud:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        version: ['33', '34', '35']
+    steps:
+      - uses: actions/checkout@v5
+      - run: docker pull -q "nextcloud:${{ matrix.version }}-apache"
+      - run: pip install -q playwright && playwright install --with-deps chromium > /dev/null
+      - run: python3 tests/e2e.py "${{ matrix.version }}"
+
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: python3 tests/l10n.py
+      - run: sudo apt-get install -y -qq libxml2-utils > /dev/null && curl -sSfO https://apps.nextcloud.com/schema/apps/info.xsd && xmllint --noout --schema info.xsd appinfo/info.xml
+      - run: ./package.sh && tar -tzf dist/*.tar.gz && find lib templates -name '*.php' -print0 | xargs -0 -n1 php -l
