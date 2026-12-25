@@ -1,0 +1,2 @@
+qwen3:4b | calls 1 then 0 | 105s + 194s | ALL FOUR | Which domains do I own, and on what date does each one expire?
+      'You own the following domains and their expiration dates:\n\n- **example.com** (expires: 2027-01-06)\n- **example.net** (expires: 2027-05-14)\n- **example.org** (expires: 2026-12-17) ⚠️ *This domain has expired*\n- **nile-books.com** (expires: 2027-12-25)'
