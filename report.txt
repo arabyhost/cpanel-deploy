@@ -1,0 +1,45 @@
+1b6efb32983cdf0db4de8b6d3cd9b2fc048f4417d493c61064b3fe038752333f
+ok   Kanboard v1.2.50, signed in 
+ok   the plugin is on, and fits this version 
+ok   the rule is offered, with its three events 
+ok   and is listed 
+ok   a new task gets the date of its domain 
+ok   its page shows the domain, the days and the registrar 
+ok   another change does not ask the registry again 
+ok   another domain in the title gives another date 
+ok   a registrar's name is only text 
+ok   without a domain the lines go 
+ok   a name under a domain, from the reference; a hold is said 
+ok   co.uk was asked first, the whole name never 
+ok   a name in Arabic letters 
+ok   an expired domain, and what is worst about it 
+ok   nobody-has-this.com: no date is invented, the reason is shown 
+ok   quiet.org: no date is invented, the reason is shown 
+ok   school.edu.eg: no date is invented, the reason is shown 
+ok   busy.org: no date is invented, the reason is shown 
+ok   file names, versions and email addresses are not domains 
+ok   a project without the rule is left alone 
+ok   the daily job runs 
+ok   what was just asked is not asked again 
+ok   the daily job runs 
+ok   a renewed domain moves the date 
+ok   the daily job runs 
+ok   a registry that is down changes nothing 
+ok   and is asked again soon 
+ok   30 days before the domain expires 
+ok   eight tasks at once, each registry 3 seconds: the page came after 9 
+ok   the daily job runs 
+ok   the daily job does the rest 
+ok   the page in ar_SY 
+ok   the rule in ar_SY 
+ok   the page in fr_FR 
+ok   the rule in fr_FR 
+ok   ar_SY has every sentence and no other 
+ok   fr_FR has every sentence and no other 
+ok   no warnings in the log 
+live example.com 2027-08-13 | gné : non assigné - Assigner à moi Domaine : example.com Expire le : 08/13/2027 (encore 231 jours) Bureau d’enregistrement : RESERVED-Internet Assigned Numbers Authority Date d&#039;échéance : 08/13/2027 04:00 Commencé le : Débuter maintenant Créé le : 12/25/2026 01:14 Modifié le : 12/25/2026 01:14 Déplacé le : 12/25/2026 01:14 
+live kanboard.org 2027-09-23 | nne : Backlog Position : 11 Assigné : non assigné - Assigner à moi Domaine : kanboard.org Expire le : 09/23/2027 (encore 272 jours) Bureau d’enregistrement : Porkbun LLC Date d&#039;échéance : 09/23/2027 20:34 Commencé le : Débuter maintenant Créé le : 12/25/2026 01:14 Modifié le : 12/25/2026 01:14 Déplacé le : 12/25/2026 01:14 
+live bbc.co.uk 2034-12-13 | ion : 12 Assigné : non assigné - Assigner à moi Domaine : bbc.co.uk Expire le : 12/13/2034 (encore 2910 jours) Bureau d’enregistrement : British Broadcasting Corporation Date d&#039;échéance : 12/13/2034 03:49 Commencé le : Débuter maintenant Créé le : 12/25/2026 01:14 Modifié le : 12/25/2026 01:14 Déplacé le : 12/25/2026 01:14 
+live afnic.fr 2029-07-18 | : Backlog Position : 13 Assigné : non assigné - Assigner à moi Domaine : afnic.fr Expire le : 07/18/2029 (encore 936 jours) Bureau d’enregistrement : Registry Operations Date d&#039;échéance : 07/18/2029 08:26 Commencé le : Débuter maintenant Créé le : 12/25/2026 01:14 Modifié le : 12/25/2026 01:14 Déplacé le : 12/25/2026 01:14 
+live egypt.eg 1970-01-01 | mary"> egypt.eg État : ouvert Priorité : 0 Swimlane : Default swimlane Colonne : Backlog Position : 14 Assigné : non assigné - Assigner à moi Domaine : egypt.eg Son registre ne publie pas la date d’expiration. Commencé le : Débuter maintenant Créé le : 12/25/2026 01:14 Modifié le : 12/25/2026 01:14 Déplacé le : 12/25/2026 01:14 
+all good
