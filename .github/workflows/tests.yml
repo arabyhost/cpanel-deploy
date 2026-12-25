@@ -1,0 +1,39 @@
+name: Tests
+on:
+  push:
+    branches: [mint-domains]
+permissions:
+  contents: write
+jobs:
+  desktop:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, ubuntu-26.04]
+    env:
+      UUID: domain-expiry@arabyhost
+    steps:
+      - uses: actions/checkout@v5
+      - name: Logic
+        run: if [ -f test.mjs ]; then LIVE=1 node --test test.mjs; fi
+      - name: Install Cinnamon
+        run: |
+          sudo apt-get update -q
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -q cinnamon xvfb xdotool xclip imagemagick gettext python3-pil fonts-noto-core dbus-x11 libgl1-mesa-dri > apt.log 2>&1 || tail -20 apt.log
+          cinnamon --version
+      - name: Linux Mint's own check
+        run: |
+          curl -s -o validate-spice https://raw.githubusercontent.com/linuxmint/cinnamon-spices-applets/master/validate-spice
+          python3 validate-spice "$UUID" | tee check.txt
+      - name: A real desktop
+        run: |
+          (cinnamon-xlet-makepot "$UUID/files/$UUID" || true) 2>&1 | tail -3
+          mkdir -p out; cp "$UUID"/files/"$UUID"/po/*.pot out/ || true
+          timeout 240 xvfb-run -a -s "-screen 0 1100x760x24 +extension GLX" dbus-run-session -- bash ci/desktop.sh "$UUID" "$PWD/out" 2>&1 | tee out/report.txt
+      - name: Keep the pictures
+        if: always()
+        run: |
+          mkdir -p out; cp check.txt out/ 2>/dev/null || true
+          git config user.name ci; git config user.email ci@users.noreply.github.com
+          git checkout -q --orphan report; git rm -rfq --cached . ; git add -f out; git commit -qm "Report"; git push -q -f origin "HEAD:refs/heads/mint-report-${{ matrix.os }}"
