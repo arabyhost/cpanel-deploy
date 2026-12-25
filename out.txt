@@ -1,0 +1,14 @@
+
+added 28 packages in 3s
+a@1.0.0 /tmp/a
+├── @arabyhost/langchain@1.0.0
+├── @langchain/core@1.5.7
+├── @langchain/langgraph@1.8.2
+├── @langchain/ollama@1.3.2
+└── langchain@1.6.14
+
+PAUSED [{"id":"42a44d6eec08b849c63ffac1f73838f0","value":{"actionRequests":[{"name":"register_domain","args":{"domain":"nile-books.com","years":1},"description":"Tool execution requires approval\n\nTool: register_domain\nArgs: {\n  \"domain\": \"nile-books.com\",\n  \"years\": 1\n}"}],"reviewConfigs":[{"actionName":"register_domain","allowedDecisions":["approve","reject"]}]}}]
+ai  [{"name":"register_domain","args":{"domain":"nile-books.com","years":1},"id":"fb13d08c-1e2f-4e73-9683-dcd77f00ce92","type":"tool_call"}]
+tool {"order":1001,"domain":"nile-books.com","action":"register","status":"done","charged":"10.00 USD","balance":"490.00","expires_at":"2027-12-25"} ""
+ai The domain nile-books.com has been successfully registered for one year. The registration was charged at 10.00 USD, and your account balance is now 490.00 USD. This domain will expire on December 25, 2027. []
+exit 0
