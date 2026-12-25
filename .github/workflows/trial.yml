@@ -38,7 +38,7 @@ jobs:
           timeout 60 $H skills list >> rep/use.txt 2>&1
           timeout 60 $H mcp list >> rep/use.txt 2>&1
           echo "== sign-in" >> rep/use.txt
-          timeout 45 $H mcp add arabyhost --url https://panel.arabyhost.com/mcp --auth oauth < /dev/null 2>&1 | sed -E 's/\?[^ ]*/?(cut)/' >> rep/use.txt
+          timeout 50 script -qec "$H mcp add arabyhost --url https://panel.arabyhost.com/mcp --auth oauth" /dev/null < /dev/null 2>&1 | sed -E 's/\?[^ ]*/?(cut)/' >> rep/use.txt
           timeout 30 $H mcp list 2>&1 >> rep/use.txt
           find $HOME/.hermes -maxdepth 4 | head -60 >> rep/use.txt
       - if: always()
