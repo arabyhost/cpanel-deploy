@@ -20,7 +20,7 @@ jobs:
           pip install -q ruamel.yaml==0.18.17
           python3 scripts/validate_plugin_catalog.py plugin-catalog/ > rep/structural.txt 2>&1; echo "exit $?" >> rep/structural.txt
       - uses: ./.github/actions/setup-pm
-        with: {toolchain: python, extras: '[]'}
+        with: {toolchain: python, extras: '["mcp"]'}
         continue-on-error: true
       - env: {GH_TOKEN: "${{ github.token }}", GIT_TERMINAL_PROMPT: "0"}
         run: |
@@ -38,7 +38,6 @@ jobs:
           timeout 60 $H skills list >> rep/use.txt 2>&1
           timeout 60 $H mcp list >> rep/use.txt 2>&1
           echo "== sign-in" >> rep/use.txt
-          PY=$(dirname $(readlink -f $H))/python; (uv pip install --python $PY mcp==2.3.0 || $PY -m pip install mcp==2.3.0) 2>&1 | tail -3 >> rep/use.txt || true
           timeout 45 $H mcp add arabyhost --url https://panel.arabyhost.com/mcp --auth oauth < /dev/null 2>&1 | sed -E 's/\?[^ ]*/?(cut)/' >> rep/use.txt
           timeout 30 $H mcp list 2>&1 >> rep/use.txt
           find $HOME/.hermes -maxdepth 4 | head -60 >> rep/use.txt
