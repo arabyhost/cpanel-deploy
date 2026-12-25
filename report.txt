@@ -1,0 +1,22 @@
+
+> @arabyhost/backstage-plugin-domain-expiry-backend@1.0.0 test
+> node --test --test-force-exit test/watch.test.js test/backend.test.js
+
+✔ the owner of the component is told, once, however often the registry is asked (5795.11274ms)
+✔ the owners hear of each step once, and nothing after the renewal (108.15222ms)
+✔ a domain that ran out, that is on hold, and that was lost (16.864785ms)
+✔ a name under the domain is enough, also under co.uk, and one domain is told once (13.045919ms)
+✔ two entities with one domain are told together (4.12459ms)
+✔ a message that could not go out is tried again at the next look (5.690918ms)
+✔ a registry that does not answer changes nothing (7.733984ms)
+✔ what cannot be watched is said in the log, once (5.614655ms)
+✔ a domain that left the catalog is forgotten (2.937797ms)
+✔ names as people write them (4.399629ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6910.661149
