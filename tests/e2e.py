@@ -19,7 +19,7 @@ import time
 import urllib.parse
 import urllib.request
 
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 
 APP = pathlib.Path(__file__).resolve().parent.parent
 VERSION = sys.argv[1]
@@ -133,7 +133,7 @@ def picture(page, name):
 
 
 def rows(page):
-    page.wait_for_function("!document.querySelector('#de-list [data-waiting]')", timeout=60000)
+    expect(page.locator("#de-list [data-waiting]")).to_have_count(0, timeout=60000)
     return {row.locator("bdi").inner_text(): row.inner_text() for row in page.locator("#de-list .de-row").all()}
 
 
@@ -171,13 +171,13 @@ with sync_playwright() as play:
     sara = sign_in(browser, "sara")
     sara.goto(f"{SITE}/index.php/apps/domain_expiry/")
     check("an empty list says what to do", sara.locator("#de-empty").is_visible())
-    check("it is in the menu", sara.locator("header a[href*='/apps/domain_expiry']").count() > 0)
+    check("it is in the menu", any(e["id"] == "domain_expiry" and e["name"] == "Domain expiry" for e in ocs("sara", "core/navigation/apps")))
     box, answer = sara.locator("#de-text"), sara.locator("#de-answer")
 
     def add(text):
         box.fill(text)
         sara.locator("#de-add button").click()
-        sara.wait_for_function("!document.querySelector('#de-add button').disabled")
+        expect(sara.locator("#de-add button")).to_be_enabled(timeout=20000)
         return rows(sara)
 
     add("no name in this")
