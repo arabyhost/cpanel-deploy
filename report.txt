@@ -1,0 +1,63 @@
+
+> @arabyhost/backstage-plugin-domain-expiry-backend@1.0.0 test
+> node --test --test-force-exit test/watch.test.js test/backend.test.js
+
+TAP version 13
+# Subtest: the owner of the component is told, once, however often the registry is asked
+ok 1 - the owner of the component is told, once, however often the registry is asked
+  ---
+  duration_ms: 7755.387262
+  ...
+# Subtest: the owners hear of each step once, and nothing after the renewal
+ok 2 - the owners hear of each step once, and nothing after the renewal
+  ---
+  duration_ms: 111.088021
+  ...
+# Subtest: a domain that ran out, that is on hold, and that was lost
+ok 3 - a domain that ran out, that is on hold, and that was lost
+  ---
+  duration_ms: 19.464997
+  ...
+# Subtest: a name under the domain is enough, also under co.uk, and one domain is told once
+ok 4 - a name under the domain is enough, also under co.uk, and one domain is told once
+  ---
+  duration_ms: 12.695217
+  ...
+# Subtest: two entities with one domain are told together
+ok 5 - two entities with one domain are told together
+  ---
+  duration_ms: 3.996918
+  ...
+# Subtest: a message that could not go out is tried again at the next look
+ok 6 - a message that could not go out is tried again at the next look
+  ---
+  duration_ms: 7.284717
+  ...
+# Subtest: a registry that does not answer changes nothing
+ok 7 - a registry that does not answer changes nothing
+  ---
+  duration_ms: 7.38766
+  ...
+# Subtest: what cannot be watched is said in the log, once
+ok 8 - what cannot be watched is said in the log, once
+  ---
+  duration_ms: 6.538182
+  ...
+# Subtest: a domain that left the catalog is forgotten
+ok 9 - a domain that left the catalog is forgotten
+  ---
+  duration_ms: 2.560625
+  ...
+# Subtest: names as people write them
+ok 10 - names as people write them
+  ---
+  duration_ms: 1.51625
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
