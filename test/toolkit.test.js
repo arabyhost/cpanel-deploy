@@ -66,6 +66,20 @@ test('buys once a day at most, under the owner given in code', async () => {
   assert.notEqual(calls[2].requestId, calls[0].requestId);
 });
 
+test('a full name becomes the domain and the part before it', async () => {
+  const asked = [];
+  const { run } = kit({ client: { addDnsRecord: async (domain, record) => { asked.push([domain, record]); return {}; } }, allow: ['dns'] });
+  await run('add_dns_record', { name: 'shop.example.net', type: 'A', value: '203.0.113.10' });
+  await run('add_dns_record', { name: 'Example.net.', type: 'MX', value: 'mail.example.net', priority: 10 });
+  await run('add_dns_record', { name: '_dmarc.mail.example.net', type: 'TXT', value: 'v=DMARC1; p=none' });
+  assert.deepEqual(asked, [
+    ['example.net', { type: 'A', value: '203.0.113.10', host: 'shop' }],
+    ['example.net', { type: 'MX', value: 'mail.example.net', priority: 10, host: '@' }],
+    ['example.net', { type: 'TXT', value: 'v=DMARC1; p=none', host: '_dmarc.mail' }],
+  ]);
+  assert.match((await run('add_dns_record', { name: 'shop', type: 'A', value: '203.0.113.10' })).error, /not a domain name/);
+});
+
 test('refuses above the limit, taken names and unsold extensions without an order', async () => {
   const { calls, client } = recorder();
   const { run } = kit({ client, allow: ['register', 'renew'], owner: OWNER, maxPrice: 25 });
@@ -86,7 +100,8 @@ test('ArabyHost\'s test account answers (live)', live, async () => {
   assert.match(free.register, /^\d+\.\d\d USD$/);
   assert.equal(taken.available, false);
   assert.ok((await run('my_domains', {})).domains.some(d => d.domain === 'example.net'));
-  const { record } = await run('add_dns_record', { domain: 'example.net', type: 'A', host: 'shop', value: '203.0.113.10' });
+  const { record } = await run('add_dns_record', { name: 'shop.example.net', type: 'A', value: '203.0.113.10' });
+  assert.equal(record.host, 'shop');
   assert.ok((await run('dns_records', { domain: 'example.net' })).records.some(r => r.id === record.id));
   assert.equal((await run('remove_dns_record', { domain: 'example.net', id: record.id })).removed, record.id);
   const bought = await run('register_domain', { domain: 'nile-books.com' });

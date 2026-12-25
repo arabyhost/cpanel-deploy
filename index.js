@@ -15,6 +15,12 @@ function cleanName(value) {
   return name;
 }
 
+/** shop.example.com → ['example.com', 'shop']. Every extension sold has one part, so the domain is the last two. */
+function split(value) {
+  const labels = cleanName(value).split('.');
+  return [labels.slice(-2).join('.'), labels.slice(0, -2).join('.') || '@'];
+}
+
 /** The model reads what a tool returns, so a refusal goes back to it as an answer instead of ending the run. */
 const answering = run => async (input, config) => {
   try {
@@ -84,27 +90,29 @@ export class ArabyHostDomainToolkit extends BaseToolkit {
       make('dns_records', 'List the DNS records of a domain in this ArabyHost account, with the id each record is removed by.',
         { domain: { type: 'string', description: ENDING } }, ['domain'],
         async ({ domain }) => {
-          const { active, records, nameservers } = await this.api.dns(cleanName(domain));
+          const { active, records, nameservers } = await this.api.dns(split(domain)[0]);
           return { active, records, ...(active ? {} : { nameservers, note: 'This domain uses other nameservers, so its records are kept there.' }) };
         }),
     ];
   }
 
   #dns() {
-    const domain = { type: 'string', description: ENDING };
+    // One full name instead of a domain and a host: small models swap the two.
     return [
       make('add_dns_record', 'Add one DNS record to a domain in this ArabyHost account. The other records stay as they are.',
         {
-          domain,
+          name: { type: 'string', description: 'The full name the record is for, such as example.com or shop.example.com' },
           type: { type: 'string', enum: ['A', 'AAAA', 'CNAME', 'MX', 'TXT'] },
-          host: { type: 'string', description: '@ for the domain itself, or the part before it, such as www' },
           value: { type: 'string', description: 'The address, the target name or the text' },
           priority: { type: 'integer', minimum: 0, maximum: 65535, description: 'MX only' },
-        }, ['domain', 'type', 'host', 'value'],
-        ({ domain: name, ...record }) => this.api.addDnsRecord(cleanName(name), record)),
+        }, ['name', 'type', 'value'],
+        ({ name, ...record }) => {
+          const [domain, host] = split(name);
+          return this.api.addDnsRecord(domain, { ...record, host });
+        }),
       make('remove_dns_record', 'Remove one DNS record from a domain in this ArabyHost account, by the id dns_records gives.',
-        { domain, id: { type: 'string', description: 'The id of the record' } }, ['domain', 'id'],
-        ({ domain: name, id }) => this.api.removeDnsRecord(cleanName(name), id)),
+        { domain: { type: 'string', description: ENDING }, id: { type: 'string', description: 'The id of the record' } }, ['domain', 'id'],
+        ({ domain, id }) => this.api.removeDnsRecord(split(domain)[0], id)),
     ];
   }
 
@@ -112,7 +120,7 @@ export class ArabyHostDomainToolkit extends BaseToolkit {
     return make('register_domain', `Buy a free domain name. It is paid from the account's balance and cannot be undone. Orders above ${this.maxPrice} are refused.`,
       { domain: { type: 'string', description: ENDING }, years: { type: 'integer', minimum: 1, maximum: 10, description: 'Default 1' } }, ['domain'],
       async ({ domain, years = 1 }) => {
-        const name = cleanName(domain);
+        const [name] = split(domain);
         const found = await this.api.check(name);
         if (!found.available || !found.price) return { error: `${name} cannot be registered.`, code: found.reason ?? 'not_available' };
         this.#within(found.price.register, years, found.price.currency);
@@ -124,7 +132,7 @@ export class ArabyHostDomainToolkit extends BaseToolkit {
     return make('renew_domain', `Add years to a domain in this ArabyHost account. It is paid from the account's balance and cannot be undone. Orders above ${this.maxPrice} are refused.`,
       { domain: { type: 'string', description: ENDING }, years: { type: 'integer', minimum: 1, maximum: 10, description: 'Default 1' } }, ['domain'],
       async ({ domain, years = 1 }) => {
-        const name = cleanName(domain);
+        const [name] = split(domain);
         const { currency, tlds } = await this.api.prices([name.slice(name.indexOf('.') + 1)]);
         if (!tlds[0]) return { error: `${name} has an extension that is not sold.`, code: 'tld_unsupported' };
         this.#within(tlds[0].renew, years, currency);
