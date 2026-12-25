@@ -39,7 +39,8 @@ const r1 = await api('POST', '/credentials', { name: 'Local model', type: 'ollam
 log('model credential ' + r1.status);
 await ctx.addInitScript({ content: CURSOR });
 const page = await ctx.newPage();
-page.setDefaultTimeout(20000);
+const PATIENCE = process.env.REHEARSE ? 9000 : 20000;
+page.setDefaultTimeout(PATIENCE);
 
 let cdp, frames = [], pos = { x: W / 2, y: H / 2 }, recording = false;
 async function startCapture() {
@@ -67,7 +68,7 @@ async function moveTo(x, y) {
   pos = { x, y };
 }
 const q = (sel) => page.locator(typeof sel === 'string' && /^[a-z0-9-]+$/i.test(sel) ? `[data-test-id="${sel}"]` : sel).locator('visible=true').first();
-async function click(what, { after = 350, before = 160, dx, dy, timeout = 20000 } = {}) {
+async function click(what, { after = 350, before = 160, dx, dy, timeout = PATIENCE } = {}) {
   const el = typeof what === 'string' ? q(what) : what;
   await el.waitFor({ state: 'visible', timeout });
   await el.evaluate((e) => { const r = e.getBoundingClientRect(); if (r.top < 60 || r.bottom > innerHeight - 20) e.scrollIntoView({ block: 'center' }); });
@@ -118,9 +119,9 @@ async function fromList(name, text) {
   await item.waitFor({ state: 'visible' }); await sleep(700); await click(item, { after: 500 });
 }
 async function newWorkflow() {
-  const card = q('new-workflow-card');
-  if (await card.isVisible().catch(() => false)) await click(card, { after: 1500 });
-  else await click(page.getByRole('button', { name: 'Create workflow' }).first(), { after: 1500 });
+  for (const el of [q('new-workflow-card'), page.locator('[data-test-id^="add-resource-workflow"]').locator('visible=true').first(), page.getByRole('button', { name: /create workflow|new workflow|start from scratch/i }).locator('visible=true').first()]) {
+    if (await el.isVisible().catch(() => false)) { await click(el, { after: 1500 }); break; }
+  }
   await q('canvas-add-button').waitFor();
 }
 
@@ -131,6 +132,7 @@ async function part(name, run) {
     code = 1; log(`FAILED ${name}: ` + e.message.slice(0, 400).replace(/\n/g, ' ')); await picture('fail-' + name).catch(() => {}); await ids(name);
     if (!process.env.REHEARSE) throw e;
     for (let i = 0; i < 3; i++) { await page.keyboard.press('Escape').catch(() => {}); await sleep(400); }
+    if (/install|domains|trigger/.test(name)) { await page.goto(B + '/home/workflows', { waitUntil: 'networkidle' }).catch(() => {}); await picture('home'); await ids('home'); }
   }
 }
 try {
@@ -143,7 +145,7 @@ try {
   await click('main-sidebar-settings', { after: 900 });
   if (!/settings/.test(page.url())) { await picture('settings-menu'); await click(page.getByText('Settings', { exact: true }).locator('visible=true').first(), { after: 900 }); }
   await click('settings-community-nodes', { after: 1000 });
-  await click(page.locator('[data-test-id="action-box"] button').first(), { after: 700 });
+  await click(page.getByRole('button', { name: /install a community node/i }).first(), { after: 700 });
   await click('package-name-input', { after: 150 }); await type('n8n-nodes-arabyhost', 60); await sleep(350);
   await click('user-agreement-checkbox', { after: 300 });
   await click('install-community-package-button', { after: 300 });
@@ -157,15 +159,14 @@ try {
   await newWorkflow();
   await click('canvas-add-button', { after: 600 }); await pickAction('Check domain availability'); log('first node');
   await picture('02-ndv');
-  if (await q('setup-credential-button').isVisible().catch(() => false)) await click('setup-credential-button', { after: 900 });
-  else { await click('node-credentials-select', { after: 500 }); await click(page.locator('[data-test-id="node-credentials-select-item-new"]').locator('visible=true').first(), { after: 900 }); }
+  await click(page.locator('[data-test-id="node-credentials-empty-state"] button, [data-test-id="setup-credential-button"]').locator('visible=true').first(), { after: 900 });
   await picture('03-credential');
   await click(page.locator('[data-test-id="credential-edit-dialog"] input[type=password], [data-test-id="editCredential-modal"] input[type=password]').first(), { after: 150 });
   await type(KEY, 40); await sleep(350);
   await click('credential-save-button', { after: 300 });
   await q('credentials-config-container-test-success').waitFor({ timeout: 30000 }); await sleep(500);
   await hover('credentials-config-container-test-success', 1800); await picture('04-tested'); log('credential tested');
-  await click(page.locator('[data-test-id="editCredential-modal"] .el-dialog__headerbtn, [data-test-id="editCredential-modal"] button[aria-label=Close], [data-test-id="credential-edit-dialog"] button[aria-label=Close]').locator('visible=true').first(), { after: 800 });
+  await click('dialog-close-button', { after: 800 });
   });
 
   // 3. which names are free
