@@ -1,0 +1,28 @@
+name: Tests
+on:
+  push:
+    branches: [langchain]
+permissions:
+  contents: write
+jobs:
+  node:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { node: 20, core: 1.0.0 }
+          - { node: 22, core: 1 }
+          - { node: 24, core: 1 }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: ${{ matrix.node }}
+      - run: |
+          set +e
+          { npm install --no-audit --no-fund && npm install --no-save --no-audit --no-fund @langchain/core@${{ matrix.core }}; npm ls @langchain/core; } > /tmp/out.txt 2>&1
+          LIVE=1 npm test >> /tmp/out.txt 2>&1; echo "tests exit $?" >> /tmp/out.txt
+          npm run types >> /tmp/out.txt 2>&1; echo "types exit $?" >> /tmp/out.txt
+          mkdir /tmp/r && cp /tmp/out.txt /tmp/r/ && cd /tmp/r && git init -q -b r && git add -A && git -c user.name=t -c user.email=t@example.com commit -q -m r
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" r:langchain-report-${{ matrix.node }}
