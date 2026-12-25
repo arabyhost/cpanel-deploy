@@ -236,6 +236,7 @@ rpc(token, "createAction", project_id=other, event_name="task.cronjob.daily", ac
 column = rpc(token, "getColumns", project_id=other)[0]["id"]
 lane = rpc(token, "getActiveSwimlanes", project_id=other)[0]["id"]
 admin.submit("TaskBulkController", "show", {"project_id": other, "column_id": column, "swimlane_id": lane}, action="save", swimlane_id=lane, column_id=column,
+             color_id="yellow", priority=0, score="", time_estimated="", date_due="", owner_id=0, category_id=0, **{"tags[]": ""},
              tasks="\r\n".join(f"slow{i}.net" for i in range(8)))
 took = time.time() - started
 slow = {t["title"]: int(t["date_due"]) for t in rpc(token, "getAllTasks", project_id=other, status_id=1) if t["title"].startswith("slow")}
