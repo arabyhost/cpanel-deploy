@@ -165,6 +165,8 @@ try {
   await click(page.locator('[data-test-id="credential-edit-dialog"] input[type=password], [data-test-id="editCredential-modal"] input[type=password]').first(), { after: 150 });
   await type(KEY, 40); await sleep(350);
   await click('credential-save-button', { after: 300 });
+  await page.locator('[data-test-id="credential-save-button"]').waitFor({ state: 'hidden', timeout: 30000 }); await sleep(900);
+  await click('credential-edit-button', { after: 700 });
   await q('credentials-config-container-test-success').waitFor({ timeout: 30000 }); await sleep(500);
   await hover('credentials-config-container-test-success', 1800); await picture('04-tested'); log('credential tested');
   await click('dialog-close-button', { after: 800 });
