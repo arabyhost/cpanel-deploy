@@ -1,0 +1,228 @@
+// One continuous take: install from npm, credential, domains and DNS from the editor, the trigger, and the node as an agent's tool
+import { chromium } from 'playwright';
+import fs from 'node:fs';
+const B = 'http://localhost:5678', OUT = '/tmp/shots', KEY = process.env.TEST_KEY, W = 1600, H = 900;
+fs.mkdirSync(OUT, { recursive: true }); fs.mkdirSync('/tmp/frames', { recursive: true });
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+let t0 = Date.now();
+const log = (m) => { const l = `[${((Date.now() - t0) / 1000).toFixed(1)}s] ${m}`; console.log(l); fs.appendFileSync(OUT + '/steps.log', l + '\n'); };
+// a visible pointer: a headless browser draws none
+const CURSOR = `
+(() => {
+  const mk = () => {
+    if (document.getElementById('__demo_cursor')) return;
+    const c = document.createElement('div');
+    c.id = '__demo_cursor';
+    c.style.cssText = 'position:fixed;left:0;top:0;width:22px;height:22px;z-index:2147483647;pointer-events:none;transform:translate(-100px,-100px);';
+    c.innerHTML = '<svg width="22" height="22" viewBox="0 0 22 22"><path d="M2 2 L2 18 L6.5 14 L9.5 20.5 L12.5 19.2 L9.6 12.8 L15.5 12.8 Z" fill="#111" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>';
+    const ring = document.createElement('div');
+    ring.id = '__demo_ring';
+    ring.style.cssText = 'position:fixed;left:0;top:0;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;border:2px solid rgba(255,109,0,.85);z-index:2147483646;pointer-events:none;opacity:0;transition:opacity .35s, transform .35s;';
+    document.documentElement.appendChild(c);
+    document.documentElement.appendChild(ring);
+    window.addEventListener('mousemove', e => { c.style.transform = 'translate(' + e.clientX + 'px,' + e.clientY + 'px)'; }, true);
+    window.addEventListener('mousedown', e => {
+      ring.style.transition = 'none'; ring.style.opacity = '1';
+      ring.style.transform = 'translate(' + e.clientX + 'px,' + e.clientY + 'px) scale(.6)';
+      requestAnimationFrame(() => { ring.style.transition = 'opacity .45s, transform .45s'; ring.style.opacity = '0'; ring.style.transform = 'translate(' + e.clientX + 'px,' + e.clientY + 'px) scale(1.5)'; });
+    }, true);
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mk); else mk();
+})();`;
+const browser = await chromium.launch({ args: ['--lang=en-US', `--window-size=${W},${H}`] });
+const ctx = await browser.newContext({ viewport: { width: W, height: H } });
+await ctx.addInitScript(() => localStorage.setItem('n8n-browserId', 'demo-1'));
+const api = async (method, path, data) => { const r = await ctx.request.fetch(B + '/rest' + path, { method, data, headers: { 'browser-id': 'demo-1' } }); return { status: r.status(), body: await r.json().catch(() => ({})) }; };
+const r0 = await api('POST', '/owner/setup', { email: 'demo@example.com', firstName: 'Demo', lastName: 'User', password: 'Demo-' + Math.random().toString(36).slice(2) + 'A9' });
+log('owner ' + r0.status);
+const r1 = await api('POST', '/credentials', { name: 'Local model', type: 'ollamaApi', data: { baseUrl: 'http://172.17.0.1:11434' } });
+log('model credential ' + r1.status);
+await ctx.addInitScript({ content: CURSOR });
+const page = await ctx.newPage();
+page.setDefaultTimeout(20000);
+
+let cdp, frames = [], pos = { x: W / 2, y: H / 2 }, recording = false;
+async function startCapture() {
+  cdp = await ctx.newCDPSession(page);
+  cdp.on('Page.screencastFrame', async (f) => {
+    try {
+      const file = `/tmp/frames/${String(frames.length).padStart(6, '0')}.jpg`;
+      fs.writeFileSync(file, Buffer.from(f.data, 'base64')); frames.push({ file, ts: f.metadata.timestamp });
+      await cdp.send('Page.screencastFrameAck', { sessionId: f.sessionId });
+    } catch { /* the page is closing */ }
+  });
+  await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 88, maxWidth: W, maxHeight: H, everyNthFrame: 1 });
+  recording = true; t0 = Date.now();
+}
+async function stopCapture() {
+  if (!recording) return; recording = false;
+  const end = Date.now() / 1000;
+  await cdp.send('Page.stopScreencast').catch(() => {});
+  fs.writeFileSync('/tmp/frames/frames.json', JSON.stringify({ frames, end }));
+}
+const ease = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+async function moveTo(x, y) {
+  const dx = x - pos.x, dy = y - pos.y, n = Math.max(8, Math.min(30, Math.round(Math.hypot(dx, dy) / 30)));
+  for (let i = 1; i <= n; i++) { const k = ease(i / n); await page.mouse.move(pos.x + dx * k, pos.y + dy * k); await sleep(12); }
+  pos = { x, y };
+}
+const q = (sel) => page.locator(typeof sel === 'string' && /^[a-z0-9-]+$/i.test(sel) ? `[data-test-id="${sel}"]` : sel).locator('visible=true').first();
+async function click(what, { after = 350, before = 160, dx, dy, timeout = 20000 } = {}) {
+  const el = typeof what === 'string' ? q(what) : what;
+  await el.waitFor({ state: 'visible', timeout });
+  await el.evaluate((e) => { const r = e.getBoundingClientRect(); if (r.top < 60 || r.bottom > innerHeight - 20) e.scrollIntoView({ block: 'center' }); });
+  await sleep(110);
+  const b = await el.boundingBox();
+  await moveTo(b.x + (dx ?? b.width / 2), b.y + (dy ?? b.height / 2));
+  await sleep(before); await page.mouse.down(); await sleep(60); await page.mouse.up(); await sleep(after);
+}
+async function hover(what, ms) { const el = typeof what === 'string' ? q(what) : what; await el.waitFor({ state: 'visible' }); const b = await el.boundingBox(); await moveTo(b.x + b.width / 2, b.y + Math.min(b.height / 2, 200)); await sleep(ms); }
+const type = (text, delay = 38) => page.keyboard.type(text, { delay });
+const named = (sel, text) => page.locator(`[data-test-id="${sel}"]`).filter({ hasText: new RegExp('^\\s*' + text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\s*$') }).locator('visible=true').first();
+const option = (text) => page.locator('.el-select-dropdown__item, [role=option]').locator('visible=true').filter({ hasText: text }).first();
+async function fill(name, text, speed = 38) {
+  await click(page.locator(`[data-test-id="parameter-input-${name}"] input, [data-test-id="parameter-input-${name}"] textarea`).locator('visible=true').first(), { after: 80, before: 90 });
+  await page.keyboard.press('Control+A'); await type(text, speed); await sleep(130);
+}
+async function choose(name, text) {
+  for (let i = 0; i < 3; i++) {
+    await click(`parameter-input-${name}`, { after: 500 });
+    if (await option(text).isVisible().catch(() => false)) { await click(option(text), { after: 450 }); return; }
+  }
+  throw new Error('no list for ' + name);
+}
+async function execute() {
+  await click('node-execute-button', { after: 250 });
+  await page.waitForFunction(() => { const o = document.querySelector('[data-test-id=output-panel]'); return o && /\d+ items?/.test(o.innerText) && !/Executing/.test(o.innerText); }, null, { timeout: 45000 });
+  await sleep(500);
+}
+const picture = (n) => page.screenshot({ path: `${OUT}/${n}.png` });
+const closeNdv = () => click('ndv-close-button', { after: 700 });
+async function pickAction(action) {
+  await type('ArabyHost', 60); await sleep(900);
+  await click(named('node-creator-item-name', 'ArabyHost'), { after: 1100 });
+  if (!(await named('node-creator-item-name', action).isVisible().catch(() => false))) await click(page.locator('[data-test-id="node-creator-category-item"]').filter({ hasText: 'Actions' }).first(), { after: 900 });
+  await click(named('node-creator-item-name', action), { after: 1300 });
+  await q('ndv').waitFor();
+}
+async function addAfterLast(action) {
+  await click('zoom-to-fit', { after: 700 });
+  let best = null, bx = -1;
+  for (const p of await page.locator('[data-test-id="canvas-handle-plus"]').all()) { const b = await p.boundingBox(); if (b && b.x > bx && b.x < W - 40) { bx = b.x; best = p; } }
+  if (!best) throw new Error('no plus on screen');
+  await click(best, { after: 600 }); await pickAction(action);
+}
+async function fromList(name, text) {
+  await click(page.locator(`[data-test-id="resource-locator-${name}"] [data-test-id="rlc-input"], [data-test-id="resource-locator-${name}"] input`).last(), { after: 500 });
+  const item = page.locator('[data-test-id="rlc-item"]').filter({ hasText: text }).first();
+  await item.waitFor({ state: 'visible' }); await sleep(700); await click(item, { after: 500 });
+}
+async function newWorkflow() {
+  const card = q('new-workflow-card');
+  if (await card.isVisible().catch(() => false)) await click(card, { after: 1500 });
+  else await click(page.getByRole('button', { name: 'Create workflow' }).first(), { after: 1500 });
+  await q('canvas-add-button').waitFor();
+}
+
+let code = 0;
+try {
+  await page.goto(B + '/home/workflows', { waitUntil: 'networkidle' }); await sleep(1500);
+  await page.mouse.move(pos.x, pos.y);
+  await startCapture(); log('start'); await sleep(1200);
+
+  // 1. the package from npm
+  await click('main-sidebar-settings', { after: 900 });
+  if (!/settings/.test(page.url())) { await picture('settings-menu'); await click(page.getByText('Settings', { exact: true }).locator('visible=true').first(), { after: 900 }); }
+  await click('settings-community-nodes', { after: 1000 });
+  await click(page.locator('[data-test-id="action-box"] button').first(), { after: 700 });
+  await click('package-name-input', { after: 150 }); await type('n8n-nodes-arabyhost', 60); await sleep(350);
+  await click('user-agreement-checkbox', { after: 300 });
+  await click('install-community-package-button', { after: 300 });
+  await q('community-package-card').waitFor({ timeout: 150000 }); await sleep(500);
+  await hover('community-package-card', 2200); await picture('01-installed'); log('installed');
+  for (let i = 0; i < 3 && page.url().includes('/settings'); i++) await click('settings-back', { dx: 45, after: 1200 });
+
+  // 2. a workflow, the node, and its credential
+  await newWorkflow();
+  await click('canvas-add-button', { after: 600 }); await pickAction('Check domain availability'); log('first node');
+  await picture('02-ndv');
+  if (await q('setup-credential-button').isVisible().catch(() => false)) await click('setup-credential-button', { after: 900 });
+  else { await click('node-credentials-select', { after: 500 }); await click(page.locator('[data-test-id="node-credentials-select-item-new"]').locator('visible=true').first(), { after: 900 }); }
+  await picture('03-credential');
+  await click(page.locator('[data-test-id="credential-edit-dialog"] input[type=password], [data-test-id="editCredential-modal"] input[type=password]').first(), { after: 150 });
+  await type(KEY, 40); await sleep(350);
+  await click('credential-save-button', { after: 300 });
+  await q('credentials-config-container-test-success').waitFor({ timeout: 30000 }); await sleep(500);
+  await hover('credentials-config-container-test-success', 1800); await picture('04-tested'); log('credential tested');
+  await click(page.locator('[data-test-id="editCredential-modal"] .el-dialog__headerbtn, [data-test-id="editCredential-modal"] button[aria-label=Close], [data-test-id="credential-edit-dialog"] button[aria-label=Close]').locator('visible=true').first(), { after: 800 });
+
+  // 3. which names are free
+  await fill('domains', 'nile-books.com, taken-name.com, example.com');
+  await execute(); await hover('output-panel', 2600); await picture('05-check'); log('checked'); await closeNdv();
+
+  // 4. register one of them
+  await addAfterLast('Register domain');
+  await fill('newDomain', 'nile-books.com');
+  for (const [n, v] of [['ownerName', 'Omar Said'], ['ownerEmail', 'omar@example.org'], ['ownerPhoneCode', '+20'], ['ownerPhone', '1001234567'], ['ownerAddress', '12 Tahrir St'], ['ownerCity', 'Cairo'], ['ownerZip', '11511'], ['ownerCountry', 'EG']]) await fill(n, v, 26);
+  await execute(); await hover('output-panel', 2600); await picture('06-register'); log('registered'); await closeNdv();
+
+  // 5. a DNS record on it, chosen from the account's own list
+  await addAfterLast('Create DNS record');
+  await fromList('domain', 'nile-books.com');
+  await choose('type', 'A');
+  await fill('host', 'shop'); await fill('value', '203.0.113.10');
+  await execute(); await hover('output-panel', 2200); await picture('07-record'); log('record added'); await closeNdv();
+  await addAfterLast('Get many DNS records');
+  await fromList('domain', 'nile-books.com');
+  await execute(); await hover('output-panel', 2200); await picture('08-records'); log('records read'); await closeNdv();
+
+  // 6. every domain of the account
+  await addAfterLast('Get many domains');
+  await execute(); await hover('output-panel', 2600); await picture('09-domains'); log('domains read'); await closeNdv();
+  await click('zoom-to-fit', { after: 2000 }); await picture('10-canvas');
+
+  // 7. the trigger
+  await click('project-home-menu-item', { after: 1500 });
+  if (await page.getByRole('button', { name: /leave without saving|discard/i }).isVisible().catch(() => false)) { await picture('leave'); await click(page.getByRole('button', { name: /leave without saving|discard/i }), { after: 900 }); }
+  await newWorkflow();
+  await click('canvas-add-button', { after: 600 }); await type('ArabyHost', 60); await sleep(900);
+  await click(named('node-creator-item-name', 'ArabyHost'), { after: 1100 });
+  await click(named('node-creator-item-name', 'On domain expiring soon'), { after: 1500 });
+  await q('ndv').waitFor();
+  await click('node-execute-button', { after: 300 });
+  await page.waitForFunction(() => /\d+ items?/.test(document.querySelector('[data-test-id=output-panel]')?.innerText || ''), null, { timeout: 30000 });
+  await sleep(400); await hover('output-panel', 2400); await picture('11-trigger'); log('trigger'); await closeNdv();
+
+  // 8. the node as a tool of an AI agent, with a small model on this machine
+  await click('project-home-menu-item', { after: 1500 });
+  if (await page.getByRole('button', { name: /leave without saving|discard/i }).isVisible().catch(() => false)) await click(page.getByRole('button', { name: /leave without saving|discard/i }), { after: 900 });
+  await newWorkflow();
+  await click('canvas-add-button', { after: 600 }); await type('AI Agent', 60); await sleep(1000);
+  await click(named('node-creator-item-name', 'AI Agent'), { after: 1800 });
+  await q('ndv').waitFor(); await picture('12-agent');
+  await click('add-subnode-ai_languageModel-0', { after: 800 }); await type('Ollama', 60); await sleep(900);
+  await click(named('node-creator-item-name', 'Ollama Chat Model'), { after: 1800 }); await picture('13-model');
+  await click('parameter-input-model', { after: 1200 });
+  await click(option(process.env.MODEL), { after: 700 }); await closeNdv(); log('model set');
+  if (await q('ndv').isVisible().catch(() => false)) await closeNdv();
+  await click('zoom-to-fit', { after: 700 });
+  await click('[data-handleid="inputs/ai_tool/0"] [data-test-id="canvas-handle-plus-wrapper"]', { after: 800 });
+  await type('ArabyHost', 60); await sleep(900);
+  await click(named('node-creator-item-name', 'ArabyHost Tool'), { after: 1700 });
+  await q('ndv').waitFor(); await picture('14-tool');
+  await choose('operation', 'Get Many'); await sleep(700); await picture('15-tool-set'); await closeNdv(); log('tool set');
+  await picture('16-agent-canvas');
+  await click(page.getByRole('button', { name: 'Open chat' }).first(), { after: 900 });
+  await click(page.locator('[data-test-id="canvas-chat"] textarea').first(), { after: 200 });
+  await type('Which domains do I own, and on what date does each one expire?', 34); await sleep(300);
+  await page.keyboard.press('Enter'); log('asked');
+  await page.waitForFunction(() => { const c = document.querySelector('[data-test-id=canvas-chat]'); return c && /example\.net/.test(c.innerText) && /nile-books\.com/.test(c.innerText); }, null, { timeout: 90000 }).catch((e) => { code = 1; log('no full answer: ' + e.message.slice(0, 80)); });
+  await sleep(1200); log('answered'); await picture('17-answer');
+  let grip = null;
+  for (const h of await page.locator('[data-test-id="resize-handle"]').all()) { const b = await h.boundingBox(); if (b && b.width > 900 && b.y > H * 0.4) { grip = b; break; } }
+  if (grip) { await moveTo(W * 0.55, grip.y + 2); await sleep(250); await page.mouse.down(); await sleep(120); await moveTo(W * 0.55, 230); await sleep(200); await page.mouse.up(); await sleep(700); }
+  await moveTo(W * 0.15, H * 0.2); await sleep(5000); log('end');
+} catch (e) { code = 1; log('FAILED: ' + e.message.slice(0, 600)); await picture('fail').catch(() => {});
+  fs.writeFileSync(OUT + '/fail-ids.txt', await page.evaluate(() => [...new Set([...document.querySelectorAll('[data-test-id]')].filter((e) => e.offsetParent).map((e) => e.getAttribute('data-test-id') + ' :: ' + (e.innerText || '').trim().slice(0, 60).replace(/\n/g, ' | ')))].join('\n')).catch(() => '')); }
+await stopCapture(); await picture('last').catch(() => {});
+await browser.close(); process.exit(code);

@@ -1,0 +1,43 @@
+name: Demo video
+on:
+  push:
+    branches: [n8n-video]
+permissions:
+  contents: write
+jobs:
+  video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      TEST_KEY: ahdp_test_n8nvideo
+      MODEL: qwen2.5:3b
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 'lts/*' }
+      - run: mkdir -p /tmp/shots && curl -s -H "Authorization: Bearer $TEST_KEY" https://panel.arabyhost.com/api/partner/v1/domains | tee /tmp/shots/api.txt
+      - name: a small model on this machine
+        run: |
+          curl -fsSL https://ollama.com/install.sh | sh > /dev/null 2>&1
+          sudo systemctl stop ollama || true
+          OLLAMA_HOST=0.0.0.0 OLLAMA_KEEP_ALIVE=-1 OLLAMA_CONTEXT_LENGTH=8192 nohup ollama serve > /tmp/ollama.log 2>&1 &
+          sleep 4; ollama pull "$MODEL" > /dev/null 2>&1; time ollama run "$MODEL" "Say hello" 
+      - name: n8n
+        run: |
+          mkdir -p /tmp/n8n && chmod 777 /tmp/n8n
+          docker run -d --name n8n -p 5678:5678 -v /tmp/n8n:/home/node/.n8n \
+            -e N8N_DIAGNOSTICS_ENABLED=false -e N8N_PERSONALIZATION_ENABLED=false -e N8N_VERSION_NOTIFICATIONS_ENABLED=false -e N8N_TEMPLATES_ENABLED=false -e N8N_HIRING_BANNER_ENABLED=false \
+            -e N8N_SECURE_COOKIE=false -e N8N_COMMUNITY_PACKAGES_ALLOW_TOOL_USAGE=true docker.n8n.io/n8nio/n8n:latest
+          for i in $(seq 60); do curl -sf localhost:5678/healthz/readiness > /dev/null && break; sleep 2; done
+          docker exec n8n n8n --version | tee /tmp/shots/version.txt
+      - name: the take
+        run: |
+          mkdir /tmp/pw && cp video/record.mjs /tmp/pw/ && cd /tmp/pw && npm init -y > /dev/null && npm i playwright > /dev/null && npx playwright install --with-deps chromium > /dev/null 2>&1
+          node record.mjs
+      - name: keep it
+        if: always()
+        run: |
+          python3 video/make-video.py | tee -a /tmp/shots/steps.log || true
+          docker logs n8n 2>&1 | tail -60 > /tmp/shots/n8n.txt || true; tail -30 /tmp/ollama.log > /tmp/shots/ollama.txt || true
+          cd /tmp/shots && git init -q -b p && git add -A && git -c user.name=t -c user.email=t@example.com commit -q -m video
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" p:n8n-video-out
