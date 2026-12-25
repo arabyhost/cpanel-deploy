@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "Domain tools for the AI SDK: expiry dates, DNS records, name search with prices, DNS changes and purchases within a limit you set",
   "keywords": ["ai-sdk", "ai", "ai-agents", "tools", "domain", "domains", "dns", "rdap", "whois", "domain-registration", "arabyhost"],
-  "homepage": "https://arabyhost.com/en/guides/domain-tools-for-ai-agents/#ai-sdk",
+  "homepage": "https://arabyhost.com/en/guides/domain-tools-for-ai-agents/#with-vercels-ai-sdk",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/arabyhost/ai-sdk-domains.git"

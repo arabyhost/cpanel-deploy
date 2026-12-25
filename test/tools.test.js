@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { asSchema } from 'ai';
+import { asSchema, streamText } from 'ai';
+import * as mocks from 'ai/test';
 import DomainReseller from '@arabyhost/domain-reseller';
 import { arabyHostTools, domainTools } from '../index.js';
 
@@ -89,6 +90,23 @@ test('refuses above the limit, taken names and unsold extensions without an orde
   assert.match((await run('registerDomain', { domain: 'shop.nile-books.com' })).error, /part of nile-books\.com/);
   assert.match((await run('renewDomain', { domain: 'shop.nile-books.com' })).error, /part of nile-books\.com/);
   assert.equal(calls.length, 0);
+});
+
+test('streamText runs a tool too', async () => {
+  const Model = mocks.MockLanguageModelV4 ?? mocks.MockLanguageModelV3 ?? mocks.MockLanguageModelV2;
+  const old = Model === mocks.MockLanguageModelV2;
+  const parts = [
+    { type: 'stream-start', warnings: [] },
+    { type: 'tool-call', toolCallId: 'call_7', toolName: 'checkDomains', input: JSON.stringify({ domains: ['nile-books.com'] }) },
+    old
+      ? { type: 'finish', finishReason: 'tool-calls', usage: { inputTokens: 1, outputTokens: 1, totalTokens: 2 } }
+      : { type: 'finish', finishReason: { unified: 'tool-calls', raw: 'tool_calls' }, usage: { inputTokens: { total: 1, noCache: 1, cacheRead: 0, cacheWrite: 0 }, outputTokens: { total: 1, text: 1, reasoning: 0 } } },
+  ];
+  const model = new Model({ doStream: async () => ({ stream: new ReadableStream({ start(c) { parts.forEach(p => c.enqueue(p)); c.close(); } }) }) });
+  const result = streamText({ model, tools: kit({ client: { checkMany: async names => names.map(domain => ({ domain, available: true })) } }).tools, prompt: 'Go' });
+  await result.consumeStream();
+  const [answer] = await result.toolResults;
+  assert.equal(answer.output.domains[0].available, true);
 });
 
 const live = { skip: !process.env.LIVE };
