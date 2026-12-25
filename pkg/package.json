@@ -1,0 +1,25 @@
+{
+  "name": "@arabyhost/langchain",
+  "version": "1.0.0",
+  "description": "Domain tools for LangChain agents: expiry dates, DNS records, name search with prices, DNS changes and purchases within a limit you set",
+  "keywords": ["langchain", "langchain-tools", "ai-agents", "domain", "domains", "dns", "rdap", "whois", "domain-registration", "arabyhost"],
+  "homepage": "https://arabyhost.com/en/guides/domain-tools-for-ai-agents/",
+  "repository": { "type": "git", "url": "git+https://github.com/arabyhost/langchain-domains.git" },
+  "bugs": "https://github.com/arabyhost/langchain-domains/issues",
+  "author": "ArabyHost <support@arabyhost.com> (https://arabyhost.com/en/)",
+  "license": "MIT",
+  "type": "module",
+  "main": "index.js",
+  "types": "index.d.ts",
+  "exports": { ".": { "types": "./index.d.ts", "default": "./index.js" } },
+  "files": ["index.js", "index.d.ts", "registry.js"],
+  "sideEffects": false,
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test test/toolkit.test.js",
+    "types": "tsc -p test"
+  },
+  "dependencies": { "@arabyhost/domain-reseller": "^1.0.0" },
+  "peerDependencies": { "@langchain/core": "^1.0.0" },
+  "devDependencies": { "@langchain/core": "^1.0.0", "@types/node": "^24.0.0", "typescript": "^5.0.0" }
+}
