@@ -87,12 +87,14 @@ folded(Text, Folded) :-
     text_to_string(Text, String),
     unicode_nfkc_or_same(String, Normal),
     atom_codes(Normal, Codes0),
-    maplist(full_stop, Codes0, Codes),
+    foldl(small, Codes0, Codes, []),
     atom_codes(Atom, Codes),
     downcase_atom(Atom, Folded).
 
-full_stop(0x3002, 0'.) :- !.
-full_stop(C, C).
+% The full stop of Chinese and Japanese, and the one capital letter whose small form has two characters
+small(0x3002, [0'.|Codes], Codes) :- !.
+small(0x130, [0'i, 0x307|Codes], Codes) :- !.
+small(C, [C|Codes], Codes).
 
 :- if(exists_source(library(unicode))).
 :- autoload(library(unicode), [unicode_nfkc/2]).

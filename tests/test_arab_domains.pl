@@ -19,7 +19,7 @@ test(problem_dot, true(P == no_dot)) :- domain_problem(shop, P).
 test(problem_empty, true(P == empty)) :- domain_problem('', P).
 test(problem_label, true(P == empty_label)) :- domain_problem('shop..com', P).
 test(problem_hyphen, true(P == hyphen('-shop'))) :- domain_problem('-shop.com', P).
-test(problem_letters, true(P == no_letters('xn--example-'))) :- domain_problem('xn--example-.com', P).
+test(problem_letters, true(P == no_letters('xn--99999999'))) :- domain_problem('xn--99999999.com', P).
 test(problem_long, true(P = long_label(_))) :- length(L, 64), maplist(=(a), L), atomic_list_concat(L, A), atom_concat(A, '.com', N), domain_problem(N, P).
 test(problem_number, true(P == ends_with_number)) :- domain_problem('192.0.2.1', P).
 test(problem_none, [forall(member(N, ['example.com', 'مثال.السعودية', 'my-shop.co.uk', '1.eg'])), fail]) :- domain_problem(N, _).
