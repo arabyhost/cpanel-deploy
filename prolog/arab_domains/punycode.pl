@@ -4,12 +4,11 @@
 
 :- use_module(library(lists)).
 :- use_module(library(apply)).
-:- use_module(library(yall)).
 
 %!  punycode(+Codes, -Encoded) is det.
 
 punycode(Codes, Encoded) :-
-    partition([C]>>(C < 128), Codes, Basic, _),
+    include(basic, Codes, Basic),
     length(Basic, First),
     length(Codes, All),
     (   Basic == [] -> Encoded = Tail ; append(Basic, [0'-|Tail], Encoded) ),
@@ -17,15 +16,18 @@ punycode(Codes, Encoded) :-
 
 encode(All, All, _, _, _, _, _, []) :- !.
 encode(Done, All, Codes, N, Delta0, Bias, First, Encoded) :-
-    aggregate_min(Codes, N, Next),
+    next(Codes, N, Next),
     Delta1 is Delta0 + (Next-N) * (Done+1),
     round(Codes, Next, Delta1, Delta2, Done, Done2, Bias, Bias2, First, First2, Encoded, Rest),
     Delta is Delta2+1,
     N2 is Next+1,
     encode(Done2, All, Codes, N2, Delta, Bias2, First2, Rest).
 
-aggregate_min(Codes, N, Next) :-
-    include([C]>>(C >= N), Codes, Left),
+basic(Code) :- Code < 128.
+
+% The smallest code that is not yet written
+next(Codes, N, Next) :-
+    include(=<(N), Codes, Left),
     min_list(Left, Next).
 
 round([], _, Delta, Delta, Done, Done, Bias, Bias, First, First, Rest, Rest).
