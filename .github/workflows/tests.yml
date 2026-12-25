@@ -1,0 +1,17 @@
+name: Tests
+on:
+  push:
+    branches: [prolog-trial]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        swipl: ["9.0.4", "9.2.9", "10.0.2", "latest"]
+    steps:
+      - uses: actions/checkout@v5
+      - run: docker run --rm -v "$PWD":/pack -w /pack swipl:${{ matrix.swipl }} swipl --on-error=status --on-warning=status -p library=prolog -g "load_files('tests/test_arab_domains.pl', []), run_tests, check:list_undefined" -t halt

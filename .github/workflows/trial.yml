@@ -1,0 +1,18 @@
+name: Trial
+on:
+  push:
+    branches: [prolog-trial]
+permissions:
+  contents: write
+jobs:
+  try:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: |
+          set +e; mkdir -p /tmp/r
+          for v in 9.0.4 9.2.9 10.0.2 latest; do
+            docker run --rm -v "$PWD":/pack -w /pack swipl:$v swipl --on-error=status --on-warning=status -p library=prolog -g "load_files('tests/test_arab_domains.pl', []), run_tests, check:list_undefined" -t halt > /tmp/r/$v.txt 2>&1; echo "exit $?" >> /tmp/r/$v.txt
+          done
+          cd /tmp/r && git init -q -b r && git add -A && git -c user.name=t -c user.email=t@example.com commit -q -m r
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" r:prolog-report
