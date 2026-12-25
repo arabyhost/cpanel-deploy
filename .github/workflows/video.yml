@@ -15,7 +15,9 @@ jobs:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
         with: { node-version: 'lts/*' }
-      - run: mkdir -p /tmp/shots && curl -s -H "Authorization: Bearer $TEST_KEY" https://panel.arabyhost.com/api/partner/v1/domains | tee /tmp/shots/api.txt
+      - name: the live API answers
+        run: |
+          mkdir -p /tmp/shots && curl -s -H "Authorization: Bearer $TEST_KEY" https://panel.arabyhost.com/api/partner/v1/domains | tee /tmp/shots/api.txt
       - name: a small model on this machine
         run: |
           curl -fsSL https://ollama.com/install.sh | sh > /dev/null 2>&1
