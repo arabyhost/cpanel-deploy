@@ -67,7 +67,7 @@ async function moveTo(x, y) {
   for (let i = 1; i <= n; i++) { const k = ease(i / n); await page.mouse.move(pos.x + dx * k, pos.y + dy * k); await sleep(12); }
   pos = { x, y };
 }
-const q = (sel) => page.locator(typeof sel === 'string' && /^[a-z0-9-]+$/i.test(sel) ? `[data-test-id="${sel}"]` : sel).locator('visible=true').first();
+const q = (sel) => page.locator(typeof sel === 'string' && /^[\w-]+$/.test(sel) ? `[data-test-id="${sel}"]` : sel).locator('visible=true').first();
 async function click(what, { after = 350, before = 160, dx, dy, timeout = PATIENCE } = {}) {
   const el = typeof what === 'string' ? q(what) : what;
   await el.waitFor({ state: 'visible', timeout });
@@ -149,7 +149,8 @@ try {
   await click('package-name-input', { after: 150 }); await type('n8n-nodes-arabyhost', 60); await sleep(350);
   await click('user-agreement-checkbox', { after: 300 });
   await click('install-community-package-button', { after: 300 });
-  await q('community-package-card').waitFor({ timeout: 150000 }); await sleep(500);
+  await q('community-package-card').waitFor({ timeout: 150000 });
+  await page.locator('[data-test-id="package-name-input"]').waitFor({ state: 'hidden', timeout: 60000 }); await sleep(700);
   await hover('community-package-card', 2200); await picture('01-installed'); log('installed');
   for (let i = 0; i < 3 && page.url().includes('/settings'); i++) await click('settings-back', { dx: 45, after: 1200 });
   });
