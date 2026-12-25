@@ -1,0 +1,34 @@
+
+added 16 packages in 2s
+
+up to date in 155ms
+@arabyhost/langchain@1.0.0 /home/runner/work/cpanel-deploy/cpanel-deploy
+└── @langchain/core@1.5.7
+
+
+> @arabyhost/langchain@1.0.0 test
+> node --test test/toolkit.test.js
+
+✔ without a key: expiry dates and DNS only (1.214043ms)
+✔ a key alone reads; every right is given by name (0.431834ms)
+✔ does not start with half a permission (0.291936ms)
+✔ every tool has a name, a description and a schema a model can read (0.397924ms)
+✔ buys once a day at most, under the owner given in code (10.887858ms)
+✔ a full name becomes the domain and the part before it (1.235805ms)
+✔ refuses above the limit, taken names and unsold extensions without an order (2.797688ms)
+✔ ArabyHost's test account answers (live) (1696.695901ms)
+✔ registries and DNS answer (live) (434.732704ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2322.575236
+tests exit 0
+
+> @arabyhost/langchain@1.0.0 types
+> tsc -p test
+
+types exit 0
