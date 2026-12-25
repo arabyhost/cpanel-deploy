@@ -53,8 +53,8 @@ class Words {
 		};
 	}
 
-	public static function date(IL10N $l, int $time): string {
-		return (string)$l->l('date', $time, ['width' => 'long']);
+	public static function date(IL10N $l, int $time, string $width = 'long'): string {
+		return (string)$l->l('date', $time, ['width' => $width]);
 	}
 
 	/** The name as people write it: "مثال.com", not "xn--mgbh0fb.com". */

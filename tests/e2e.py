@@ -116,7 +116,7 @@ def reminders(user):
 
 
 def sign_in(browser, user, **options):
-    page = browser.new_context(viewport={"width": 1280, "height": 800}, **options).new_page()
+    page = browser.new_context(viewport={"width": 1280, "height": 800}, device_scale_factor=2, **options).new_page()
     page.on("pageerror", lambda e: problems.append(str(e)) if "domain_expiry" in (e.stack or "") else None)
     page.goto(f"{SITE}/index.php/login")
     page.fill("#user", user)

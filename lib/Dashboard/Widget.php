@@ -76,7 +76,7 @@ class Widget implements IAPIWidgetV2, IIconWidget, IButtonWidget {
 		$items = array_map(function (Domain $domain): WidgetItem {
 			$row = $this->words->row($domain);
 
-			return new WidgetItem($row['name'], ($row['trouble'] ?: $row['left']) . ' · ' . $row['expires'], $this->getUrl() ?? '', $this->picture($row['state']), (string)$row['id']);
+			return new WidgetItem($row['name'], $row['trouble'] ?: $row['left'] . ' · ' . Words::date($this->l, $domain->getExpires(), 'medium'), $this->getUrl() ?? '', $this->picture($row['state']), (string)$row['id']);
 		}, array_slice($dated, 0, $limit));
 
 		return new WidgetItems($items, $items === [] ? $this->l->t('Add the domains you pay for, and their dates appear here.') : '');
