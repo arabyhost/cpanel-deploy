@@ -101,12 +101,22 @@ If the menu is missing, your hosting company has switched API tokens off. [Araby
 | `source` | `.` | The folder to deploy, such as `dist` or `build` |
 | `target` | `public_html` | The folder that receives it, inside the account's home |
 | `exclude` | | Names or paths to leave out, separated by commas or lines: `*.map`, `docs/` |
+| `clean` | `false` | `true` also removes what an earlier deploy put there and this build no longer has |
 
-In a container outside these systems, the settings are `CPANEL_HOST`, `CPANEL_USERNAME`, `CPANEL_TOKEN`, `CPANEL_SOURCE`, `CPANEL_TARGET` and `CPANEL_EXCLUDE`.
+In a container outside these systems, the settings are `CPANEL_HOST`, `CPANEL_USERNAME`, `CPANEL_TOKEN`, `CPANEL_SOURCE`, `CPANEL_TARGET`, `CPANEL_EXCLUDE` and `CPANEL_CLEAN`.
+
+### Pages that went away
+
+An article that was taken offline, or a page with a new address, leaves its old file on the server. With `clean: true` the tool keeps a list of the files it deployed, in `.cpanel-deploy` in the account's home. On the next deploy it moves the ones that are missing from the new build to cPanel's trash, and the folders that became empty with them.
+
+- It only removes files that it brought itself. What you uploaded by hand, what the site wrote and what `exclude` names stay.
+- It begins with the first deploy that has the setting on. Files from before are not on the list.
+- Old style sheets and scripts go too. A visitor who keeps a page open during a deploy may have to reload it.
+- The trash still counts in your disk space until you empty it, in cPanel's File Manager.
 
 ## Good to know
 
-- **Nothing is deleted.** Files that the target has and the build lacks stay on the server. Uploads and `.htaccess` survive, and so do old assets.
+- **Nothing is deleted unless you ask.** Files that the target has and the build lacks stay on the server. Uploads and `.htaccess` survive, and so do old assets. `clean` changes that for the files of earlier deploys.
 - **`.git` and `.env` never leave the pipeline.** Keep the site's own `.env` on the server.
 - **Symbolic links are left out**, and the log names them.
 - **It is not atomic.** Files are replaced one after the other, so a visitor can meet a mix of old and new for a moment.
@@ -117,6 +127,6 @@ The upload uses cPanel's UAPI (`Fileman::upload_files`). cPanel offers unpacking
 
 ## Tests
 
-`go test ./...` runs each case against a small stand-in for cPanel's API. Every push also builds the image and runs it as a step of a real Woodpecker pipeline. Version 1.0.0 was tried on a live cPanel 134 account too.
+`go test ./...` runs each case against a small stand-in for cPanel's API. Every push also builds the image and runs it as a step of a real Woodpecker pipeline. Version 1.0.0 was tried on a live cPanel 134 account too, and so were the cPanel functions that `clean` uses.
 
 Made by [ArabyHost](https://arabyhost.com/en/), web hosting and domains for Egypt and the Arab world. This is not a product of cPanel, L.L.C.

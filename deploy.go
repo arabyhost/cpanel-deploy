@@ -21,7 +21,7 @@ const parking = ".cpanel-deploy"
 var broken = regexp.MustCompile(`(?i)[^\n]*(cannot |not in gzip format|unexpected end|quota exceeded|no space left|permission denied)[^\n]*`)
 
 // deploy packs the source, uploads it once, unpacks it over the target and removes the archive. Files that the target
-// has and the source lacks stay where they are.
+// has and the source lacks stay where they are, unless the settings ask to clean.
 func deploy(ctx context.Context, s settings, log io.Writer) error {
 	server, err := connect(s)
 	if err != nil {
@@ -83,6 +83,9 @@ func deploy(ctx context.Context, s settings, log io.Writer) error {
 		return fmt.Errorf("the files could not be unpacked in %s: %w", s.Target, err)
 	}
 	fmt.Fprintf(log, "deployed to %s on %s\n", s.Target, strings.TrimPrefix(server.base, "https://"))
+	if s.Clean {
+		return clean(ctx, server, s, done.Names, log)
+	}
 
 	return nil
 }

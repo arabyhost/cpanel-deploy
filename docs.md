@@ -47,10 +47,12 @@ with Git Version Control and SSH.
 | `source`      | `.`           | The folder to deploy, such as `dist` or `build`                                              |
 | `target`      | `public_html` | The folder that receives it, inside the account's home                                       |
 | `exclude`     | _none_        | Names or paths to leave out, such as `*.map` or `docs/`                                      |
+| `clean`       | `false`       | `true` moves files of earlier deploys that this build lacks to cPanel's trash                |
 
 ## Good to know
 
 - Files that the target has and the build lacks stay on the server. Uploads and `.htaccess` survive, and so do old assets.
+  `clean` removes the ones that an earlier deploy brought, and nothing else.
 - `.git` and `.env` are never uploaded. Symbolic links are left out, and the log names them.
 - Files are replaced one after the other, so a visitor can meet a mix of old and new for a moment.
 - The certificate of the server is always checked.

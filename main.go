@@ -24,6 +24,7 @@ type settings struct {
 	Source   string
 	Target   string
 	Exclude  []string
+	Clean    bool
 }
 
 func main() {
@@ -63,6 +64,14 @@ func read(env func(string) string) (settings, error) {
 	}
 	if s.Source == "" {
 		s.Source = "."
+	}
+
+	switch strings.ToLower(get("CLEAN")) {
+	case "", "false", "no", "0":
+	case "true", "yes", "1":
+		s.Clean = true
+	default:
+		return s, fmt.Errorf("the setting \"clean\" is true or false, not %q", get("CLEAN"))
 	}
 
 	var err error

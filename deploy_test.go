@@ -193,3 +193,78 @@ func TestExcludes(t *testing.T) {
 		}
 	}
 }
+
+func TestCleansOnlyWhatItBrought(t *testing.T) {
+	account := &standin.Server{Home: write(t, t.TempDir(), map[string]string{
+		"public_html/index.html": "old", "public_html/uploads/photo.jpg": "photo", "public_html/news/by-hand.html": "mine",
+	})}
+	host := start(t, account)
+	site := filepath.Join(account.Home, "public_html")
+	run := func(files map[string]string, exclude ...string) string {
+		t.Helper()
+		var log bytes.Buffer
+		s := settings{Host: host, Username: standin.Username, Token: standin.Token, Source: write(t, t.TempDir(), files), Target: "public_html", Exclude: exclude, Clean: true}
+		if err := deploy(context.Background(), s, &log); err != nil {
+			t.Fatal(err)
+		}
+
+		return log.String()
+	}
+	gone := func(name string) {
+		t.Helper()
+		if _, err := os.Lstat(filepath.Join(site, name)); err == nil {
+			t.Errorf("%s is still there", name)
+		}
+	}
+
+	if log := run(map[string]string{
+		"index.html": "1", "news/one/index.html": "1", "news/two/index.html": "2", "a b/x,y+100%.html": "odd", "مقالات/خبر/index.html": "ar",
+		"docs/guide.pdf": "pdf", "deep/er/and/deeper.html": "d",
+	}); !strings.Contains(log, "nothing to remove yet") {
+		t.Errorf("the first log is wrong:\n%s", log)
+	}
+	if err := os.Remove(filepath.Join(site, "deep/er/and/deeper.html")); err != nil {
+		t.Fatal(err)
+	}
+	log := run(map[string]string{"index.html": "2", "news/two/index.html": "2"}, "docs/")
+	if !strings.Contains(log, "clean: 3 old files moved") {
+		t.Errorf("the second log is wrong:\n%s", log)
+	}
+
+	has(t, site, "index.html", "2")
+	has(t, site, "news/two/index.html", "2")
+	has(t, site, "news/by-hand.html", "mine")
+	has(t, site, "uploads/photo.jpg", "photo")
+	has(t, site, "docs/guide.pdf", "pdf")
+	for _, name := range []string{"news/one", "a b", "مقالات", "deep"} {
+		gone(name)
+	}
+	if left, _ := os.ReadDir(filepath.Join(account.Home, parking)); len(left) != 1 || left[0].Name() != listing("public_html") {
+		t.Errorf("the folder of the tool holds %v", left)
+	}
+
+	// without the setting nothing goes
+	s := settings{Host: host, Username: standin.Username, Token: standin.Token, Source: write(t, t.TempDir(), map[string]string{"index.html": "3"}), Target: "public_html"}
+	if err := deploy(context.Background(), s, &bytes.Buffer{}); err != nil {
+		t.Fatal(err)
+	}
+	has(t, site, "news/two/index.html", "2")
+	// and what stayed is still known the next time
+	run(map[string]string{"index.html": "4"})
+	gone("news/two")
+	has(t, site, "news/by-hand.html", "mine")
+}
+
+func TestCleanNeverLeavesTheTarget(t *testing.T) {
+	account := &standin.Server{Home: write(t, t.TempDir(), map[string]string{
+		"mail/inbox": "mail", "public_html/.env": "SECRET=1",
+		parking + "/" + listing("public_html"): "../mail/inbox\n/mail/inbox\n..%2Fmail%2Finbox\n.env\n./index.html\n\n%zz\n",
+	})}
+	s := settings{Host: start(t, account), Username: standin.Username, Token: standin.Token, Source: write(t, t.TempDir(), map[string]string{"index.html": "1"}), Target: "public_html", Clean: true}
+	if err := deploy(context.Background(), s, &bytes.Buffer{}); err != nil {
+		t.Fatal(err)
+	}
+	has(t, account.Home, "mail/inbox", "mail")
+	has(t, account.Home, "public_html/.env", "SECRET=1")
+	has(t, account.Home, "public_html/index.html", "1")
+}

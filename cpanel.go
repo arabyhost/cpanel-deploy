@@ -90,6 +90,74 @@ func (c *cpanel) upload(ctx context.Context, dir, name string, content io.Reader
 	return errors.New("cPanel did not take the file and gave no reason")
 }
 
+// refusal is cPanel's own no, unlike a server that cannot be reached.
+type refusal struct{ reason string }
+
+func (r refusal) Error() string { return r.reason }
+
+// uapi calls a function of UAPI's Fileman module.
+func (c *cpanel) uapi(ctx context.Context, function string, values url.Values, into any) error {
+	request, err := http.NewRequestWithContext(ctx, http.MethodPost, c.base+"/execute/Fileman/"+function, strings.NewReader(values.Encode()))
+	if err != nil {
+		return err
+	}
+	request.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+	var answer struct {
+		Status int             `json:"status"`
+		Errors []string        `json:"errors"`
+		Data   json.RawMessage `json:"data"`
+	}
+	if err := c.send(request, &answer); err != nil {
+		return err
+	}
+	if answer.Status != 1 {
+		return refusal{first(strings.Join(answer.Errors, "; "), "cPanel refused and gave no reason")}
+	}
+	if into == nil {
+		return nil
+	}
+
+	return json.Unmarshal(answer.Data, into)
+}
+
+type entry struct {
+	File string `json:"file"`
+	Type string `json:"type"`
+}
+
+// list names what a folder of the account's home holds, hidden files included.
+func (c *cpanel) list(ctx context.Context, dir string) ([]entry, error) {
+	var entries []entry
+	err := c.uapi(ctx, "list_files", url.Values{"dir": {dir}, "show_hidden": {"1"}, "include_mime": {"0"}, "include_hash": {"0"}, "include_permissions": {"0"}}, &entries)
+
+	return entries, err
+}
+
+func (c *cpanel) read(ctx context.Context, dir, name string) (string, error) {
+	var file struct {
+		Content string `json:"content"`
+	}
+	err := c.uapi(ctx, "get_file_content", url.Values{"dir": {dir}, "file": {name}, "from_charset": {"UTF-8"}, "to_charset": {"UTF-8"}}, &file)
+
+	return file.Content, err
+}
+
+func (c *cpanel) save(ctx context.Context, dir, name, content string) error {
+	return c.uapi(ctx, "save_file_content", url.Values{"dir": {dir}, "file": {name}, "content": {content}, "from_charset": {"UTF-8"}, "to_charset": {"UTF-8"}, "fallback": {"0"}}, nil)
+}
+
+// trash moves files to the account's trash, where its owner can bring them back. cPanel cuts the list at the commas, so
+// each name is encoded once more.
+func (c *cpanel) trash(ctx context.Context, files []string) error {
+	names := make([]string, len(files))
+	for i, file := range files {
+		names[i] = strings.ReplaceAll(url.PathEscape(file), "+", "%2B")
+	}
+	_, err := c.file(ctx, "fileop", url.Values{"op": {"trash"}, "sourcefiles": {strings.Join(names, ",")}, "doubledecode": {"1"}})
+
+	return err
+}
+
 // file runs one of the File Manager's own operations. UAPI has none of them, so this is cPanel API 2.
 // What the server's own tools printed comes back as text.
 func (c *cpanel) file(ctx context.Context, function string, values url.Values) (string, error) {
@@ -149,7 +217,7 @@ func (c *cpanel) send(request *http.Request, into any) error {
 		return fmt.Errorf("no answer from the server: %w", err)
 	}
 	defer response.Body.Close()
-	text, err := io.ReadAll(io.LimitReader(response.Body, 4<<20))
+	text, err := io.ReadAll(io.LimitReader(response.Body, 64<<20))
 	if err != nil {
 		return fmt.Errorf("the server's answer was cut: %w", err)
 	}

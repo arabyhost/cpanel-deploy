@@ -10,6 +10,7 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"net/url"
 	"os"
 	"path"
 	"path/filepath"
@@ -40,6 +41,8 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	switch r.URL.Path {
 	case "/execute/Fileman/upload_files":
 		s.upload(w, r)
+	case "/execute/Fileman/list_files", "/execute/Fileman/get_file_content", "/execute/Fileman/save_file_content":
+		s.files(w, r, path.Base(r.URL.Path))
 	case "/json-api/cpanel":
 		s.operation(w, r)
 	default:
@@ -67,6 +70,45 @@ func (s *Server) upload(w http.ResponseWriter, r *http.Request) {
 	answer(w, map[string]any{"status": 1, "errors": nil, "data": map[string]any{"succeeded": 1, "failed": 0, "uploads": []any{}}})
 }
 
+// files are the functions that look at a folder, and read and write a text file.
+func (s *Server) files(w http.ResponseWriter, r *http.Request, function string) {
+	s.Calls = append(s.Calls, function)
+	folder := filepath.Join(s.Home, r.FormValue("dir"))
+	name := filepath.Join(folder, r.FormValue("file"))
+	var data any
+	var err error
+	switch function {
+	case "list_files":
+		var entries []os.DirEntry
+		entries, err = os.ReadDir(folder)
+		if err != nil {
+			err = fmt.Errorf("The directory “%s” does not exist.", folder)
+		}
+		rows := []any{}
+		for _, entry := range entries {
+			kind := "file"
+			if entry.IsDir() {
+				kind = "dir"
+			}
+			rows = append(rows, map[string]any{"file": entry.Name(), "type": kind, "path": folder})
+		}
+		data = rows
+	case "get_file_content":
+		var text []byte
+		text, err = os.ReadFile(name)
+		data = map[string]any{"filename": r.FormValue("file"), "content": string(text)}
+	case "save_file_content":
+		err = write(name, strings.NewReader(r.FormValue("content")))
+		data = map[string]any{"path": name}
+	}
+	if err != nil {
+		answer(w, map[string]any{"status": 0, "errors": []string{err.Error()}, "data": nil})
+
+		return
+	}
+	answer(w, map[string]any{"status": 1, "errors": nil, "data": data})
+}
+
 func (s *Server) operation(w http.ResponseWriter, r *http.Request) {
 	name := r.FormValue("cpanel_jsonapi_func")
 	if name == "fileop" {
@@ -91,6 +133,17 @@ func (s *Server) operation(w http.ResponseWriter, r *http.Request) {
 		row["output"] = s.Output
 		if err := unpack(filepath.Join(s.Home, source), filepath.Join(s.Home, target)); err != nil {
 			row["output"] = fmt.Sprintf("tar: %v\ntar: Exiting with failure status due to previous errors\n", err)
+		}
+	case "trash":
+		// the names are cut at the commas first and decoded after it, and the first one that fails ends the work
+		for _, name := range strings.Split(r.FormValue("sourcefiles"), ",") {
+			name, _ = url.QueryUnescape(name)
+			_ = os.Mkdir(filepath.Join(s.Home, ".trash"), 0o700)
+			if err := os.Rename(filepath.Join(s.Home, name), filepath.Join(s.Home, ".trash", fmt.Sprintf("%d-%s", len(s.Calls), path.Base(name)))); err != nil {
+				message = fmt.Sprintf("Failed to move '%s' to trash (System Error: No such file or directory)\n", path.Base(name))
+
+				break
+			}
 		}
 	case "unlink":
 		if err := os.Remove(filepath.Join(s.Home, r.FormValue("sourcefiles"))); err != nil {

@@ -18,6 +18,8 @@ var always = []string{".git", ".env"}
 
 type packed struct {
 	Files int
+	// Names are the paths of those files, from the source folder.
+	Names []string
 	Bytes int64
 	// Links are the symbolic links that were left out.
 	Links []string
@@ -82,6 +84,7 @@ func pack(source string, exclude []string, into io.Writer) (packed, error) {
 		defer file.Close()
 		written, err := io.Copy(archive, file)
 		done.Files++
+		done.Names = append(done.Names, relative)
 		done.Bytes += written
 
 		return err

@@ -23,6 +23,9 @@ inputs:
   exclude:
     description: Names or paths to leave out, separated by commas or lines, such as *.map
     default: ''
+  clean:
+    description: true also removes what an earlier deploy put there and this build no longer has
+    default: 'false'
 runs:
   using: docker
   image: docker://ghcr.io/arabyhost/cpanel-deploy:1
