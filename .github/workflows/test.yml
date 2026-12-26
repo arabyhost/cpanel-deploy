@@ -27,6 +27,19 @@ jobs:
             deactivate
           done
           true
+      - name: A small open model
+        if: hashFiles('small.py') != ''
+        env: { AWS_DEFAULT_REGION: us-east-1, PYTHONUNBUFFERED: '1' }
+        run: |
+          set +e
+          curl -fsSL https://ollama.com/install.sh | sh > ../out/ollama.txt 2>&1
+          for i in $(seq 30); do curl -s localhost:11434 > /dev/null && break; sleep 1; done
+          ollama pull qwen2.5:7b >> ../out/ollama.txt 2>&1; tail -c 300 ../out/ollama.txt > ../out/o && mv ../out/o ../out/ollama.txt
+          python -m venv ../small; . ../small/bin/activate
+          pip install -q "strands-agents[ollama]<2" > ../out/small-pip.txt 2>&1
+          pip freeze | grep -i -E '^(strands|mcp|ollama)' > ../out/small-freeze.txt
+          cp small.py domains/ && cd domains && timeout 1500 python small.py > ../../out/small.txt 2>&1; echo "exit $?" >> ../../out/small.txt
+          true
       - name: Report
         run: |
           cd ../out && git init -q -b strands-domains-report && git add -A
