@@ -158,7 +158,7 @@ class CustomerDomain extends Model
     {
         $isNew = $this->getConnection()->transaction(function (): bool {
             $rows = static::query()->where('name', $this->name)->lockForUpdate()->get();
-            $itself = $rows->find($this->getKey());
+            $itself = $rows->first(fn (self $row): bool => $row->is($this));
             if ($itself === null) {
                 return false; // deleted while the DNS was asked
             }

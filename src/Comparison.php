@@ -82,7 +82,7 @@ final readonly class Comparison
 
         if ($v4 === [] && ! $aliased) {
             $result->problem('no_record');
-        } elseif ($wrong !== [] && array_filter($wrong, static fn (string $ip): bool => ! IpUtils::checkIp4($ip, self::CLOUDFLARE)) === []) {
+        } elseif ($wrong !== [] && array_filter($wrong, static fn (string $ip): bool => ! IpUtils::checkIp($ip, self::CLOUDFLARE)) === []) {
             $result->problem('behind_cloudflare', $wrong);
         } elseif ($wrong !== []) {
             $result->problem(count($wrong) < count($v4) ? 'old_address_left' : 'other_server', $wrong);

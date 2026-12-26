@@ -6,9 +6,7 @@ namespace ArabyHost\CustomerDomains\Tests;
 
 use ArabyHost\CustomerDomains\CustomerDomain;
 use ArabyHost\CustomerDomains\CustomerDomainsServiceProvider;
-use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Support\Facades\Schema;
 
 abstract class TestCase extends \Orchestra\Testbench\TestCase
 {
@@ -35,12 +33,7 @@ abstract class TestCase extends \Orchestra\Testbench\TestCase
     protected function defineDatabaseMigrations(): void
     {
         $this->loadMigrationsFrom(__DIR__ . '/../database/migrations');
-        if (! Schema::hasTable('shops')) {
-            Schema::create('shops', static function (Blueprint $table): void {
-                $table->id();
-                $table->string('title');
-            });
-        }
+        $this->loadMigrationsFrom(__DIR__ . '/migrations');
     }
 
     protected function setUp(): void
