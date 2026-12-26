@@ -1,11 +1,11 @@
-# Publishes the package to PyPI when a version tag such as 1.2.3 is pushed.
+# Publishes the package to PyPI when a GitHub release such as 1.2.3 is published.
 #
 # PyPI trusted publishing (GitHub OIDC): no PyPI token is stored in this repository or anywhere else.
 name: Publish
 
 on:
-  push:
-    tags: ['[0-9]+.[0-9]+.[0-9]+']
+  release:
+    types: [published]
 
 permissions:
   id-token: write

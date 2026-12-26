@@ -22,7 +22,11 @@ class Domains(TestCase):
         self.mona = Shop.objects.create(title="Mona's shop")
         self.sami = Shop.objects.create(title="Sami's shop")
         self.sent = []
-        for name, signal in {"connected": domain_connected, "failing": domain_failing, "released": domain_released}.items():
+        for name, signal in {
+            "connected": domain_connected,
+            "failing": domain_failing,
+            "released": domain_released,
+        }.items():
             receiver = self.listen(name)
             signal.connect(receiver)
             self.addCleanup(signal.disconnect, receiver)
@@ -79,6 +83,72 @@ class Connecting(Domains):
         self.assertNotEqual(old.proof, proof)
         self.assertEqual(ShopDomain.objects.serving("shop.example.com"), new)
         self.assertEqual(self.sent[1:], [("released", old.pk), ("connected", new.pk)])
+
+    def test_a_new_name_needs_a_new_proof(self):
+        def by_saving(domain):
+            domain.name = "bank.example.com"
+            domain.save()
+
+        def by_one_field(domain):
+            domain.name = "bank.example.com"
+            domain.save(update_fields=["name"])
+
+        def by_an_old_copy(domain):
+            copy = ShopDomain.objects.get(pk=domain.pk)
+            copy.connected_at, copy.name = None, "bank.example.com"
+            copy.save(update_fields=["name"])
+
+        def by_update(domain):
+            ShopDomain.objects.filter(pk=domain.pk).update(name="bank.example.com")
+
+        def by_bulk_update(domain):
+            domain.name = "bank.example.com"
+            ShopDomain.objects.bulk_update([domain], ["name"])
+
+        def by_the_check(domain):
+            domain.name = "https://Bank.example.com/"
+            with dns({"bank.example.com": RIGHT}):
+                self.assertFalse(domain.check_dns())
+            self.assertEqual([p["code"] for p in domain.problems], ["proof_missing"])
+
+        for rename in (by_saving, by_one_field, by_an_old_copy, by_update, by_bulk_update, by_the_check):
+            with self.subTest(rename.__name__):
+                domain = self.connect(self.add(self.sami))
+                self.assertEqual(ShopDomain.objects.serving("shop.example.com"), domain)
+                rename(domain)
+                domain.refresh_from_db()
+                self.assertEqual((domain.name, domain.is_connected), ("bank.example.com", False))
+                self.assertIsNone(ShopDomain.objects.serving("bank.example.com"))
+                self.assertIsNone(ShopDomain.objects.serving("shop.example.com"))
+                domain.delete()
+                cache.clear()
+
+    def test_the_old_proof_does_not_bring_the_old_name_back(self):
+        domain = self.connect(self.add(self.mona))
+        proof = domain.proof
+        for name in ("bank.example.com", "shop.example.com"):
+            domain.name = name
+            domain.save()
+        self.assertNotEqual(domain.proof, proof)
+        with dns({"shop.example.com": RIGHT, "_verify.shop.example.com": {"TXT": [f'"{proof}"']}}):
+            self.assertFalse(domain.check_dns())
+
+    def test_a_name_that_changes_during_the_check_is_not_connected(self):
+        domain = self.add(self.mona)
+        copy = ShopDomain.objects.get(pk=domain.pk)
+        copy.name = "bank.example.com"
+        copy.save()
+        domain.connected_at = None
+        domain._connect(timezone.now())
+        self.assertFalse(domain.is_connected)
+        self.assertEqual((self.sent, ShopDomain.objects.connected().count()), ([], 0))
+
+    def test_another_spelling_is_the_same_name(self):
+        domain = self.connect(self.add(self.mona))
+        domain.name = "Shop.Example.com"
+        domain.save()
+        domain.refresh_from_db()
+        self.assertTrue(domain.is_connected)
 
     def test_the_database_holds_it_once(self):
         self.connect(self.add(self.mona))

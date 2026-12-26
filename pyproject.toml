@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "django-customer-domains"
-version = "1.0.0"
+version = "1.0.2"
 description = "Let the customers of your Django site use their own domains: DNS check, proof of ownership, certificates and routing."
 readme = "README.md"
 license = "MIT"

@@ -27,7 +27,9 @@ class WhereItLeads(SimpleTestCase):
     def test_bare_domain_gets_the_address(self):
         found = look("example.com", {"example.com": {"A": ["203.0.113.10"]}})
         self.assertEqual([(r["type"], r["host"], r["ok"]) for r in found.records], [("A", "@", True)])
-        both = look("example.com", {"example.com": {"A": ["203.0.113.10"]}}, addresses=["203.0.113.10", "2001:DB8:0::1"])
+        both = look(
+            "example.com", {"example.com": {"A": ["203.0.113.10"]}}, addresses=["203.0.113.10", "2001:DB8:0::1"]
+        )
         self.assertEqual([(r["type"], r["value"], r["ok"]) for r in both.records][1], ("AAAA", "2001:db8::1", False))
         self.assertEqual(both.problems, [])
 
@@ -39,7 +41,12 @@ class WhereItLeads(SimpleTestCase):
         for code, name, records, seen in (
             ("no_record", "shop.example.com", {}, []),
             ("other_server", "shop.example.com", {"shop.example.com": {"A": ["198.51.100.7"]}}, ["198.51.100.7"]),
-            ("old_address_left", "example.com", {"example.com": {"A": ["203.0.113.10", "198.51.100.7"]}}, ["198.51.100.7"]),
+            (
+                "old_address_left",
+                "example.com",
+                {"example.com": {"A": ["203.0.113.10", "198.51.100.7"]}},
+                ["198.51.100.7"],
+            ),
             ("behind_cloudflare", "example.com", {"example.com": {"A": ["104.21.3.4"]}}, ["104.21.3.4"]),
             (
                 "old_ipv6_left",

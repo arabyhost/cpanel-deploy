@@ -12,7 +12,9 @@ class Command(BaseCommand):
     help = "Checks the domains that wait for their records and the connected ones. Run it every few minutes."
 
     def add_arguments(self, parser):
-        parser.add_argument("--waiting-days", type=int, default=30, help="Leave a domain alone after so many days (30).")
+        parser.add_argument(
+            "--waiting-days", type=int, default=30, help="Leave a domain alone after so many days (30)."
+        )
         parser.add_argument("--connected-hours", type=int, default=24, help="Look at a connected domain so often (24).")
 
     def handle(self, *args, waiting_days, connected_hours, **options):

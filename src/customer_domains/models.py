@@ -1,7 +1,7 @@
 import secrets
 
 from django.core.cache import cache
-from django.db import models, transaction
+from django.db import models, router, transaction
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
@@ -20,9 +20,21 @@ def cache_key(name):
     return f"customer_domains:{name}"
 
 
+def plain(name):
+    try:
+        return clean_name(name)
+    except BadName:
+        return name
+
+
 class CustomerDomainQuerySet(models.QuerySet):
     def connected(self):
         return self.filter(connected_at__isnull=False)
+
+    def update(self, **values):
+        if "name" in values:
+            values = {**values, "connected_at": None, "failing_since": None}
+        return super().update(**values)
 
     def serving(self, host):
         """The connected domain behind a host name, or None. Remembered for CACHE_SECONDS, also when there is none."""
@@ -84,6 +96,8 @@ class CustomerDomain(models.Model):
     def check_dns(self):
         """Asks the DNS, keeps the answer, and connects the domain when nothing is missing. Returns `is_connected`."""
         self.name = clean_name(self.name)
+        if not self._state.adding and self._stored_name() not in (None, self.name):
+            self.save()  # so that a new name is never checked with what was proved for the old one
         found = compare(
             self.name,
             target=next(iter(conf.names("TARGET")), ""),
@@ -120,6 +134,8 @@ class CustomerDomain(models.Model):
                 before.release()
             self.connected_at = now
             self.save()
+        if not self.is_connected:
+            return  # somebody gave the row another name while the DNS was asked
         cache.delete(cache_key(self.name))
         signals.domain_connected.send(type(self), domain=self)
 
@@ -130,6 +146,28 @@ class CustomerDomain(models.Model):
         self.save()
         cache.delete(cache_key(self.name))
         signals.domain_released.send(type(self), domain=self)
+
+    def save(self, *args, **options):
+        """Another name is another domain: what was proved for the old one says nothing about it."""
+        # Django 5.2 still takes these without their names.
+        options.update(zip(("force_insert", "force_update", "using", "update_fields"), args, strict=False))
+        fields, before = options.get("update_fields"), None
+        if not self._state.adding and (fields is None or "name" in fields):
+            before = self._stored_name(options.get("using"))
+        renamed = before is not None and before != plain(self.name)
+        if renamed:
+            self.connected_at = self.failing_since = self.checked_at = None
+            self.records, self.problems, self.proof = [], [], new_proof()
+            if fields is not None:
+                started = ("connected_at", "failing_since", "checked_at", "records", "problems", "proof")
+                options["update_fields"] = {*fields, *started}
+        super().save(**options)
+        if renamed:
+            cache.delete(cache_key(before))
+
+    def _stored_name(self, using=None):
+        rows = type(self)._base_manager.using(using or router.db_for_write(type(self), instance=self))
+        return rows.filter(pk=self.pk).values_list("name", flat=True).first()
 
     def delete(self, *args, **options):
         cache.delete(cache_key(self.name))

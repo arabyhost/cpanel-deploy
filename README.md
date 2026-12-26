@@ -95,6 +95,8 @@ cannot hold a CNAME, so it gets your `ADDRESSES`. Without them it gets an `ALIAS
 `check_dns()` asks the DNS over HTTPS and takes a second or less. It raises `customer_domains.dns.DNSUnavailable` when nobody
 answered, which says nothing about the domain.
 
+A row whose name changes starts again: it is no longer connected and gets a new proof. The old name stops being served at once.
+
 ## What it finds
 
 | `code` in `domain.problems` | What happened |

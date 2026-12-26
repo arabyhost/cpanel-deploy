@@ -31,7 +31,7 @@ def readable_name(name):
 
 
 def clean_name(text):
-    """Takes what customers paste, such as "https://Shop.Example.com/cart" or "متجر.com.", and returns the plain name."""
+    """Takes what customers paste, such as "https://Shop.Example.com/cart" or "متجر.com.". Returns the plain name."""
     text = INVISIBLE.sub("", str(text or "")).strip()
     if not text:
         raise BadName("empty")
