@@ -1,0 +1,60 @@
+{
+    "name": "arabyhost/laravel-customer-domains",
+    "description": "Lets the customers of a Laravel SaaS connect their own domain: proof of ownership, a DNS check that names the wrong record, the customer behind each request, and on-demand certificates with Caddy.",
+    "type": "library",
+    "license": "MIT",
+    "keywords": ["laravel", "custom-domains", "saas", "multi-tenant", "tenant", "dns", "domain-verification", "caddy", "on-demand-tls", "idn"],
+    "homepage": "https://arabyhost.com/en/guides/custom-domains-for-saas/",
+    "authors": [
+        {
+            "name": "ArabyHost",
+            "email": "support@arabyhost.com",
+            "homepage": "https://arabyhost.com/en/"
+        }
+    ],
+    "support": {
+        "email": "support@arabyhost.com",
+        "docs": "https://arabyhost.com/en/guides/custom-domains-for-saas/",
+        "issues": "https://github.com/arabyhost/laravel-customer-domains/issues",
+        "source": "https://github.com/arabyhost/laravel-customer-domains"
+    },
+    "require": {
+        "php": "^8.2",
+        "illuminate/console": "^12.0 || ^13.0",
+        "illuminate/database": "^12.0 || ^13.0",
+        "illuminate/http": "^12.0 || ^13.0",
+        "illuminate/support": "^12.0 || ^13.0",
+        "illuminate/validation": "^12.0 || ^13.0",
+        "symfony/http-foundation": "^7.2 || ^8.0",
+        "symfony/polyfill-intl-idn": "^1.31"
+    },
+    "require-dev": {
+        "larastan/larastan": "^3.0",
+        "orchestra/testbench": "^10.0 || ^11.0",
+        "phpunit/phpunit": "^11.5 || ^12.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "ArabyHost\\CustomerDomains\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "ArabyHost\\CustomerDomains\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "ArabyHost\\CustomerDomains\\CustomerDomainsServiceProvider"
+            ]
+        }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "analyse": "phpstan analyse"
+    },
+    "config": {
+        "sort-packages": true
+    }
+}
