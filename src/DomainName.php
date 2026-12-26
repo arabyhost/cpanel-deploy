@@ -22,7 +22,10 @@ final class DomainName
      */
     public static function clean(string $text): string
     {
-        $text = trim((string) preg_replace(self::INVISIBLE, '', mb_scrub($text)));
+        if (!mb_check_encoding($text, 'UTF-8')) {
+            throw new BadName(BadName::INVALID);
+        }
+        $text = trim((string) preg_replace(self::INVISIBLE, '', $text));
         $text = (string) preg_replace(['~^[a-z][a-z0-9+.-]*://|^//~i', '~^[^/?#@]*@~'], '', $text);
         $text = (string) preg_replace('~[/?#\\\\].*$~s', '', $text);
         if ($text === '') {
