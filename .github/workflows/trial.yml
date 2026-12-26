@@ -1,0 +1,40 @@
+name: PHP trial
+on:
+  push:
+    branches: [php-yii2-domain-tools]
+permissions:
+  contents: write
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include: [{ php: "8.2", versions: "--prefer-lowest --no-security-blocking" }, { php: "8.3", versions: "" }, { php: "8.4", versions: "" }, { php: "8.5", versions: "" }]
+    services: {}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: shivammathur/setup-php@v2
+        with: { php-version: "${{ matrix.php }}", coverage: none, extensions: "intl, pdo_sqlite, pdo_mysql, pdo_pgsql" }
+      - name: Run
+        env: { VERSIONS: "${{ matrix.versions }}", DB: "${{ matrix.db }}", PHP: "${{ matrix.php }}" }
+        run: |
+          mkdir -p ../out
+          name="php${{ matrix.php }}-$(echo "${{ matrix.versions }}${{ matrix.db }}" | tr -cd 'a-z0-9.')"
+          rm -rf .github/workflows/trial.yml
+          bash .trial/run.sh > "../out/$name.txt" 2>&1; echo "exit $?" >> "../out/$name.txt"
+          mv ../out ./out-files; echo "NAME=$name" >> "$GITHUB_ENV"
+      - uses: actions/upload-artifact@v4
+        with: { name: "${{ env.NAME }}", path: out-files }
+  report:
+    needs: t
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v5
+        with: { path: /tmp/all, merge-multiple: true }
+      - run: |
+          mkdir -p /tmp/all; cd /tmp/all && echo "$GITHUB_SHA" > sha && git init -q -b php-yii2-domain-tools-r && git add -A
+          git -c user.name=trial -c user.email=trial@example.com commit -q -m report
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" php-yii2-domain-tools-r

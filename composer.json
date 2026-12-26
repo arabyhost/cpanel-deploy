@@ -1,0 +1,56 @@
+{
+    "name": "arabyhost/yii2-domain-tools",
+    "description": "Domain names in Yii 2: validators that clean what a person typed and check that the domain points to your application, and a command that lists expiry dates.",
+    "type": "yii2-extension",
+    "license": "MIT",
+    "keywords": ["yii2", "yii2-extension", "domain", "domain-name", "validator", "idn", "punycode", "dns", "custom-domain", "rdap", "expiry"],
+    "homepage": "https://arabyhost.com/en/guides/custom-domains-for-saas/",
+    "authors": [
+        {
+            "name": "ArabyHost",
+            "email": "support@arabyhost.com",
+            "homepage": "https://arabyhost.com/en/"
+        }
+    ],
+    "support": {
+        "email": "support@arabyhost.com",
+        "issues": "https://github.com/arabyhost/yii2-domain-tools/issues",
+        "source": "https://github.com/arabyhost/yii2-domain-tools"
+    },
+    "require": {
+        "php": ">=8.2",
+        "ext-curl": "*",
+        "symfony/polyfill-intl-idn": "^1.31",
+        "yiisoft/yii2": "~2.0.45"
+    },
+    "require-dev": {
+        "phpstan/phpstan": "^2.1",
+        "phpunit/phpunit": "^11.5"
+    },
+    "repositories": [
+        {
+            "type": "composer",
+            "url": "https://asset-packagist.org"
+        }
+    ],
+    "autoload": {
+        "psr-4": {
+            "ArabyHost\\Yii2\\Domains\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "ArabyHost\\Yii2\\Domains\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "analyse": "phpstan analyse"
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "yiisoft/yii2-composer": true
+        }
+    }
+}
