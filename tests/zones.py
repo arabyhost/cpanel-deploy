@@ -29,7 +29,8 @@ class Zones:
             answers += [{"type": TYPES[kind], "data": value} for value in self.records.get(to, {}).get(kind, ())]
         if kind != "CNAME":
             answers += [{"type": TYPES[kind], "data": value} for value in found.get(kind, ())]
-        zone = next((z for z in REGISTERED if name == z or name.endswith("." + z)), name.partition(".")[2] or name)
+        ends = ("com.eg", "eg", "com")
+        zone = next((z for z in (*REGISTERED, *ends) if name == z or name.endswith("." + z)), "")
         exists = bool(found) or name in REGISTERED or any(other.endswith("." + name) for other in self.records)
         soa = {"name": zone + ".", "type": TYPES["SOA"], "data": "ns1. host. 1 2 3 4 5"}
         if kind == "SOA" and name == zone:

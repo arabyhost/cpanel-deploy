@@ -14,12 +14,21 @@ REGISTRY = re.compile(
 )
 # https://www.cloudflare.com/ips-v4
 CLOUDFLARE = [
-    ip_network(block)
-    for block in (
-        "173.245.48.0/20 103.21.244.0/22 103.22.200.0/22 103.31.4.0/22 141.101.64.0/18 108.162.192.0/18 190.93.240.0/20 "
-        "188.114.96.0/20 197.234.240.0/22 198.41.128.0/17 162.158.0.0/15 104.16.0.0/13 104.24.0.0/14 172.64.0.0/13 "
-        "131.0.72.0/22"
-    ).split()
+    ip_network("173.245.48.0/20"),
+    ip_network("103.21.244.0/22"),
+    ip_network("103.22.200.0/22"),
+    ip_network("103.31.4.0/22"),
+    ip_network("141.101.64.0/18"),
+    ip_network("108.162.192.0/18"),
+    ip_network("190.93.240.0/20"),
+    ip_network("188.114.96.0/20"),
+    ip_network("197.234.240.0/22"),
+    ip_network("198.41.128.0/17"),
+    ip_network("162.158.0.0/15"),
+    ip_network("104.16.0.0/13"),
+    ip_network("104.24.0.0/14"),
+    ip_network("172.64.0.0/13"),
+    ip_network("131.0.72.0/22"),
 ]
 
 
@@ -60,7 +69,8 @@ def _caa_of(name, zone, ask):
 
 
 def _may_issue(records, authorities):
-    issuers = [m[1].strip().lower() for m in (re.match(r'\d+\s+issue\s+"?([^";]*)', r, re.IGNORECASE) for r in records) if m]
+    tags = (re.match(r'\d+\s+issue\s+"?([^";]*)', record, re.IGNORECASE) for record in records)
+    issuers = [tag[1].strip().lower() for tag in tags if tag]
     return not issuers or any(issuer in authorities for issuer in issuers)
 
 
@@ -94,7 +104,8 @@ def _where_it_leads(result, name, seen, target, addresses):
         result.records.append(record(type="CNAME", value=target, ok=right and not wrong6))
     elif own:
         for ip in own:
-            result.records.append(record(type="AAAA" if ":" in ip else "A", value=ip, ok=ip in (v6 if ":" in ip else v4)))
+            kind, seen_there = ("AAAA", v6) if ":" in ip else ("A", v4)
+            result.records.append(record(type=kind, value=ip, ok=ip in seen_there))
     else:
         # A name on its own cannot hold a CNAME (RFC 1034), so without fixed addresses it takes the DNS panel's ALIAS.
         result.records.append(record(type="ALIAS", value=target, ok=right and not wrong6))
@@ -110,13 +121,18 @@ def _where_it_leads(result, name, seen, target, addresses):
         result.problem("old_ipv6_left", wrong6)
 
 
-def compare(name, *, target="", addresses=(), proof="", label="_verify", authorities=(), resolvers=dns.RESOLVERS, timeout=5):
+def compare(name, *, target="", addresses=(), proof="", label="_verify", authorities=(), **dns_options):
     """`name` is already clean. `proof` is the TXT value to look for, or empty when the domain was proved before."""
-    ask = partial(dns.ask, resolvers=resolvers, timeout=timeout)
+    ask = partial(dns.ask, **dns_options)
     nothing = dns.Answer(exists=False)
     with ThreadPoolExecutor(max_workers=6) as pool:
         zone = pool.submit(_zone_of, name, ask)
-        questions = {"a": (name, "A"), "aaaa": (name, "AAAA"), "target_a": (target, "A"), "target_aaaa": (target, "AAAA")}
+        questions = {
+            "a": (name, "A"),
+            "aaaa": (name, "AAAA"),
+            "target_a": (target, "A"),
+            "target_aaaa": (target, "AAAA"),
+        }
         waiting = {key: pool.submit(ask, *question) for key, question in questions.items() if question[0]}
         seen = {key: waiting[key].result() if key in waiting else nothing for key in questions}
         zone = zone.result()
@@ -132,13 +148,15 @@ def compare(name, *, target="", addresses=(), proof="", label="_verify", authori
     if proof:
         at = f"{label}.{name}"
         values = ask(at, "TXT").values
-        result.records.append({"type": "TXT", "host": _host(at, zone), "name": at, "value": proof, "ok": proof in values})
-        if proof not in values:
+        found = proof in values
+        result.records.append({"type": "TXT", "host": _host(at, zone), "name": at, "value": proof, "ok": found})
+        if not found:
             result.problem("proof_differs" if values else "proof_missing")
     if authorities:
         at, values = _caa_of(name, zone, ask)
         if not _may_issue(values, authorities):
             result.problem("certificate_blocked", values)
             # Next to the ones that refuse us: a name with a CNAME cannot hold a CAA record of its own.
-            result.records.append({"type": "CAA", "host": _host(at, zone), "name": at, "value": f'0 issue "{authorities[0]}"', "ok": False})
+            value = f'0 issue "{authorities[0]}"'
+            result.records.append({"type": "CAA", "host": _host(at, zone), "name": at, "value": value, "ok": False})
     return result

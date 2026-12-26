@@ -9,7 +9,7 @@ from customer_domains.dns import DNSUnavailable
 
 
 class Command(BaseCommand):
-    help = "Checks the domains that wait for their records, and looks after the connected ones. Run it every few minutes."
+    help = "Checks the domains that wait for their records and the connected ones. Run it every few minutes."
 
     def add_arguments(self, parser):
         parser.add_argument("--waiting-days", type=int, default=30, help="Leave a domain alone after so many days (30).")

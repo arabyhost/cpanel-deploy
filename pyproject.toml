@@ -46,7 +46,7 @@ extend-exclude = ["*.md"]
 
 [tool.ruff.lint]
 select = ["B", "C4", "DJ", "E", "F", "I", "N", "PL", "RUF", "S", "SIM", "UP", "W"]
-ignore = ["PLC0415", "PLR0913", "PLR2004", "RUF001", "RUF002", "RUF003", "RUF012"]
+ignore = ["N818", "PLC0415", "PLR0913", "PLR2004", "RUF001", "RUF002", "RUF003", "RUF012"]
 
 [tool.ruff.lint.per-file-ignores]
 "tests/*" = ["S"]
