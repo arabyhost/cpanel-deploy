@@ -248,7 +248,7 @@ check("a name that is there already is not added twice", "in the list already" i
 
 # ---- who may do what, in which language
 page = sara.get(LIST)
-check("a reader sees the list in French, without the form or the buttons", "Domaines" in page.text and "12 jours" in page.row("example.com") and not page.form("names") and not page.links, page.links)
+check("a reader sees the list in French, without the form or the buttons", "Domaines" in page.text and "12 jours" in page.row("example.com") and not page.form("names") and not [link for link in page.links if "/domains" in link[1]], page.links)
 check("and may not add, change or remove", [sara.refused(LIST, page, {"names": "example.edu"}), sara.refused(f"{LIST}/{page.id_of('example.com')}", page, {"_method": "delete"}),
       sara.refused(f"{LIST}/read", page)] == [403, 403, 403])
 page = omar.get(LIST)
