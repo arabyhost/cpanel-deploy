@@ -22,7 +22,7 @@ class Domains(TestCase):
         self.mona = Shop.objects.create(title="Mona's shop")
         self.sami = Shop.objects.create(title="Sami's shop")
         self.sent = []
-        for signal, name in ((domain_connected, "connected"), (domain_failing, "failing"), (domain_released, "released")):
+        for name, signal in {"connected": domain_connected, "failing": domain_failing, "released": domain_released}.items():
             receiver = self.listen(name)
             signal.connect(receiver)
             self.addCleanup(signal.disconnect, receiver)
@@ -202,7 +202,7 @@ class Admin(Domains):
         self.assertContains(page, "customers.saas-example.com")
         with self.proved(self.domain):
             answer = self.client.post(path, chosen, headers={"host": "saas-example.com"}, follow=True)
-        self.assertContains(answer, "shop.example.com is connected.")
+        self.assertContains(answer, "Connected: shop.example.com")
         with dns(down=["cloudflare-dns.com", "dns.google"]):
             answer = self.client.post(path, chosen, headers={"host": "saas-example.com"}, follow=True)
         self.assertContains(answer, "The DNS did not answer")

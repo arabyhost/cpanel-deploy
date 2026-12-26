@@ -42,6 +42,6 @@ class CustomerDomainAdmin(admin.ModelAdmin):
             except DNSUnavailable:
                 self.message_user(request, _("The DNS did not answer. Try again in a minute."), messages.ERROR)
                 return
-            text = " ".join(domain.messages) or _("%(name)s is connected.") % {"name": domain.readable_name}
+            text = " ".join(domain.messages) or _("Connected: %(name)s") % {"name": domain.readable_name}
             fine = connected and not domain.problems
             self.message_user(request, text, messages.SUCCESS if fine else messages.WARNING)

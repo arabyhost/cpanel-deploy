@@ -82,7 +82,7 @@ class CustomerDomain(models.Model):
         return [say(p["code"], name=self.readable_name, found=p.get("found", ())) for p in self.problems]
 
     def check_dns(self):
-        """Asks the DNS, keeps what it found, and connects the domain when nothing is missing. Returns `is_connected`."""
+        """Asks the DNS, keeps the answer, and connects the domain when nothing is missing. Returns `is_connected`."""
         self.name = clean_name(self.name)
         found = compare(
             self.name,

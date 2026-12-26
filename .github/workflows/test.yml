@@ -29,7 +29,7 @@ jobs:
           for v in 5.2 6.0 6.1; do cp -r . ../s$v; (cd ../s$v && one $v) & done; wait
           (DATABASE=postgresql ../v6.1/bin/python -m django test --settings tests.settings) > $O/pg.txt 2>&1
           ../v6.1/bin/python -m django makemigrations shop --settings tests.settings > $O/mig.txt 2>&1; cat tests/shop/migrations/0001_initial.py >> $O/mig.txt; rm -r tests/shop/migrations
-          (ruff check --exit-zero .; ruff check --fix -q --exit-zero .; ruff format . && ruff check . && cp -r src tests ../out/) > $O/ruff.txt 2>&1
+          (ruff check --exit-zero .; ruff check --fix -q --exit-zero .; ruff format .; cp -r src tests ../out/; ruff check .) > $O/ruff.txt 2>&1
           (python -m build && twine check --strict dist/* && unzip -l dist/*.whl) > $O/build.txt 2>&1
           cp -r dist $O/ ; true
       - name: Report

@@ -92,5 +92,5 @@ msgid "The DNS did not answer. Try again in a minute."
 msgstr "لم يرد نظام DNS. حاول مرة أخرى بعد دقيقة."
 
 #, python-format
-msgid "%(name)s is connected."
-msgstr "الدومين %(name)s متصل."
+msgid "Connected: %(name)s"
+msgstr "متصل: %(name)s"
