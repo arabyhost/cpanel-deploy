@@ -33,7 +33,7 @@ jobs:
         run: |
           set +e
           curl -fsSL https://ollama.com/install.sh | sh > ../out/ollama.txt 2>&1
-          for i in $(seq 30); do curl -s localhost:11434 > /dev/null && break; sleep 1; done
+          sudo systemctl stop ollama 2>/dev/null; (nohup ollama serve > ../out/serve.txt 2>&1 &); for i in $(seq 60); do curl -sf http://127.0.0.1:11434/api/version > /dev/null && break; sleep 1; done
           ollama pull qwen2.5:7b >> ../out/ollama.txt 2>&1; tail -c 300 ../out/ollama.txt > ../out/o && mv ../out/o ../out/ollama.txt
           python -m venv ../small; . ../small/bin/activate
           pip install -q "strands-agents[ollama]<2" > ../out/small-pip.txt 2>&1

@@ -11,7 +11,7 @@ def one(event):
     if len(calls) > 1:
         event.cancel_tool = "One search is enough for this test. Answer from what you have."
 
-agent = Agent(model=OllamaModel(host="http://localhost:11434", model_id="qwen2.5:7b", temperature=0.1),
+agent = Agent(model=OllamaModel(host="http://127.0.0.1:11434", model_id="qwen2.5:7b", temperature=0.1),
               tools=[example.domains], system_prompt=example.agent.system_prompt, callback_handler=None)
 agent.hooks.add_callback(BeforeToolCallEvent, one)
 result = agent("I am opening a bookshop in Cairo. Is nile-books.com free, and what is it a year?")
