@@ -95,7 +95,9 @@ def check(what, good, seen=None):
 
 
 def runner(code):
-    return docker("exec", "-i", "rm", "bundle", "exec", "rails", "runner", "-", stdin=code)
+    """What the code printed, and its errors before it: Ruby writes warnings there."""
+    done = subprocess.run(["docker", "exec", "-i", "rm", "bundle", "exec", "rails", "runner", "-"], capture_output=True, text=True, input=code)
+    return done.stderr + done.stdout
 
 
 def task():
