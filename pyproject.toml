@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "django-customer-domains"
+version = "1.0.0"
+description = "Let the customers of your Django site use their own domains: DNS check, proof of ownership, certificates and routing."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "ArabyHost", email = "support@arabyhost.com" }]
+requires-python = ">=3.10"
+dependencies = ["Django>=5.2"]
+keywords = ["django", "custom domains", "saas", "multi-tenant", "dns", "caddy", "on-demand tls", "white label", "domain verification"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Web Environment",
+    "Framework :: Django",
+    "Framework :: Django :: 5.2",
+    "Framework :: Django :: 6.0",
+    "Framework :: Django :: 6.1",
+    "Intended Audience :: Developers",
+    "Natural Language :: Arabic",
+    "Natural Language :: English",
+    "Programming Language :: Python :: 3",
+    "Topic :: Internet :: Name Service (DNS)",
+    "Topic :: Internet :: WWW/HTTP",
+]
+
+[project.urls]
+Homepage = "https://arabyhost.com/en/guides/custom-domains-for-saas/"
+Source = "https://github.com/arabyhost/django-customer-domains"
+Issues = "https://github.com/arabyhost/django-customer-domains/issues"
+Changelog = "https://github.com/arabyhost/django-customer-domains/blob/main/CHANGELOG.md"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+customer_domains = ["locale/*/LC_MESSAGES/*"]
+
+[tool.ruff]
+line-length = 120
+extend-exclude = ["*.md"]
+
+[tool.ruff.lint]
+select = ["B", "C4", "DJ", "E", "F", "I", "N", "PL", "RUF", "S", "SIM", "UP", "W"]
+ignore = ["PLC0415", "PLR0913", "PLR2004", "RUF001", "RUF002", "RUF003", "RUF012"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S"]

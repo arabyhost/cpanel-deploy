@@ -1,0 +1,39 @@
+name: Django trial
+on:
+  push:
+    branches: [dj-domains]
+permissions:
+  contents: write
+jobs:
+  django:
+    runs-on: ubuntu-latest
+    services:
+      postgresql:
+        image: postgres:17
+        env: { POSTGRES_PASSWORD: postgres, POSTGRES_DB: tests }
+        ports: ["5432:5432"]
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.13" }
+      - name: Everything
+        run: |
+          set +e
+          O=$PWD/../out; mkdir -p $O; echo "$GITHUB_SHA" > $O/sha
+          pip install -q ruff build twine
+          one() {
+            python -m venv ../v$1 && ../v$1/bin/pip install -q -e . "django~=$1.0" "psycopg[binary]"
+            ../v$1/bin/python -W error::DeprecationWarning -m django test --settings tests.settings > $O/$1.txt 2>&1
+          }
+          for v in 5.2 6.0 6.1; do cp -r . ../s$v; (cd ../s$v && one $v) & done; wait
+          (DATABASE=postgresql ../v6.1/bin/python -m django test --settings tests.settings) > $O/pg.txt 2>&1
+          ../v6.1/bin/python -m django makemigrations shop --settings tests.settings > $O/mig.txt 2>&1; cat tests/shop/migrations/0001_initial.py >> $O/mig.txt; rm -r tests/shop/migrations
+          (ruff check --exit-zero .; ruff check --fix -q --exit-zero .; ruff format .; git add -A; git diff --cached) > $O/ruff.txt 2>&1
+          (python -m build && twine check --strict dist/* && unzip -l dist/*.whl) > $O/build.txt 2>&1
+          cp -r dist $O/ ; true
+      - name: Report
+        run: |
+          cd ../out && git init -q -b dj-domains-report && git add -A
+          git -c user.name=ArabyHost -c user.email=support@arabyhost.com commit -q -m report
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" dj-domains-report
