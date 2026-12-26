@@ -1,0 +1,176 @@
++ composer validate --strict
+./composer.json is valid
++ composer update --no-interaction --no-progress --with 'orchestra/testbench:^10.0'
++ grep -i 'laravel/framework \|problem\|error\|phpunit/phpunit \|testbench '
+  - Locking laravel/framework (v12.78.0)
+  - Locking orchestra/testbench (v10.15.1)
+  - Locking phpunit/phpunit (12.5.51)
+  - Locking symfony/error-handler (v7.4.27)
+  - Downloading symfony/error-handler (v7.4.27)
+  - Downloading laravel/framework (v12.78.0)
+  - Downloading phpunit/phpunit (12.5.51)
+  - Downloading orchestra/testbench (v10.15.1)
+  - Installing symfony/error-handler (v7.4.27): Extracting archive
+  - Installing laravel/framework (v12.78.0): Extracting archive
+  - Installing phpunit/phpunit (12.5.51): Extracting archive
+  - Installing orchestra/testbench (v10.15.1): Extracting archive
++ '[' -n '' ']'
++ vendor/bin/phpunit --display-all-issues
+PHPUnit 12.5.51 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.4.29
+Configuration: /home/runner/work/cpanel-deploy/cpanel-deploy/phpunit.xml.dist
+
+..............................................                    46 / 46 (100%)
+
+Time: 00:00.646, Memory: 52.50 MB
+
+[30;42mOK (46 tests, 213 assertions)[0m
++ echo 'PHPUNIT 0 sqlite'
+PHPUNIT 0 sqlite
++ vendor/bin/phpstan analyse --no-progress --error-format=raw --memory-limit=1G
+Note: Using configuration file /home/runner/work/cpanel-deploy/cpanel-deploy/phpstan.neon.dist.
++ echo 'PHPSTAN 0'
+PHPSTAN 0
++ php .trial/readme.php README.md
+README block 1 is PHP
+README block 2 is PHP
+README block 3 is PHP
+README block 4 is PHP
+README block 5 is PHP
++ php .trial/table.php
+TABLE> Add the TXT record below, to show that shop.example.com is yours.
+>
+TABLE| Type | Host | Value | |
+TABLE| --- | --- | --- | --- |
+TABLE| CNAME | `shop` | `customers.example-saas.com` | ✓ |
+TABLE| TXT | `_verify.shop` | `f3b1c7d25e8a49f0b6d4417a9c02e85b` | ✗ |
++ bash .trial/app.sh
+++ '[' 10 = 10 ']'
+++ echo 12
++ L=12
++ PKG=/home/runner/work/cpanel-deploy/cpanel-deploy
++ composer create-project -q --prefer-dist --no-interaction 'laravel/laravel:^12.0' /tmp/app
++ tail -5
++ cd /tmp/app
++ composer config repositories.p '{"type":"path","url":"/home/runner/work/cpanel-deploy/cpanel-deploy","options":{"symlink":false}}'
++ composer require --no-interaction --no-progress arabyhost/laravel-customer-domains:@dev
++ grep -i 'locking arabyhost\|error\|problem'
+  - Locking arabyhost/laravel-customer-domains (dev-php-laravel-customer-domains 4545fcb)
++ sed -i 's#^APP_URL=.*#APP_URL=https://example-saas.com#' .env
++ printf 'CUSTOMER_DOMAINS_TARGET=customers.example-saas.com\nCUSTOMER_DOMAINS_ADDRESSES=203.0.113.10\n'
++ php artisan vendor:publish --tag=customer-domains-migrations
+
+   INFO  Publishing [customer-domains-migrations] assets.  
+
+  Copying directory [vendor/arabyhost/laravel-customer-domains/database/migrations] to [database/migrations]  DONE
+
++ ls database/migrations
+0001_01_01_000000_create_users_table.php
+0001_01_01_000001_create_cache_table.php
+0001_01_01_000002_create_jobs_table.php
+2026_12_26_065236_create_customer_domains_table.php
++ python3 - /home/runner/work/cpanel-deploy/cpanel-deploy/README.md
++ for f in app/Models/*.php app/Http/Controllers/*.php routes/*.php
++ php -l app/Models/Shop.php
++ grep -v '^No syntax'
++ for f in app/Models/*.php app/Http/Controllers/*.php routes/*.php
++ php -l app/Models/User.php
++ grep -v '^No syntax'
++ for f in app/Models/*.php app/Http/Controllers/*.php routes/*.php
++ php -l app/Http/Controllers/Controller.php
++ grep -v '^No syntax'
++ for f in app/Models/*.php app/Http/Controllers/*.php routes/*.php
++ php -l app/Http/Controllers/DomainController.php
++ grep -v '^No syntax'
++ for f in app/Models/*.php app/Http/Controllers/*.php routes/*.php
++ php -l routes/console.php
++ grep -v '^No syntax'
++ for f in app/Models/*.php app/Http/Controllers/*.php routes/*.php
++ php -l routes/web.php
++ grep -v '^No syntax'
++ vendor/bin/phpunit
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.4.29
+Configuration: /tmp/app/phpunit.xml
+
+...                                                                 3 / 3 (100%)
+
+Time: 00:00.154, Memory: 44.50 MB
+
+OK (3 tests, 11 assertions)
++ echo 'APPTESTS 0'
+APPTESTS 0
++ php artisan migrate --force
++ tail -6
+
+   INFO  Running migrations.  
+
+  2026_12_26_065236_create_customer_domains_table .............. 166.81ms DONE
+  2027_01_01_000000_create_shops_table ........................... 1.31ms DONE
+
++ php artisan schedule:list
+
+  */5 * * * *  php artisan customer-domains:check  Next Due: 2 minutes from now
+
++ cat
++ php /tmp/seed.php
+REAL www.wikipedia.org leads to another server (208.80.154.224). Change its record to the one below. www
+REAL Cloudflare answers for example.com and hides where it leads. If its record is yours, set it to "DNS only". @
+REAL no-such-name-81723.com is not registered, or its nameservers are not set yet. -
+REAL no-such-name-81723.com.eg is not registered, or its nameservers are not set yet. -
+REAL Cloudflare answers for www.cloudflare.com and hides where it leads. If its record is yours, set it to "DNS only". @
++ php artisan customer-domains:check
++ echo 'COMMAND 0'
+COMMAND 0
++ php artisan config:cache
++ php artisan route:cache
+
+   INFO  Routes cached successfully.  
+
++ sleep 3
++ php artisan serve --port 8000
++ docker run -d --name caddy --network host -v /tmp/Caddyfile:/etc/caddy/Caddyfile caddy:2
+Unable to find image 'caddy:2' locally
+2: Pulling from library/caddy
+4f4fb700ef54: Pulling fs layer
+e3a802d3a0a9: Pulling fs layer
+c4d6974dbf71: Pulling fs layer
+5000c332a1cc: Pulling fs layer
+4f4fb700ef54: Already exists
+e3a802d3a0a9: Download complete
+c4d6974dbf71: Download complete
+ed4aeb1ef3c3: Download complete
+e3a802d3a0a9: Pull complete
+c4d6974dbf71: Pull complete
+5000c332a1cc: Download complete
+f4183d0ed1bf: Download complete
+4f4fb700ef54: Pull complete
+5000c332a1cc: Pull complete
+Digest: sha256:ba5419d52b77fc3e52d78418342ed27f009d9d36dbae790d12a5dfbbde1b4ab7
+Status: Downloaded newer image for caddy:2
++ sleep 6
++ for h in example-saas.com shop.example.com waiting.example.com unknown.example.net
+++ curl -sk -m 15 --resolve example-saas.com:443:127.0.0.1 -w ' [%{http_code}]' https://example-saas.com/
++ echo 'CADDY example-saas.com: Our own site [200]'
+CADDY example-saas.com: Our own site [200]
++ for h in example-saas.com shop.example.com waiting.example.com unknown.example.net
+++ curl -sk -m 15 --resolve shop.example.com:443:127.0.0.1 -w ' [%{http_code}]' https://shop.example.com/
++ echo 'CADDY shop.example.com: The site of Mona [200]'
+CADDY shop.example.com: The site of Mona [200]
++ for h in example-saas.com shop.example.com waiting.example.com unknown.example.net
+++ curl -sk -m 15 --resolve waiting.example.com:443:127.0.0.1 -w ' [%{http_code}]' https://waiting.example.com/
+++ echo ' no certificate'
++ echo 'CADDY waiting.example.com:  [000] no certificate'
+CADDY waiting.example.com:  [000] no certificate
++ for h in example-saas.com shop.example.com waiting.example.com unknown.example.net
+++ curl -sk -m 15 --resolve unknown.example.net:443:127.0.0.1 -w ' [%{http_code}]' https://unknown.example.net/
+++ echo ' no certificate'
++ echo 'CADDY unknown.example.net:  [000] no certificate'
+CADDY unknown.example.net:  [000] no certificate
++ docker logs caddy
++ grep -i error
++ cut -c1-300
++ head -4
++ true
