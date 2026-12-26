@@ -1,0 +1,44 @@
+0f1bbed54c1cea4eabb2186655d4c20456e461d458a9cac8c64ccc63952e125d
+
+Redmine ['MAJOR', '=', '6', 'MINOR', '=', '1', 'TINY', '=', '7']
+ok   the trial's people and project are there 
+ok   the project has a Domains tab 
+ok   a project without the module has none 
+ok   an empty list and a form 
+ok   only people who can be given an issue are offered 
+ok   a text without a name adds nothing 
+ok   nine names are taken out of the text 
+ok   the date, the days left, the registrar and the person 
+ok   a registrar's name is shown as text, not as markup 
+ok   a domain on hold says so 
+ok   a name in Arabic letters reads as one 
+ok   the name that has a date is found under a two-part ending 
+ok   an unknown domain, an unknown ending and a silent registry are told apart 
+ok   the nearest date comes first and names without one come last 
+ok   a name that is there already is not added twice 
+ok   a reader sees the list in French, without the form or the buttons 
+ok   and may not add, change or remove 
+ok   in Arabic for Omar 
+ok   a date can be written where the registry gives none 
+ok   but the registry's own date stays 
+ok   words are not a date 
+ok   three dates are near, so three issues are opened, and nothing is read twice in a day 
+ok   the list links to the issue 
+ok   the issue can be read 
+ok   with the name, the day and the person 
+ok   the next day opens no second issue 
+ok   when a registry does not answer, the date from before stays 
+ok   a date by hand stays when the registry is read again 
+ok   a renewal gets its new date, and a note on the open issue 
+ok   far dates are read once a week and near ones every day 
+ok   the button reads them all now 
+ok   30 days to begin with 
+ok   a longer warning opens the ones in between 
+ok   0 opens none 
+ok   a date that moves after the day has passed is not called a renewal 
+ok   a domain can be removed 
+ok   deleting the project removes its domains 
+ok   no error in Redmine's log 
+ok   the table goes away when the plugin is uninstalled 
+all passed
+exit 0
