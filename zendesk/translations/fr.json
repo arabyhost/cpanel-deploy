@@ -1,0 +1,7 @@
+{
+  "app": {
+    "name": "ArabyHost Domain Check",
+    "short_description": "Expiration, messagerie et serveurs de noms du domaine du client",
+    "title": "Contrôle du domaine"
+  }
+}

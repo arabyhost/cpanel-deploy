@@ -1,0 +1,7 @@
+{
+  "app": {
+    "name": "ArabyHost Domain Check",
+    "short_description": "تاريخ انتهاء دومين العميل وسجلات بريده وخوادم أسمائه",
+    "title": "فحص الدومين"
+  }
+}

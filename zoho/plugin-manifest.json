@@ -1,0 +1,24 @@
+{
+  "locale": ["en", "ar", "fr"],
+  "service": "DESK",
+  "storage": false,
+  "type": "org",
+  "whiteListedDomains": [],
+  "modules": {
+    "widgets": [
+      {
+        "location": "desk.ticket.detail.rightpanel",
+        "url": "/app/panel.html",
+        "name": "ArabyHost Domain Check",
+        "logo": "/app/img/logo.png",
+        "icon": "/app/img/icon.png"
+      }
+    ]
+  },
+  "zohoAuthorisation": {},
+  "connectors": [],
+  "config": [],
+  "cspDomains": {
+    "connect-src": ["https://dns.google"]
+  }
+}

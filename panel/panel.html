@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ArabyHost Domain Check</title>
+<link rel="stylesheet" href="panel.css">
+</head>
+<body>
+<main id="app">
+  <form id="form" novalidate>
+    <label for="domain" data-t="domain"></label>
+    <div class="row">
+      <input id="domain" type="text" dir="ltr" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="example.com">
+      <button type="submit" data-t="check"></button>
+    </div>
+  </form>
+  <p id="note" class="note" role="status" hidden></p>
+
+  <div id="facts" hidden>
+    <section class="ends" id="ends">
+      <p class="when" id="when"></p>
+      <p class="left" id="left"></p>
+      <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+    </section>
+    <ul id="warnings"></ul>
+    <dl id="list"></dl>
+    <button type="button" class="plain" id="copy" data-t="copy"></button>
+  </div>
+</main>
+<script src="@SDK@"></script>
+<script src="strings.js"></script>
+<script src="registries.js"></script>
+<script src="facts.js"></script>
+<script src="desk.js"></script>
+<script src="panel.js"></script>
+</body>
+</html>

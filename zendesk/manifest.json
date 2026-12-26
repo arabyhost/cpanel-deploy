@@ -1,0 +1,20 @@
+{
+  "name": "ArabyHost Domain Check",
+  "author": {
+    "name": "ArabyHost",
+    "email": "support@arabyhost.com",
+    "url": "https://arabyhost.com/en/"
+  },
+  "version": "1.0.0",
+  "frameworkVersion": "2.0",
+  "defaultLocale": "en",
+  "private": false,
+  "location": {
+    "support": {
+      "ticket_sidebar": {
+        "url": "assets/panel.html",
+        "flexible": true
+      }
+    }
+  }
+}

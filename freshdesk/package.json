@@ -1,0 +1,13 @@
+{
+  "name": "arabyhost-domain-check-freshdesk",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "fdk-unit-test": "vitest run --coverage"
+  },
+  "devDependencies": {
+    "@vitest/coverage-v8": "^4.0.0",
+    "jsdom": "^27.0.0",
+    "vitest": "^4.0.0"
+  }
+}
