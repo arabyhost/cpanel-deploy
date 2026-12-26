@@ -80,6 +80,24 @@ class CustomerDomain(models.Model):
     def __str__(self):
         return self.readable_name
 
+    def save(self, *args, **options):
+        """Another name is another domain: what was proved for the old one says nothing about it."""
+        # Django 5.2 still takes these without their names.
+        options.update(zip(("force_insert", "force_update", "using", "update_fields"), args, strict=False))
+        fields, before = options.get("update_fields"), None
+        if not self._state.adding and (fields is None or "name" in fields):
+            before = self._stored_name(options.get("using"))
+        renamed = before is not None and before != plain(self.name)
+        if renamed:
+            self.connected_at = self.failing_since = self.checked_at = None
+            self.records, self.problems, self.proof = [], [], new_proof()
+            if fields is not None:
+                started = ("connected_at", "failing_since", "checked_at", "records", "problems", "proof")
+                options["update_fields"] = {*fields, *started}
+        super().save(**options)
+        if renamed:
+            cache.delete(cache_key(before))
+
     @property
     def readable_name(self):
         return readable_name(self.name)
@@ -146,24 +164,6 @@ class CustomerDomain(models.Model):
         self.save()
         cache.delete(cache_key(self.name))
         signals.domain_released.send(type(self), domain=self)
-
-    def save(self, *args, **options):
-        """Another name is another domain: what was proved for the old one says nothing about it."""
-        # Django 5.2 still takes these without their names.
-        options.update(zip(("force_insert", "force_update", "using", "update_fields"), args, strict=False))
-        fields, before = options.get("update_fields"), None
-        if not self._state.adding and (fields is None or "name" in fields):
-            before = self._stored_name(options.get("using"))
-        renamed = before is not None and before != plain(self.name)
-        if renamed:
-            self.connected_at = self.failing_since = self.checked_at = None
-            self.records, self.problems, self.proof = [], [], new_proof()
-            if fields is not None:
-                started = ("connected_at", "failing_since", "checked_at", "records", "problems", "proof")
-                options["update_fields"] = {*fields, *started}
-        super().save(**options)
-        if renamed:
-            cache.delete(cache_key(before))
 
     def _stored_name(self, using=None):
         rows = type(self)._base_manager.using(using or router.db_for_write(type(self), instance=self))
