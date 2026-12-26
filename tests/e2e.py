@@ -349,6 +349,14 @@ if PICTURES:
             tab.locator(frame).first.screenshot(path=target) if frame else tab.screenshot(path=target)
         browser.close()
 
+# ---- a registry that adds a year by itself on the day
+runner("DomainExpiry.where(name: 'shop.example').each {|domain| domain.update_columns(expires_on: Date.current - 1, warned_for: Date.current - 1, read_at: 2.days.ago)}")
+domains["shop.example"] = (364, "Example Registrar, Inc.", ["auto renew period"])
+task()
+number = re.search(r"#(\d+)", nour.get(LIST).row("shop.example")).group(1)
+out = runner(f"puts Issue.find({number}).journals.map(&:notes).to_json")
+check("a date that moves after the day has passed is not called a renewal", f"The registry now shows {day(364)} for shop.example." in out and "is renewed" not in out, out[-800:])
+
 # ---- removing
 page = nour.get(LIST)
 nour.post(page, f"{LIST}/{page.id_of('example.net')}", {"_method": "delete"})

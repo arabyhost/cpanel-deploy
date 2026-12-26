@@ -45,3 +45,4 @@ en:
   text_domain_expiry_issue_registrar: "It is registered at %{name}."
   text_domain_expiry_issue_after: "A note is added here when the registry shows a later date."
   text_domain_expiry_renewed: "%{name} is renewed. It now expires on %{date}."
+  text_domain_expiry_year_added: "The registry now shows %{date} for %{name}. Some registries add a year by themselves on the day a domain expires and take it back when nobody pays, so make sure that it is paid."

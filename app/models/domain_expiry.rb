@@ -72,11 +72,14 @@ class DomainExpiry < ApplicationRecord
     issue
   end
 
+  # Registries of .com and others add a year by themselves on the day a domain expires, and take it back when nobody
+  # pays. So a later date is only called a renewal when it appears before that day.
   def say_renewed
     return if issue.nil? || issue.closed?
 
+    text = warned_for > Time.now.utc.to_date ? :text_domain_expiry_renewed : :text_domain_expiry_year_added
     in_default_language do
-      issue.init_journal(author || User.anonymous, l(:text_domain_expiry_renewed, name: readable_name, date: format_date(expires_on)))
+      issue.init_journal(author || User.anonymous, l(text, name: readable_name, date: format_date(expires_on)))
     end
     issue.save
   end

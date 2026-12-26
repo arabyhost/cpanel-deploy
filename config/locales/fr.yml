@@ -45,3 +45,4 @@ fr:
   text_domain_expiry_issue_registrar: "Il est enregistré chez %{name}."
   text_domain_expiry_issue_after: "Une note est ajoutée ici quand le registre affiche une date plus lointaine."
   text_domain_expiry_renewed: "%{name} est renouvelé. Il expire maintenant le %{date}."
+  text_domain_expiry_year_added: "Le registre indique maintenant le %{date} pour %{name}. Certains registres ajoutent eux-mêmes une année le jour de l’expiration et la retirent si personne ne paie : vérifiez que le renouvellement est payé."

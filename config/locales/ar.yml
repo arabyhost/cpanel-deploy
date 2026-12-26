@@ -56,3 +56,4 @@ ar:
   text_domain_expiry_issue_registrar: "مسجّل لدى %{name}."
   text_domain_expiry_issue_after: "تُضاف ملاحظة هنا حين يعرض السجل تاريخًا أبعد."
   text_domain_expiry_renewed: "جُدّد %{name}، وينتهي الآن في %{date}."
+  text_domain_expiry_year_added: "يعرض السجل الآن تاريخ %{date} للدومين %{name}. بعض السجلات تضيف سنة من نفسها يوم الانتهاء ثم تسحبها إن لم يدفع أحد، فتأكد من دفع التجديد."

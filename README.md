@@ -6,7 +6,7 @@ A [Redmine](https://www.redmine.org) plugin that keeps the domain names of each 
 
 - A **Domains** tab in each project: the name, the day it expires, the time left, the registrar, the person in charge and the issue.
 - **An issue before the day**, 30 days ahead unless you change it, with the date as its due date and the right person as its assignee. One issue for each expiry, not one every day.
-- **A note when it is renewed**: once the registry shows a later date, the issue says so.
+- **A note when it is renewed**: once the registry shows a later date, the issue says so. If the date only moves on the day itself, the note asks you to make sure it was paid (see below).
 - A warning when the registry has put a domain on hold, when it is in redemption, and when it is about to be deleted.
 - Domains whose registry publishes no date, as with many countries, stay in the list with a date you write.
 - In English, Arabic and French. Names in other alphabets are shown as they are written.
@@ -43,6 +43,8 @@ How many days before the expiry the issue is opened is in *Administration → Pl
 ## How the dates are read
 
 Over [RDAP](https://about.rdap.org/), the public service that replaced WHOIS. IANA's list says which registry answers for each ending, and that registry is asked directly. A domain with more than 90 days left is asked about once a week, and every day after that. `shop.example.co.uk` is read as `example.co.uk`.
+
+Registries of `.com`, `.net` and some others add a year by themselves on the day a domain expires, and take it back if the owner does not pay within the registrar's grace period. A date that jumped by a year is no proof of payment; your registrar's invoice is.
 
 Many countries' registries, and `.edu`, publish nothing this way. Such a domain says so in the list, and *Edit* lets you write its date by hand; the issue is opened from it all the same.
 
