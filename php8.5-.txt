@@ -1,0 +1,132 @@
++ composer validate --strict
+./composer.json is valid
++ composer update --no-interaction --no-progress --prefer-stable
++ grep -i 'yiisoft/yii2 \|problem\|error\|phpunit/phpunit '
+  - Locking phpunit/phpunit (11.5.58)
+  - Locking yiisoft/yii2 (2.0.56)
+  - Downloading phpunit/phpunit (11.5.58)
+  - Downloading yiisoft/yii2 (2.0.56)
+  - Installing phpunit/phpunit (11.5.58): Extracting archive
+  - Installing yiisoft/yii2 (2.0.56): Extracting archive
++ '[' -n '' ']'
++ vendor/bin/phpunit --display-all-issues
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.14
+Configuration: /home/runner/work/cpanel-deploy/cpanel-deploy/phpunit.xml.dist
+
+...................................................               51 / 51 (100%)
+
+Time: 00:00.090, Memory: 16.00 MB
+
+OK (51 tests, 86 assertions)
++ echo 'PHPUNIT 0'
+PHPUNIT 0
++ '[' -n '' ']'
++ vendor/bin/phpstan analyse --no-progress --error-format=raw
+Note: Using configuration file /home/runner/work/cpanel-deploy/cpanel-deploy/phpstan.neon.dist.
++ echo 'PHPSTAN 0'
+PHPSTAN 0
++ vendor/bin/phpunit --group network
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.14
+Configuration: /home/runner/work/cpanel-deploy/cpanel-deploy/phpunit.xml.dist
+
+...                                                                 3 / 3 (100%)
+
+Time: 00:00.276, Memory: 10.00 MB
+
+OK (3 tests, 10 assertions)
++ echo 'NETWORK 0'
+NETWORK 0
++ '[' -f README.md ']'
++ php .trial/readme.php README.md
+README block 1 is PHP
+README block 2 is PHP
+README block 3 is PHP
+README block 4 is PHP
++ cat
++ php /tmp/yii domain-expiry
+╔══════════════════╤════════════╤═══════════╤══════════════════════════════════════════════╤════════════════════════════════╗
+║ Domain           │ Expires    │ Days left │ Registrar                                    │ Note                           ║
+╟──────────────────┼────────────┼───────────┼──────────────────────────────────────────────┼────────────────────────────────╢
+║ example.com      │ 2027-08-13 │ 229       │ RESERVED-Internet Assigned Numbers Authority │                                ║
+╟──────────────────┼────────────┼───────────┼──────────────────────────────────────────────┼────────────────────────────────╢
+║ wikipedia.org    │ 2028-01-13 │ 382       │ MarkMonitor Inc.                             │                                ║
+╟──────────────────┼────────────┼───────────┼──────────────────────────────────────────────┼────────────────────────────────╢
+║ yiiframework.com │ 2028-05-21 │ 511       │ 1API GmbH                                    │                                ║
+╟──────────────────┼────────────┼───────────┼──────────────────────────────────────────────┼────────────────────────────────╢
+║ bbc.co.uk        │ 2034-12-13 │ 2908      │ British Broadcasting Corporation             │                                ║
+╟──────────────────┼────────────┼───────────┼──────────────────────────────────────────────┼────────────────────────────────╢
+║ example.de       │            │           │                                              │ the registry publishes no date ║
+╟──────────────────┼────────────┼───────────┼──────────────────────────────────────────────┼────────────────────────────────╢
+║ example.com.eg   │            │           │                                              │ the registry publishes no date ║
+╚══════════════════╧════════════╧═══════════╧══════════════════════════════════════════════╧════════════════════════════════╝
++ echo 'exit 0'
+exit 0
++ php /tmp/yii domain-expiry --soon
++ echo 'exit 0'
+exit 0
++ php /tmp/yii domain-expiry --days=400 example.com,example.org
+╔═════════════╤════════════╤═══════════╤══════════════════════════════════════════════╤══════╗
+║ Domain      │ Expires    │ Days left │ Registrar                                    │ Note ║
+╟─────────────┼────────────┼───────────┼──────────────────────────────────────────────┼──────╢
+║ example.com │ 2027-08-13 │ 229       │ RESERVED-Internet Assigned Numbers Authority │ soon ║
+╟─────────────┼────────────┼───────────┼──────────────────────────────────────────────┼──────╢
+║ example.org │ 2027-08-30 │ 246       │ ICANN                                        │ soon ║
+╚═════════════╧════════════╧═══════════╧══════════════════════════════════════════════╧══════╝
++ php /tmp/yii help domain-expiry
+
+DESCRIPTION
+
+Lists the domains, the closest date first.
+
+
+USAGE
+
+yii domain-expiry [names] [...options...]
+
+- names: array
+  domains to read instead of the application's own, separated by commas
+
+
+OPTIONS
+
+--appconfig: string
+  custom application configuration file path.
+  If not set, default application configuration is used.
+
+--color: boolean, 0 or 1
+  whether to enable ANSI color in the output.
+  If not set, ANSI color will only be enabled for terminals that support it.
+
+--days: int (defaults to 30)
+  a domain that expires within so many days is close *
+
+--help, -h: boolean, 0 or 1 (defaults to 0)
+  whether to display help information about current command.
+
+--interactive: boolean, 0 or 1 (defaults to 1)
+  whether to run the command interactively.
+
+--silent-exit-on-exception: boolean, 0 or 1
+  if true - script finish with `ExitCode::OK` in case of exception.
+  false - `ExitCode::UNSPECIFIED_ERROR`.
+  Default: `YII_ENV_TEST`
+
+--soon: boolean, 0 or 1 (defaults to 0)
+  print the close ones only, and nothing when there are none: for a cron job that sends its output *
+
++ cat
++ php /tmp/readme.php
+https://Shop.Example.com/cart => shop.example.com
+متجر.com => xn--pgbep1f.com
+192.0.2.1 => This is a server address. Type a domain name, such as shop.example.com.
+shop => The name has no ending. Type it in full, such as shop.example.com.
+printer.local => This name works only inside a private network.
+my shop.com => This is not a domain name. Use letters, digits and hyphens, such as shop.example.com.
+admin.example-saas.com => This name belongs to us. Type a domain of your own.
+متجر.com
+[{"type":"CNAME","host":"shop","value":"customers.example-saas.com"}]
+exit 0
