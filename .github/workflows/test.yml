@@ -1,0 +1,34 @@
+name: Strands trial
+on:
+  push:
+    branches: [strands-domains]
+permissions:
+  contents: write
+jobs:
+  strands:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: { python-version: '3.13' }
+      - run: mkdir -p ../out && echo "$GITHUB_SHA" > ../out/sha
+      - name: Run
+        env: { AWS_DEFAULT_REGION: us-east-1, PYTHONUNBUFFERED: '1' }
+        run: |
+          set +e
+          V=$(cat versions); LIVEV=$(cat live)
+          for v in $V; do
+            python -m venv ../v-$v; . ../v-$v/bin/activate
+            if [ "$v" = newest ]; then P="strands-agents<2"; else P="strands-agents==$v"; fi
+            pip install -q "$P" pytest > ../out/pip-$v.txt 2>&1
+            { python --version; pip freeze | grep -i -E '^(strands|mcp|pydantic|httpx|pytest)'; } > ../out/freeze-$v.txt
+            L=0; [ "$v" = "$LIVEV" ] && L=1
+            (cd domains && LIVE=$L timeout 120 python test_strands_agent.py) > ../out/domains-$v.txt 2>&1; echo "exit $?" >> ../out/domains-$v.txt
+            deactivate
+          done
+          true
+      - name: Report
+        run: |
+          cd ../out && git init -q -b strands-domains-report && git add -A
+          git -c user.name=ArabyHost -c user.email=support@arabyhost.com commit -q -m report
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" strands-domains-report
