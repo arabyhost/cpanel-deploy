@@ -1,0 +1,19 @@
+name: Demo video
+on:
+  push:
+    branches: [domain-check-video]
+permissions:
+  contents: write
+jobs:
+  video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - run: |
+          sudo apt-get update > /dev/null 2>&1; sudo apt-get install -y ffmpeg > /dev/null 2>&1
+          mkdir /tmp/out && cd frames
+          ffmpeg -hide_banner -loglevel error -y -f concat -safe 0 -i list.txt -vf "fps=25,format=yuv420p" -c:v libx264 -preset slow -crf 19 -tune stillimage -movflags +faststart /tmp/out/demo.mp4
+          ffprobe -v error -show_entries format=duration,size -of csv /tmp/out/demo.mp4 | tee /tmp/out/info.txt
+          cd /tmp/out && git init -q -b p && git add -A && git -c user.name=t -c user.email=t@example.com commit -q -m video
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" p:domain-check-video-out
