@@ -281,7 +281,7 @@ out = runner(f"issue = Issue.find({issue.group(1)}); puts({{s: issue.subject, d:
 row = re.search(r"^\{.*\}$", out, re.M)
 check("the issue can be read", row, out[-800:])
 seen = json.loads(row.group(0))
-check("with the name, the day and the person", seen["s"] == f"example.com expires on {day(12)}" and seen["due"] == day(12) and seen["to"] == "omar" and seen["by"] == "nour" and "It is registered at Example Registrar, Inc." in seen["d"], seen)
+check("with the name, the day and the person", seen["s"] == f"example.com expires on {day(12)}" and seen["due"] == day(12) and seen["to"] == "omar" and seen["by"] == "nour" and "It is registered at Example Registrar, Inc.\n" in seen["d"].replace("\r", "") + "\n", seen)
 out = task()
 check("the next day opens no second issue", "issues opened: 0, failed: 0" in out, out[-1500:])
 

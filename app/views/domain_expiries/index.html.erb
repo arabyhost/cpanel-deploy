@@ -25,7 +25,7 @@
     <tr id="domain-<%= domain.id %>">
       <td class="name"><bdi dir="ltr"><%= domain.readable_name %></bdi>
         <% if (remark = domain_expiry_remark(domain)) %><br><em class="info"><%= remark %></em><% end %></td>
-      <td><%= format_date(domain.expires_on) %></td>
+      <td style="white-space: nowrap;"><%= format_date(domain.expires_on) %></td>
       <td><%= domain_expiry_days(domain) %></td>
       <td><bdi><%= domain.registrar %></bdi></td>
       <td><%= link_to_user(domain.assigned_to) if domain.assigned_to %></td>

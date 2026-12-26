@@ -62,7 +62,7 @@ class DomainExpiry < ApplicationRecord
 
   def new_issue
     lines = [l(:text_domain_expiry_issue, name: readable_name, date: format_date(expires_on)),
-             (l(:text_domain_expiry_issue_registrar, name: registrar) if registrar.present?),
+             (l(:text_domain_expiry_issue_registrar, name: registrar.delete_suffix('.')) if registrar.present?),
              l(:text_domain_expiry_issue_after)]
     issue = Issue.new(project: project, author: author || User.anonymous, due_date: expires_on)
     issue.tracker = project.trackers.first
