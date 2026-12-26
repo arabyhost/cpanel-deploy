@@ -1,0 +1,9 @@
+Python 3.13.18
+httpx==0.29.0
+httpx2==2.18.2
+mcp==2.3.0
+mcp-types==2.3.0
+pydantic==2.14.4
+pydantic_core==2.50.5
+pytest==9.2.0
+strands-agents==1.71.0

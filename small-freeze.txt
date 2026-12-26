@@ -1,0 +1,4 @@
+mcp==2.3.0
+mcp-types==2.3.0
+ollama==0.6.5
+strands-agents==1.71.0

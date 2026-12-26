@@ -1,0 +1,3 @@
+tools offered to the model: ['search_domain', 'domain_prices']
+ok
+exit 0
