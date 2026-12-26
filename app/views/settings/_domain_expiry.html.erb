@@ -1,0 +1,7 @@
+<p>
+  <label for="settings_days_before"><%= l(:label_domain_expiry_days_before) %></label>
+  <%= number_field_tag 'settings[days_before]', settings['days_before'], :min => 0, :max => 365, :size => 5 %>
+  <em class="info"><%= l(:text_domain_expiry_days_before) %></em>
+</p>
+<p><%= l(:text_domain_expiry_task) %></p>
+<pre dir="ltr">bundle exec rake redmine:domain_expiry RAILS_ENV=production</pre>

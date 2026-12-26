@@ -1,0 +1,20 @@
+<h2><%= link_to l(:label_domain_expiry_plural), project_domain_expiries_path(@project) %> » <bdi dir="ltr"><%= @domain.readable_name %></bdi></h2>
+
+<%= form_tag project_domain_expiry_path(@project, @domain), :method => :put do %>
+<div class="box tabular">
+  <p><label for="assigned_to_id"><%= l(:field_assigned_to) %></label>
+    <%= select_tag 'assigned_to_id', domain_expiry_people(@project, @domain.assigned_to) %></p>
+  <p><label for="expires_on"><%= l(:label_domain_expiry_date) %></label>
+  <% if @domain.by_hand || @domain.expires_on.nil? %>
+    <%= date_field_tag 'expires_on', @domain.expires_on %>
+    <em class="info"><%= l(:text_domain_expiry_write_date) %></em>
+  <% else %>
+    <%= format_date(@domain.expires_on) %>
+    <em class="info"><%= l(:text_domain_expiry_from_registry) %></em>
+  <% end %></p>
+</div>
+<%= submit_tag l(:button_save) %>
+<%= link_to l(:button_cancel), project_domain_expiries_path(@project) %>
+<% end %>
+
+<% html_title @domain.readable_name %>

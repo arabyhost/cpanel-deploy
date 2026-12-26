@@ -1,0 +1,37 @@
+name: Trial
+on:
+  push:
+    branches: [rm-domains]
+permissions:
+  contents: write
+jobs:
+  one:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        version: ['6.0', '6.1', '7.0']
+    steps:
+      - uses: actions/checkout@v5
+      - run: docker pull -q "redmine:${{ matrix.version }}"
+      - run: pip install -q playwright && playwright install --with-deps chromium > /dev/null
+      - run: mkdir -p out screenshots; python3 tests/e2e.py "${{ matrix.version }}" ${{ matrix.version == '7.0' && '--pictures' || '' }} > out/${{ matrix.version }}.txt 2>&1 && code=0 || code=$?; echo "exit $code" >> out/${{ matrix.version }}.txt; if [ '${{ matrix.version }}' = 7.0 ]; then cp screenshots/*.png out/; fi
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: out-${{ matrix.version }}
+          path: out
+  report:
+    needs: one
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v5
+        with:
+          path: all
+          merge-multiple: true
+      - run: |
+          mkdir -p all && cd all && echo "$GITHUB_SHA" > sha && git init -q -b rm-domains-report && git add -A
+          git -c user.name="$GITHUB_ACTOR" -c user.email="$GITHUB_ACTOR@users.noreply.github.com" commit -q -m report
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" rm-domains-report
