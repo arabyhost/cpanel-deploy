@@ -1,0 +1,43 @@
+.:
+total 476
+drwxr-xr-x 10 runner runner   4096 Dec 26 03:19 .
+drwxr-xr-x  5 runner runner   4096 Dec 26 03:18 ..
+drwxr-xr-x  3 runner runner   4096 Dec 26 03:19 .fdk
+-rw-r--r--  1 runner runner 352935 Dec 26 03:19 .report.json
+-rw-r--r--  1 runner runner   1042 Dec 26 03:18 README.md
+drwxr-xr-x  2 runner runner   4096 Dec 26 03:18 app
+drwxr-xr-x  2 runner runner   4096 Dec 26 03:18 config
+drwxr-xr-x  3 runner runner   4096 Dec 26 03:19 coverage
+drwxr-xr-x  2 runner runner   4096 Dec 26 03:19 dist
+drwxr-xr-x  2 runner runner   4096 Dec 26 03:19 log
+-rw-r--r--  1 runner runner    337 Dec 26 03:19 manifest.json
+drwxr-xr-x 89 runner runner   4096 Dec 26 03:19 node_modules
+-rw-r--r--  1 runner runner  70530 Dec 26 03:19 package-lock.json
+-rw-r--r--  1 runner runner    265 Dec 26 03:18 package.json
+drwxr-xr-x  2 runner runner   4096 Dec 26 03:18 tests
+-rw-r--r--  1 runner runner    243 Dec 26 03:18 vitest.config.js
+
+coverage:
+total 248
+drwxr-xr-x  3 runner runner  4096 Dec 26 03:19 .
+drwxr-xr-x 10 runner runner  4096 Dec 26 03:19 ..
+-rw-r--r--  1 runner runner  5394 Dec 26 03:19 base.css
+-rw-r--r--  1 runner runner  2655 Dec 26 03:19 block-navigation.js
+-rw-r--r--  1 runner runner  8893 Dec 26 03:19 desk.js.html
+-rw-r--r--  1 runner runner 22448 Dec 26 03:19 facts.js.html
+-rw-r--r--  1 runner runner   445 Dec 26 03:19 favicon.png
+-rw-r--r--  1 runner runner  7112 Dec 26 03:19 index.html
+-rw-r--r--  1 runner runner 22753 Dec 26 03:19 panel.js.html
+-rw-r--r--  1 runner runner   676 Dec 26 03:19 prettify.css
+-rw-r--r--  1 runner runner 17590 Dec 26 03:19 prettify.js
+-rw-r--r--  1 runner runner 89431 Dec 26 03:19 registries.js.html
+-rw-r--r--  1 runner runner   138 Dec 26 03:19 sort-arrow-sprite.png
+-rw-r--r--  1 runner runner  6731 Dec 26 03:19 sorter.js
+-rw-r--r--  1 runner runner 24765 Dec 26 03:19 strings.js.html
+drwxr-xr-x  2 runner runner  4096 Dec 26 03:19 unit
+
+dist:
+total 36
+drwxr-xr-x  2 runner runner  4096 Dec 26 03:19 .
+drwxr-xr-x 10 runner runner  4096 Dec 26 03:19 ..
+-rw-r--r--  1 runner runner 26451 Dec 26 03:19 app.zip

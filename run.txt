@@ -1,0 +1,35 @@
+Please ensure that the following are addressed for quick review process:
+⚠ app/desk.js::20: 'client' declared and assigned in different scopes. Possible asynchronous race condition.
+⚠ app/desk.js::25: 'open' declared and assigned in different scopes. Possible asynchronous race condition.
+⚠ app/desk.js::27: Expected rejection to be handled.
+⚠ app/desk.js::29: 'open' declared and assigned in different scopes. Possible asynchronous race condition.
+⚠ app/facts.js::29: Unnecessary escape character: \/.
+⚠ app/facts.js::37: Use client.request when making API requests
+⚠ app/facts.js::64: Function 'read' has a complexity of 12. Maximum allowed is 7.
+⚠ app/facts.js::105: Function has a complexity of 9. Maximum allowed is 7.
+⚠ app/facts.js::109: 'domain' declared and assigned in different scopes. Possible asynchronous race condition.
+⚠ app/panel.js::10: 'text' declared and assigned in different scopes. Possible asynchronous race condition.
+⚠ app/panel.js::36: Function 'draw' has a complexity of 34. Maximum allowed is 7.
+⚠ app/panel.js::110: 'shown' declared and assigned in different scopes. Possible asynchronous race condition.
+⚠ app/panel.js::124: Expected rejection to be handled.
+⚠ app/panel.js::125: 'T' declared and assigned in different scopes. Possible asynchronous race condition.
+
+Starting local testing server at http://*:10001/    
+Append 'dev=true' to your current host URL to start testing    
+     
+e.g:     
+  https://domain.freshdesk.com/a/tickets/1?dev=true
+
+Quit the server with Control-C.
+
+=== Local Simulation Coverage Summary ===
+
+=============================== Coverage summary ===============================
+Statements   : 93.2% ( 247/265 )
+Branches     : 82.51% ( 151/183 )
+Functions    : 90.78% ( 69/76 )
+Lines        : 96.96% ( 160/165 )
+================================================================================
+
+Please find the detailed coverage report at /home/runner/work/cpanel-deploy/app/coverage/index.html
+exit 0

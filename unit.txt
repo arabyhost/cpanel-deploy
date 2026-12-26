@@ -1,0 +1,65 @@
+Please ensure that the following are addressed for quick review process:
+⚠ app/desk.js::20: 'client' declared and assigned in different scopes. Possible asynchronous race condition.
+⚠ app/desk.js::25: 'open' declared and assigned in different scopes. Possible asynchronous race condition.
+⚠ app/desk.js::27: Expected rejection to be handled.
+⚠ app/desk.js::29: 'open' declared and assigned in different scopes. Possible asynchronous race condition.
+⚠ app/facts.js::29: Unnecessary escape character: \/.
+⚠ app/facts.js::37: Use client.request when making API requests
+⚠ app/facts.js::64: Function 'read' has a complexity of 12. Maximum allowed is 7.
+⚠ app/facts.js::105: Function has a complexity of 9. Maximum allowed is 7.
+⚠ app/facts.js::109: 'domain' declared and assigned in different scopes. Possible asynchronous race condition.
+⚠ app/panel.js::10: 'text' declared and assigned in different scopes. Possible asynchronous race condition.
+⚠ app/panel.js::36: Function 'draw' has a complexity of 34. Maximum allowed is 7.
+⚠ app/panel.js::110: 'shown' declared and assigned in different scopes. Possible asynchronous race condition.
+⚠ app/panel.js::124: Expected rejection to be handled.
+⚠ app/panel.js::125: 'T' declared and assigned in different scopes. Possible asynchronous race condition.
+
+FDK Unit Test Runner
+Found 1 script(s) in manifest.json:
+
+  1. fdk-unit-test: vitest run --coverage
+
+Running unit tests using npm
+Total scripts: 1
+
+[1/1] Executing: fdk-unit-test
+
+> fdk-unit-test
+> vitest run --coverage
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/runner/work/cpanel-deploy/app[39m
+      [2mCoverage enabled with [22m[33mv8[39m
+
+ [32m✓[39m tests/app.test.js [2m([22m[2m8 tests[22m[2m)[22m[32m 112[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m8 passed[39m[22m[90m (8)[39m
+[2m   Start at [22m 03:19:04
+[2m   Duration [22m 554ms[2m (transform 36ms, setup 0ms, import 26ms, tests 112ms, environment 248ms)[22m
+
+[34m % [39m[2mCoverage report from [22m[33mv8[39m
+---------------|---------|----------|---------|---------|-------------------
+File           | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+---------------|---------|----------|---------|---------|-------------------
+All files      |   96.98 |    85.79 |   93.42 |   99.39 |                   
+ desk.js       |     100 |    73.33 |    92.3 |     100 | 7-23              
+ facts.js      |   96.51 |    79.16 |      95 |     100 | 32,66-77,93,109   
+ panel.js      |   96.75 |     92.7 |    91.3 |   98.88 | 111               
+ registries.js |     100 |      100 |     100 |     100 |                   
+ strings.js    |     100 |      100 |     100 |     100 |                   
+---------------|---------|----------|---------|---------|-------------------
+
+All unit tests completed successfully!
+
+
+=== Unit Test Coverage Summary ===
+
+=============================== Coverage summary ===============================
+Statements   : 96.98% ( 257/265 )
+Branches     : 85.79% ( 157/183 )
+Functions    : 93.42% ( 71/76 )
+Lines        : 99.39% ( 164/165 )
+================================================================================
+
+Please find the detailed coverage report at /home/runner/work/cpanel-deploy/app/coverage/unit/index.html

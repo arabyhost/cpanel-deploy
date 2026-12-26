@@ -1,0 +1,27 @@
+Node.js version mismatch. App was developed in 24.11.0 and is being run in 24.24.0.
+Node.js version in manifest is being updated to the current version.
+Please ensure that the following are addressed for quick review process:
+⚠ app/desk.js::20: 'client' declared and assigned in different scopes. Possible asynchronous race condition.
+⚠ app/desk.js::25: 'open' declared and assigned in different scopes. Possible asynchronous race condition.
+⚠ app/desk.js::27: Expected rejection to be handled.
+⚠ app/desk.js::29: 'open' declared and assigned in different scopes. Possible asynchronous race condition.
+⚠ app/facts.js::29: Unnecessary escape character: \/.
+⚠ app/facts.js::37: Use client.request when making API requests
+⚠ app/facts.js::64: Function 'read' has a complexity of 12. Maximum allowed is 7.
+⚠ app/facts.js::105: Function has a complexity of 9. Maximum allowed is 7.
+⚠ app/facts.js::109: 'domain' declared and assigned in different scopes. Possible asynchronous race condition.
+⚠ app/panel.js::10: 'text' declared and assigned in different scopes. Possible asynchronous race condition.
+⚠ app/panel.js::36: Function 'draw' has a complexity of 34. Maximum allowed is 7.
+⚠ app/panel.js::110: 'shown' declared and assigned in different scopes. Possible asynchronous race condition.
+⚠ app/panel.js::124: Expected rejection to be handled.
+⚠ app/panel.js::125: 'T' declared and assigned in different scopes. Possible asynchronous race condition.
+
+================================================================
+|                      Validation Summary                      |
+================================================================
+| [1;31mTotal Platform Errors: 0[0m                                     |
+| [1;31mTotal Lint Errors    : 0[0m                                     |
+| [1;33mTotal Warnings       : 14[0m                                    |
+================================================================
+
+✔ Validation Successful
