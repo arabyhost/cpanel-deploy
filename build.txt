@@ -1,0 +1,209 @@
+* Creating isolated environment: venv+pip...
+* Installing packages in isolated environment:
+  - setuptools>=77
+* Getting build dependencies for sdist...
+running egg_info
+creating src/django_customer_domains.egg-info
+writing src/django_customer_domains.egg-info/PKG-INFO
+writing dependency_links to src/django_customer_domains.egg-info/dependency_links.txt
+writing requirements to src/django_customer_domains.egg-info/requires.txt
+writing top-level names to src/django_customer_domains.egg-info/top_level.txt
+writing manifest file 'src/django_customer_domains.egg-info/SOURCES.txt'
+reading manifest file 'src/django_customer_domains.egg-info/SOURCES.txt'
+adding license file 'LICENSE'
+writing manifest file 'src/django_customer_domains.egg-info/SOURCES.txt'
+* Installed build dependency versions:
+  - setuptools==84.2.1
+* Building sdist...
+running sdist
+running egg_info
+writing src/django_customer_domains.egg-info/PKG-INFO
+writing dependency_links to src/django_customer_domains.egg-info/dependency_links.txt
+writing requirements to src/django_customer_domains.egg-info/requires.txt
+writing top-level names to src/django_customer_domains.egg-info/top_level.txt
+reading manifest file 'src/django_customer_domains.egg-info/SOURCES.txt'
+adding license file 'LICENSE'
+writing manifest file 'src/django_customer_domains.egg-info/SOURCES.txt'
+running check
+creating django_customer_domains-1.0.2
+creating django_customer_domains-1.0.2/src/customer_domains
+creating django_customer_domains-1.0.2/src/customer_domains/locale/ar/LC_MESSAGES
+creating django_customer_domains-1.0.2/src/customer_domains/management
+creating django_customer_domains-1.0.2/src/customer_domains/management/commands
+creating django_customer_domains-1.0.2/src/django_customer_domains.egg-info
+creating django_customer_domains-1.0.2/tests
+copying files to django_customer_domains-1.0.2...
+copying LICENSE -> django_customer_domains-1.0.2
+copying README.md -> django_customer_domains-1.0.2
+copying pyproject.toml -> django_customer_domains-1.0.2
+copying src/customer_domains/__init__.py -> django_customer_domains-1.0.2/src/customer_domains
+copying src/customer_domains/admin.py -> django_customer_domains-1.0.2/src/customer_domains
+copying src/customer_domains/apps.py -> django_customer_domains-1.0.2/src/customer_domains
+copying src/customer_domains/checks.py -> django_customer_domains-1.0.2/src/customer_domains
+copying src/customer_domains/compare.py -> django_customer_domains-1.0.2/src/customer_domains
+copying src/customer_domains/conf.py -> django_customer_domains-1.0.2/src/customer_domains
+copying src/customer_domains/dns.py -> django_customer_domains-1.0.2/src/customer_domains
+copying src/customer_domains/fields.py -> django_customer_domains-1.0.2/src/customer_domains
+copying src/customer_domains/messages.py -> django_customer_domains-1.0.2/src/customer_domains
+copying src/customer_domains/middleware.py -> django_customer_domains-1.0.2/src/customer_domains
+copying src/customer_domains/models.py -> django_customer_domains-1.0.2/src/customer_domains
+copying src/customer_domains/names.py -> django_customer_domains-1.0.2/src/customer_domains
+copying src/customer_domains/signals.py -> django_customer_domains-1.0.2/src/customer_domains
+copying src/customer_domains/views.py -> django_customer_domains-1.0.2/src/customer_domains
+copying src/customer_domains/locale/ar/LC_MESSAGES/django.mo -> django_customer_domains-1.0.2/src/customer_domains/locale/ar/LC_MESSAGES
+copying src/customer_domains/locale/ar/LC_MESSAGES/django.po -> django_customer_domains-1.0.2/src/customer_domains/locale/ar/LC_MESSAGES
+copying src/customer_domains/management/__init__.py -> django_customer_domains-1.0.2/src/customer_domains/management
+copying src/customer_domains/management/commands/__init__.py -> django_customer_domains-1.0.2/src/customer_domains/management/commands
+copying src/customer_domains/management/commands/check_customer_domains.py -> django_customer_domains-1.0.2/src/customer_domains/management/commands
+copying src/django_customer_domains.egg-info/PKG-INFO -> django_customer_domains-1.0.2/src/django_customer_domains.egg-info
+copying src/django_customer_domains.egg-info/SOURCES.txt -> django_customer_domains-1.0.2/src/django_customer_domains.egg-info
+copying src/django_customer_domains.egg-info/dependency_links.txt -> django_customer_domains-1.0.2/src/django_customer_domains.egg-info
+copying src/django_customer_domains.egg-info/requires.txt -> django_customer_domains-1.0.2/src/django_customer_domains.egg-info
+copying src/django_customer_domains.egg-info/top_level.txt -> django_customer_domains-1.0.2/src/django_customer_domains.egg-info
+copying tests/test_compare.py -> django_customer_domains-1.0.2/tests
+copying tests/test_domains.py -> django_customer_domains-1.0.2/tests
+copying tests/test_names.py -> django_customer_domains-1.0.2/tests
+Writing django_customer_domains-1.0.2/setup.cfg
+Creating tar archive
+removing 'django_customer_domains-1.0.2' (and everything under it)
+* Building wheel from sdist
+* Creating isolated environment: venv+pip...
+* Installing packages in isolated environment:
+  - setuptools>=77
+* Getting build dependencies for wheel...
+running egg_info
+writing src/django_customer_domains.egg-info/PKG-INFO
+writing dependency_links to src/django_customer_domains.egg-info/dependency_links.txt
+writing requirements to src/django_customer_domains.egg-info/requires.txt
+writing top-level names to src/django_customer_domains.egg-info/top_level.txt
+reading manifest file 'src/django_customer_domains.egg-info/SOURCES.txt'
+adding license file 'LICENSE'
+writing manifest file 'src/django_customer_domains.egg-info/SOURCES.txt'
+* Installed build dependency versions:
+  - setuptools==84.2.1
+* Building wheel...
+running bdist_wheel
+running build
+running build_py
+creating build/lib/customer_domains
+copying src/customer_domains/conf.py -> build/lib/customer_domains
+copying src/customer_domains/signals.py -> build/lib/customer_domains
+copying src/customer_domains/admin.py -> build/lib/customer_domains
+copying src/customer_domains/messages.py -> build/lib/customer_domains
+copying src/customer_domains/compare.py -> build/lib/customer_domains
+copying src/customer_domains/__init__.py -> build/lib/customer_domains
+copying src/customer_domains/checks.py -> build/lib/customer_domains
+copying src/customer_domains/apps.py -> build/lib/customer_domains
+copying src/customer_domains/fields.py -> build/lib/customer_domains
+copying src/customer_domains/models.py -> build/lib/customer_domains
+copying src/customer_domains/middleware.py -> build/lib/customer_domains
+copying src/customer_domains/names.py -> build/lib/customer_domains
+copying src/customer_domains/views.py -> build/lib/customer_domains
+copying src/customer_domains/dns.py -> build/lib/customer_domains
+creating build/lib/customer_domains/management
+copying src/customer_domains/management/__init__.py -> build/lib/customer_domains/management
+creating build/lib/customer_domains/management/commands
+copying src/customer_domains/management/commands/check_customer_domains.py -> build/lib/customer_domains/management/commands
+copying src/customer_domains/management/commands/__init__.py -> build/lib/customer_domains/management/commands
+running egg_info
+writing src/django_customer_domains.egg-info/PKG-INFO
+writing dependency_links to src/django_customer_domains.egg-info/dependency_links.txt
+writing requirements to src/django_customer_domains.egg-info/requires.txt
+writing top-level names to src/django_customer_domains.egg-info/top_level.txt
+reading manifest file 'src/django_customer_domains.egg-info/SOURCES.txt'
+adding license file 'LICENSE'
+writing manifest file 'src/django_customer_domains.egg-info/SOURCES.txt'
+creating build/lib/customer_domains/locale/ar/LC_MESSAGES
+copying src/customer_domains/locale/ar/LC_MESSAGES/django.mo -> build/lib/customer_domains/locale/ar/LC_MESSAGES
+copying src/customer_domains/locale/ar/LC_MESSAGES/django.po -> build/lib/customer_domains/locale/ar/LC_MESSAGES
+installing to build/bdist.linux-x86_64/wheel
+running install
+running install_lib
+creating build/bdist.linux-x86_64/wheel
+creating build/bdist.linux-x86_64/wheel/customer_domains
+creating build/bdist.linux-x86_64/wheel/customer_domains/locale
+creating build/bdist.linux-x86_64/wheel/customer_domains/locale/ar
+creating build/bdist.linux-x86_64/wheel/customer_domains/locale/ar/LC_MESSAGES
+copying build/lib/customer_domains/locale/ar/LC_MESSAGES/django.mo -> build/bdist.linux-x86_64/wheel/./customer_domains/locale/ar/LC_MESSAGES
+copying build/lib/customer_domains/locale/ar/LC_MESSAGES/django.po -> build/bdist.linux-x86_64/wheel/./customer_domains/locale/ar/LC_MESSAGES
+copying build/lib/customer_domains/conf.py -> build/bdist.linux-x86_64/wheel/./customer_domains
+copying build/lib/customer_domains/signals.py -> build/bdist.linux-x86_64/wheel/./customer_domains
+copying build/lib/customer_domains/admin.py -> build/bdist.linux-x86_64/wheel/./customer_domains
+copying build/lib/customer_domains/messages.py -> build/bdist.linux-x86_64/wheel/./customer_domains
+copying build/lib/customer_domains/compare.py -> build/bdist.linux-x86_64/wheel/./customer_domains
+copying build/lib/customer_domains/__init__.py -> build/bdist.linux-x86_64/wheel/./customer_domains
+copying build/lib/customer_domains/checks.py -> build/bdist.linux-x86_64/wheel/./customer_domains
+creating build/bdist.linux-x86_64/wheel/customer_domains/management
+copying build/lib/customer_domains/management/__init__.py -> build/bdist.linux-x86_64/wheel/./customer_domains/management
+creating build/bdist.linux-x86_64/wheel/customer_domains/management/commands
+copying build/lib/customer_domains/management/commands/check_customer_domains.py -> build/bdist.linux-x86_64/wheel/./customer_domains/management/commands
+copying build/lib/customer_domains/management/commands/__init__.py -> build/bdist.linux-x86_64/wheel/./customer_domains/management/commands
+copying build/lib/customer_domains/apps.py -> build/bdist.linux-x86_64/wheel/./customer_domains
+copying build/lib/customer_domains/fields.py -> build/bdist.linux-x86_64/wheel/./customer_domains
+copying build/lib/customer_domains/models.py -> build/bdist.linux-x86_64/wheel/./customer_domains
+copying build/lib/customer_domains/middleware.py -> build/bdist.linux-x86_64/wheel/./customer_domains
+copying build/lib/customer_domains/names.py -> build/bdist.linux-x86_64/wheel/./customer_domains
+copying build/lib/customer_domains/views.py -> build/bdist.linux-x86_64/wheel/./customer_domains
+copying build/lib/customer_domains/dns.py -> build/bdist.linux-x86_64/wheel/./customer_domains
+running install_egg_info
+Copying src/django_customer_domains.egg-info to build/bdist.linux-x86_64/wheel/./django_customer_domains-1.0.2-py3.13.egg-info
+running install_scripts
+creating build/bdist.linux-x86_64/wheel/django_customer_domains-1.0.2.dist-info/WHEEL
+creating '/home/runner/work/cpanel-deploy/cpanel-deploy/dist/.tmp-ikk3y44o/django_customer_domains-1.0.2-py3-none-any.whl' and adding 'build/bdist.linux-x86_64/wheel' to it
+adding 'customer_domains/__init__.py'
+adding 'customer_domains/admin.py'
+adding 'customer_domains/apps.py'
+adding 'customer_domains/checks.py'
+adding 'customer_domains/compare.py'
+adding 'customer_domains/conf.py'
+adding 'customer_domains/dns.py'
+adding 'customer_domains/fields.py'
+adding 'customer_domains/messages.py'
+adding 'customer_domains/middleware.py'
+adding 'customer_domains/models.py'
+adding 'customer_domains/names.py'
+adding 'customer_domains/signals.py'
+adding 'customer_domains/views.py'
+adding 'customer_domains/locale/ar/LC_MESSAGES/django.mo'
+adding 'customer_domains/locale/ar/LC_MESSAGES/django.po'
+adding 'customer_domains/management/__init__.py'
+adding 'customer_domains/management/commands/__init__.py'
+adding 'customer_domains/management/commands/check_customer_domains.py'
+adding 'django_customer_domains-1.0.2.dist-info/licenses/LICENSE'
+adding 'django_customer_domains-1.0.2.dist-info/METADATA'
+adding 'django_customer_domains-1.0.2.dist-info/WHEEL'
+adding 'django_customer_domains-1.0.2.dist-info/top_level.txt'
+adding 'django_customer_domains-1.0.2.dist-info/RECORD'
+removing build/bdist.linux-x86_64/wheel
+Successfully built django_customer_domains-1.0.2.tar.gz and django_customer_domains-1.0.2-py3-none-any.whl
+Checking dist/django_customer_domains-1.0.2-py3-none-any.whl: [32mPASSED[0m
+Checking dist/django_customer_domains-1.0.2.tar.gz: [32mPASSED[0m
+Archive:  dist/django_customer_domains-1.0.2-py3-none-any.whl
+  Length      Date    Time    Name
+---------  ---------- -----   ----
+       64  2026-12-26 06:57   customer_domains/__init__.py
+     2116  2026-12-26 06:57   customer_domains/admin.py
+      282  2026-12-26 06:57   customer_domains/apps.py
+     1854  2026-12-26 06:57   customer_domains/checks.py
+     6610  2026-12-26 06:57   customer_domains/compare.py
+     1288  2026-12-26 06:57   customer_domains/conf.py
+     2927  2026-12-26 06:57   customer_domains/dns.py
+     2124  2026-12-26 06:57   customer_domains/fields.py
+     2031  2026-12-26 06:57   customer_domains/messages.py
+     1259  2026-12-26 06:57   customer_domains/middleware.py
+     7066  2026-12-26 06:57   customer_domains/models.py
+     2253  2026-12-26 06:57   customer_domains/names.py
+      382  2026-12-26 06:57   customer_domains/signals.py
+      509  2026-12-26 06:57   customer_domains/views.py
+     3932  2026-12-26 06:57   customer_domains/locale/ar/LC_MESSAGES/django.mo
+     4005  2026-12-26 06:57   customer_domains/locale/ar/LC_MESSAGES/django.po
+        0  2026-12-26 06:57   customer_domains/management/__init__.py
+        0  2026-12-26 06:57   customer_domains/management/commands/__init__.py
+     1444  2026-12-26 06:57   customer_domains/management/commands/check_customer_domains.py
+     1066  2026-12-26 06:58   django_customer_domains-1.0.2.dist-info/licenses/LICENSE
+     8388  2026-12-26 06:58   django_customer_domains-1.0.2.dist-info/METADATA
+       91  2026-12-26 06:58   django_customer_domains-1.0.2.dist-info/WHEEL
+       17  2026-12-26 06:58   django_customer_domains-1.0.2.dist-info/top_level.txt
+     2156  2026-12-26 06:58   django_customer_domains-1.0.2.dist-info/RECORD
+---------                     -------
+    51864                     24 files

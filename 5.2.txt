@@ -1,0 +1,17 @@
+Creating test database for alias 'default'...
+System check identified some issues:
+
+WARNINGS:
+shop.Shop: (models.W042) Auto-created primary key used when not defining a primary key type, by default 'django.db.models.AutoField'.
+	HINT: Configure the DEFAULT_AUTO_FIELD setting or the AppConfig.default_auto_field attribute to point to a subclass of AutoField, e.g. 'django.db.models.BigAutoField'.
+shop.ShopDomain: (models.W042) Auto-created primary key used when not defining a primary key type, by default 'django.db.models.AutoField'.
+	HINT: Configure the DEFAULT_AUTO_FIELD setting or the AppConfig.default_auto_field attribute to point to a subclass of AutoField, e.g. 'django.db.models.BigAutoField'.
+
+System check identified 2 issues (0 silenced).
+.......................................
+----------------------------------------------------------------------
+Ran 39 tests in 0.210s
+
+OK
+Destroying test database for alias 'default'...
+Found 39 test(s).
