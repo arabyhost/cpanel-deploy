@@ -1,0 +1,32 @@
+name: Eclipse plug-in
+
+on:
+  push:
+    branches: [main]
+    paths: ['eclipse/**', 'ant/src/com/arabyhost/cpanel/**', '.github/workflows/eclipse.yml']
+  pull_request:
+    paths: ['eclipse/**', 'ant/src/com/arabyhost/cpanel/**', '.github/workflows/eclipse.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      matrix:
+        include:
+          - { eclipse: '2022-12', java: 21, environment: JavaSE-17 }
+          - { eclipse: '2026-12', java: 25, environment: JavaSE-25 }
+    steps:
+      - uses: actions/checkout@v4
+      - name: The upload is the one of the Ant task
+        run: diff -r ant/src/com/arabyhost/cpanel eclipse/com.arabyhost.eclipse.cpanel/src/com/arabyhost/cpanel
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.java }}
+      - run: sudo apt-get -qq update && sudo apt-get -qq install -y xvfb openbox imagemagick
+      - run: xvfb-run -a -s "-screen 0 1280x800x24" bash -c 'openbox & mvn -B -ntp verify -Declipse.release=${{ matrix.eclipse }} -Declipse.java=${{ matrix.environment }}'
+        working-directory: eclipse

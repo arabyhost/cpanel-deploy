@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?eclipse version="3.4"?>
+<plugin>
+   <extension point="org.eclipse.ui.commands">
+      <command
+            id="com.arabyhost.eclipse.cpanel.publish"
+            name="%command"
+            description="%description"
+            categoryId="org.eclipse.ui.category.file"
+            defaultHandler="com.arabyhost.eclipse.cpanel.PublishHandler"/>
+   </extension>
+   <extension point="org.eclipse.ui.commandImages">
+      <image commandId="com.arabyhost.eclipse.cpanel.publish" icon="icons/publish.png"/>
+   </extension>
+   <extension point="org.eclipse.ui.menus">
+      <menuContribution allPopups="false" locationURI="popup:org.eclipse.ui.popup.any?after=additions">
+         <command commandId="com.arabyhost.eclipse.cpanel.publish" label="%menu">
+            <visibleWhen checkEnabled="false">
+               <with variable="selection">
+                  <count value="1"/>
+                  <iterate ifEmpty="false">
+                     <adapt type="org.eclipse.core.resources.IContainer"/>
+                  </iterate>
+               </with>
+            </visibleWhen>
+         </command>
+      </menuContribution>
+   </extension>
+</plugin>

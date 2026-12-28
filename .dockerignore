@@ -6,3 +6,4 @@ internal
 *_test.go
 ant
 gradle
+eclipse

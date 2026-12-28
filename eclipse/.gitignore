@@ -1,0 +1,3 @@
+target/
+.polyglot*
+.tycho-consumer-pom.xml

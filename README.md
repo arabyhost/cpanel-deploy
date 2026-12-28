@@ -81,6 +81,10 @@ The folder [ant](ant) holds the same upload as an Apache Ant task, in one jar th
 
 The folder [gradle](gradle) holds a Gradle plugin that does it with a few lines in the build file.
 
+## Eclipse
+
+The folder [eclipse](eclipse) holds a plug-in for the Eclipse IDE: right-click a folder, choose *Publish to cPanel…*, and it goes up. Install it from `https://arabyhost.com/eclipse/`.
+
 ## Buildkite, Tekton and Argo
 
 - [cpanel-deploy-buildkite-plugin](https://github.com/arabyhost/cpanel-deploy-buildkite-plugin): a line in the step that builds the site.

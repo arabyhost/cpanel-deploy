@@ -1,0 +1,17 @@
+Manifest-Version: 1.0
+Bundle-ManifestVersion: 2
+Bundle-Name: cPanel Deploy, tests
+Bundle-Vendor: ArabyHost
+Bundle-SymbolicName: com.arabyhost.eclipse.cpanel.tests
+Bundle-Version: 1.0.0.qualifier
+Bundle-RequiredExecutionEnvironment: JavaSE-17
+Automatic-Module-Name: com.arabyhost.eclipse.cpanel.tests
+Fragment-Host: com.arabyhost.eclipse.cpanel
+Require-Bundle: org.eclipse.ui.navigator.resources,
+ org.eclipse.ui.navigator,
+ org.eclipse.jface.text
+Import-Package: com.sun.net.httpserver,
+ javax.net.ssl,
+ org.junit.jupiter.api;version="[5.9.0,7.0.0)",
+ org.junit.jupiter.params;version="[5.9.0,7.0.0)",
+ org.junit.jupiter.params.provider;version="[5.9.0,7.0.0)"

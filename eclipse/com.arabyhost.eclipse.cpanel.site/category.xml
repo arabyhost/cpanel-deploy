@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<site>
+   <description name="cPanel Deploy for Eclipse" url="https://arabyhost.com/en/guides/publish-website-from-eclipse/">Publishes a folder on a cPanel hosting account.</description>
+   <feature id="com.arabyhost.eclipse.cpanel.feature">
+      <category name="cpanel"/>
+   </feature>
+   <category-def name="cpanel" label="cPanel Deploy">
+      <description>Publishes a folder on a cPanel hosting account, without FTP or SSH.</description>
+   </category-def>
+</site>
