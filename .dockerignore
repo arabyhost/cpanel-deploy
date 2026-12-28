@@ -4,3 +4,4 @@ tests
 internal
 *.md
 *_test.go
+ant

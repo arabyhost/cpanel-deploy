@@ -1,0 +1,20 @@
+plugins {
+    id 'java'
+}
+
+configurations { cpanel }
+
+dependencies {
+    cpanel files('lib/ant-cpanel.jar')
+}
+
+tasks.register('publishDocs') {
+    def docs = tasks.named('javadoc')
+    dependsOn docs
+    doLast {
+        ant.taskdef(name: 'cpanel', classname: 'com.arabyhost.ant.DeployTask', classpath: configurations.cpanel.asPath)
+        ant.cpanel(host: 'server.example.com', username: 'demo', target: 'public_html/docs') {
+            fileset(dir: docs.get().destinationDir)
+        }
+    }
+}

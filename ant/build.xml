@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="ant-cpanel" default="jar">
+  <property name="version" value="1.0.0"/>
+
+  <target name="jar" description="Builds build/ant-cpanel.jar">
+    <mkdir dir="build/classes"/>
+    <javac srcdir="src" destdir="build/classes" source="1.8" target="1.8" encoding="UTF-8" includeantruntime="true" debug="true">
+      <compilerarg value="-Xlint:all,-options"/>
+    </javac>
+    <copy todir="build/classes">
+      <fileset dir="src" includes="**/antlib.xml"/>
+    </copy>
+    <jar destfile="build/ant-cpanel.jar" basedir="build/classes">
+      <zipfileset dir="." includes="LICENSE" prefix="META-INF"/>
+      <manifest>
+        <attribute name="Implementation-Title" value="ant-cpanel"/>
+        <attribute name="Implementation-Version" value="${version}"/>
+        <attribute name="Automatic-Module-Name" value="com.arabyhost.ant"/>
+      </manifest>
+    </jar>
+  </target>
+
+  <target name="clean">
+    <delete dir="build"/>
+  </target>
+</project>

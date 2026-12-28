@@ -1,0 +1,21 @@
+name: Install Ant
+description: Puts one version of Apache Ant first in the path, after a look at its checksum
+inputs:
+  version:
+    description: The version of Ant
+    required: true
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      working-directory: ${{ runner.temp }}
+      env:
+        VERSION: ${{ inputs.version }}
+      run: |
+        name=apache-ant-$VERSION-bin.tar.gz
+        curl -sSfLO "https://archive.apache.org/dist/ant/binaries/$name"
+        curl -sSfL "https://archive.apache.org/dist/ant/binaries/$name.sha512" -o ant.sha512
+        test "$(cut -d' ' -f1 ant.sha512)" = "$(sha512sum "$name" | cut -d' ' -f1)"
+        tar xzf "$name"
+        echo "$RUNNER_TEMP/apache-ant-$VERSION/bin" >> "$GITHUB_PATH"
+        echo "ANT_HOME=" >> "$GITHUB_ENV"

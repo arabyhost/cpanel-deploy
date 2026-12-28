@@ -75,6 +75,10 @@ On your own computer, the same image does it too:
 docker run --rm -v "$PWD:/work" -w /work -e CPANEL_HOST -e CPANEL_USERNAME -e CPANEL_TOKEN -e CPANEL_SOURCE=dist ghcr.io/arabyhost/cpanel-deploy:1
 ```
 
+## Ant, Maven and Gradle
+
+The folder [ant](ant) holds the same upload as an Apache Ant task, in one jar that Maven and Gradle can run too. It is meant for documentation: Javadoc, Maven sites and anything else a Java build writes.
+
 ## Buildkite, Tekton and Argo
 
 - [cpanel-deploy-buildkite-plugin](https://github.com/arabyhost/cpanel-deploy-buildkite-plugin): a line in the step that builds the site.

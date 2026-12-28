@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>com.example</groupId>
+  <artifactId>library</artifactId>
+  <version>1.0</version>
+  <name>Our library</name>
+
+  <properties>
+    <maven.compiler.release>17</maven.compiler.release>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+  </properties>
+
+  <build>
+    <plugins>
+      <plugin>
+        <artifactId>maven-antrun-plugin</artifactId>
+        <version>3.1.0</version>
+        <executions>
+          <execution>
+            <id>publish-site</id>
+            <phase>post-site</phase>
+            <goals><goal>run</goal></goals>
+            <configuration>
+              <target>
+                <taskdef name="cpanel" classname="com.arabyhost.ant.DeployTask"
+                         classpath="${project.basedir}/lib/ant-cpanel.jar"/>
+                <cpanel host="server.example.com" username="demo" target="public_html/docs">
+                  <fileset dir="${project.build.directory}/site"/>
+                </cpanel>
+              </target>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
+
+  <reporting>
+    <plugins>
+      <plugin>
+        <artifactId>maven-project-info-reports-plugin</artifactId>
+      </plugin>
+      <plugin>
+        <artifactId>maven-javadoc-plugin</artifactId>
+        <reportSets>
+          <reportSet><reports><report>javadoc</report></reports></reportSet>
+        </reportSets>
+      </plugin>
+    </plugins>
+  </reporting>
+</project>

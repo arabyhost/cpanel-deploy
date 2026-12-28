@@ -1,0 +1,77 @@
+name: Ant task
+
+on:
+  push:
+    branches: [main]
+    tags: ['ant-v*.*.*']
+    paths: ['ant/**', '.github/workflows/ant.yml']
+  pull_request:
+    paths: ['ant/**', '.github/workflows/ant.yml']
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: ant
+
+jobs:
+  jar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 8
+      - uses: ./.github/actions/ant
+        with:
+          version: 1.9.16
+      - run: ant jar
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jar
+          path: ant/build/ant-cpanel.jar
+          if-no-files-found: error
+
+  builds:
+    needs: jar
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        ant: [1.9.16, 1.10.18]
+        java: [8, 25]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.java }}
+      - uses: ./.github/actions/ant
+        with:
+          version: ${{ matrix.ant }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: jar
+          path: ant/build
+      - run: python3 tests/test_ant.py
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/ant-v')
+    needs: builds
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: jar
+          path: ant/build
+      - run: |
+          cd build && sha256sum ant-cpanel.jar > ant-cpanel.jar.sha256
+          gh release create "$GITHUB_REF_NAME" ant-cpanel.jar ant-cpanel.jar.sha256 --latest=false --title "Ant task ${GITHUB_REF_NAME#ant-v}" \
+            --notes "The jar for Ant, Maven and Gradle. See [ant/](https://github.com/$GITHUB_REPOSITORY/tree/$GITHUB_REF_NAME/ant)."
+        env:
+          GH_TOKEN: ${{ github.token }}

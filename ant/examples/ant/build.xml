@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="docs" default="publish" xmlns:cp="antlib:com.arabyhost.ant">
+
+  <target name="docs">
+    <javadoc destdir="build/docs" encoding="UTF-8" charset="UTF-8" windowtitle="Our library">
+      <fileset dir="src/main/java" includes="**/*.java"/>
+    </javadoc>
+  </target>
+
+  <target name="publish" depends="docs">
+    <cp:deploy host="server.example.com" username="demo" target="public_html/docs">
+      <fileset dir="build/docs"/>
+    </cp:deploy>
+  </target>
+
+</project>
