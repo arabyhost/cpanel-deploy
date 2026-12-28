@@ -1,0 +1,16 @@
+::group::validate plugin-catalog/website-checks.yaml
+repo=https://github.com/arabyhost/website-checks-mcp sha=be6f1360c8b6daa2aac90c5110ed8765a135198c subdir=
+Cloning into '/tmp/tmp.cn31jaeo/tmp.p95n5ex7'...
+HEAD is now at be6f136 README: say in fewer words what a call carries
+
+✓ portable manifest — plugin.json parses (Agent Plugins v1)
+✓ manifest fields — name present
+✓ config schema — not declared
+✓ security scan — safe
+◆ Isolation — portable plugin (no Python): runs anywhere
+
+Validation passed.
+✅ PASS: plugin-catalog/website-checks.yaml
+::endgroup::
+✅ PASS: all changed catalog entries validated at their pinned shas
+exit 0
