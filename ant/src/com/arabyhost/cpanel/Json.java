@@ -1,11 +1,11 @@
-package com.arabyhost.ant;
+package com.arabyhost.cpanel;
 
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-/** Reads JSON into maps, lists, strings, numbers and booleans. Ant brings no JSON reader, and this jar brings no other jar. */
+/** Reads JSON into maps, lists, strings, numbers and booleans. Neither Java nor Ant brings a JSON reader, and this code brings no other library. */
 final class Json {
 
     private final String text;

@@ -1,6 +1,5 @@
-package com.arabyhost.ant;
+package com.arabyhost.cpanel;
 
-import com.arabyhost.ant.DeployTask.NotDone;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileInputStream;
@@ -12,32 +11,130 @@ import java.net.URL;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.UUID;
+import java.util.function.Consumer;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 /** One hosting account, reached with its API token. */
-final class Account {
+public final class Account {
+
+    /** Where the archive waits: a folder of ours in the account's home, outside the website. */
+    private static final String PARKING = ".cpanel-deploy";
+
+    /** What tar prints when a file did not reach its place, although cPanel calls the job done. */
+    private static final Pattern BROKEN = Pattern.compile(
+            "[^\\n]*(cannot |not in gzip format|unexpected end|quota exceeded|no space left|permission denied)[^\\n]*",
+            Pattern.CASE_INSENSITIVE);
 
     private final String host;
     private final String username;
     private final String token;
+    private final String agent;
 
-    Account(String host, String username, String token) throws NotDone {
-        String name = host.replaceFirst("(?i)^https://", "").replaceFirst("/$", "");
+    /**
+     * An account.
+     *
+     * @param host the server's own name, or name:port
+     * @param username the cPanel username
+     * @param token an API token of the account
+     * @param agent the name of the calling program, for the server's log
+     */
+    public Account(String host, String username, String token, String agent) throws NotDone {
+        String name = (host == null ? "" : host.trim()).replaceFirst("(?i)^https://", "").replaceFirst("/$", "");
         if (!name.matches("[A-Za-z0-9.-]+(:[0-9]{1,5})?")) {
             throw new NotDone("The host \"" + host + "\" is not a server name such as server.example.com.");
         }
         this.host = name.contains(":") ? name : name + ":2083";
-        this.username = username;
-        this.token = token;
+        this.username = username == null ? "" : username.trim();
+        this.token = token == null ? "" : token.trim();
+        this.agent = agent;
+        if (username == null || username.trim().isEmpty()) {
+            throw new NotDone("There is no username of the cPanel account.");
+        }
+        if (!this.token.matches("[A-Za-z0-9]{8,}")) {
+            throw new NotDone("The API token is not one. cPanel makes them under Security > Manage API Tokens, from letters and digits.");
+        }
     }
 
-    String name() {
+    /**
+     * Uploads a tar.gz once, unpacks it over the target and removes it. Files that the target has and the archive lacks stay.
+     *
+     * @param archive a tar.gz whose names count from the target
+     * @param target a folder in the account's home; it is made when it is missing
+     * @param warn takes a sentence when the archive could not be removed
+     */
+    public void deploy(File archive, String target, Consumer<String> warn) throws NotDone {
+        String folder = folder(target);
+        String name = "cpanel-deploy-" + UUID.randomUUID().toString().replace("-", "") + ".tar.gz";
+        String parked = PARKING + "/" + name;
+        folders(PARKING, "0700");
+        try {
+            upload(PARKING, name, archive);
+        } catch (NotDone e) {
+            throw new NotDone("The upload failed: " + e.getMessage());
+        }
+        try {
+            folders(folder, "0755");
+            String told;
+            try {
+                told = file("fileop", "op", "extract", "sourcefiles", parked, "destfiles", "/" + folder, "doubledecode", "0");
+            } catch (NotDone e) {
+                throw new NotDone("The files could not be unpacked in " + folder + ": " + e.getMessage());
+            }
+            Matcher broken = BROKEN.matcher(told);
+            if (broken.find()) {
+                throw new NotDone("The files could not be unpacked in " + folder + ": " + broken.group().trim());
+            }
+        } finally {
+            try {
+                file("fileop", "op", "unlink", "sourcefiles", parked, "doubledecode", "0");
+            } catch (NotDone e) {
+                warn.accept("The archive " + parked + " could not be removed, remove it by hand: " + e.getMessage());
+            }
+        }
+    }
+
+    /** The target as cPanel wants it, or a sentence that says why it cannot be one. */
+    public static String folder(String target) throws NotDone {
+        String folder = target == null ? "" : target.trim().replaceAll("^/+|/+$", "");
+        if (!folder.matches("[^/\\\\:*?\"<>|]+(/[^/\\\\:*?\"<>|]+)*") || ("/" + folder + "/").contains("/../")) {
+            throw new NotDone("The target must be a folder inside the account's home, such as public_html.");
+        }
+        return folder;
+    }
+
+    /** The server's name with its port. */
+    public String name() {
         return host;
     }
 
+    /** A size for the log. */
+    public static String human(long bytes) {
+        return bytes < 1024 * 1024
+                ? String.format(Locale.ROOT, "%.1f KB", bytes / 1024.0)
+                : String.format(Locale.ROOT, "%.1f MB", bytes / 1024.0 / 1024.0);
+    }
+
+    /** Makes a folder and its parents. One that is there already is fine. */
+    private void folders(String path, String mode) throws NotDone {
+        String parent = "";
+        for (String name : path.split("/")) {
+            try {
+                file("mkdir", "path", parent, "name", name, "permissions", mode);
+            } catch (NotDone e) {
+                if (!e.getMessage().toLowerCase(Locale.ROOT).contains("exist")) {
+                    throw new NotDone("The folder " + path + " could not be made: " + e.getMessage());
+                }
+            }
+            parent = parent.isEmpty() ? name : parent + "/" + name;
+        }
+    }
+
     /** Sends one file into a folder of the account's home, through UAPI's Fileman::upload_files. */
-    void upload(String folder, String name, File file) throws NotDone {
+    private void upload(String folder, String name, File file) throws NotDone {
         String cut = "ant" + UUID.randomUUID().toString().replace("-", "");
         byte[] head = ("--" + cut + "\r\nContent-Disposition: form-data; name=\"dir\"\r\n\r\n" + folder
                 + "\r\n--" + cut + "\r\nContent-Disposition: form-data; name=\"file-1\"; filename=\"" + name
@@ -73,7 +170,7 @@ final class Account {
      * Runs one of the File Manager's own operations. UAPI has none of them, so this is cPanel API 2.
      * What the server's own tools printed comes back as text.
      */
-    String file(String function, String... values) throws NotDone {
+    private String file(String function, String... values) throws NotDone {
         StringBuilder form = new StringBuilder();
         add(form, "cpanel_jsonapi_user", username);
         add(form, "cpanel_jsonapi_apiversion", "2");
@@ -132,7 +229,7 @@ final class Account {
             http.setRequestProperty("Authorization", "cpanel " + username + ":" + token);
             http.setRequestProperty("Content-Type", type);
             http.setRequestProperty("Accept", "application/json");
-            http.setRequestProperty("User-Agent", "ant-cpanel");
+            http.setRequestProperty("User-Agent", agent);
             try (OutputStream out = http.getOutputStream()) {
                 body.write(out);
             }

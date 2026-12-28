@@ -1,2 +1,4 @@
 ant/build/
 __pycache__/
+gradle/build/
+.gradle/

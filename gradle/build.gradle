@@ -1,0 +1,73 @@
+plugins {
+    id 'com.gradle.plugin-publish' version '2.2.1'
+}
+
+group = 'com.arabyhost'
+version = '1.0.0'
+
+repositories { mavenCentral() }
+
+java {
+    withSourcesJar()
+    withJavadocJar()
+}
+
+sourceSets {
+    // the upload itself is the one of the Ant task
+    main.java {
+        srcDir '../ant/src'
+        exclude 'com/arabyhost/ant/**'
+    }
+    functionalTest
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.compilerArgs << '-Xlint:all,-options,-serial,-processing'
+}
+tasks.named('compileJava') { options.release = 8 }
+tasks.withType(Javadoc).configureEach { options.addBooleanOption('Xdoclint:all,-missing', true) }
+
+gradlePlugin {
+    website = 'https://arabyhost.com/en/guides/publish-javadoc-maven-ant-gradle/'
+    vcsUrl = 'https://github.com/arabyhost/cpanel-deploy'
+    testSourceSets sourceSets.functionalTest
+    plugins {
+        cpanelDeploy {
+            id = 'com.arabyhost.cpanel-deploy'
+            implementationClass = 'com.arabyhost.gradle.CpanelDeployPlugin'
+            displayName = 'cPanel Deploy'
+            description = 'Publishes Javadoc, static sites or any other files on a cPanel hosting account, through cPanel\'s API and an API token. No SSH, no FTP, and it works with any hosting company.'
+            tags = ['cpanel', 'deploy', 'publish', 'javadoc', 'static-site', 'hosting', 'upload']
+            compatibility(it) {
+                features {
+                    configurationCache = true
+                }
+            }
+        }
+    }
+}
+
+dependencies {
+    functionalTestImplementation platform('org.junit:junit-bom:5.14.1')
+    functionalTestImplementation 'org.junit.jupiter:junit-jupiter'
+    functionalTestRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+def functionalTest = tasks.register('functionalTest', Test) {
+    testClassesDirs = sourceSets.functionalTest.output.classesDirs
+    classpath = sourceSets.functionalTest.runtimeClasspath
+    useJUnitPlatform()
+    systemProperty 'gradleVersions', providers.gradleProperty('gradleVersions').getOrElse(gradle.gradleVersion)
+    testLogging { events 'passed', 'failed', 'skipped'; exceptionFormat = 'full' }
+}
+tasks.named('check') { dependsOn functionalTest }
+
+publishing {
+    publications.withType(MavenPublication).configureEach {
+        pom {
+            licenses { license { name = 'MIT License'; url = 'https://opensource.org/license/mit' } }
+            organization { name = 'ArabyHost'; url = 'https://arabyhost.com/en/' }
+        }
+    }
+}

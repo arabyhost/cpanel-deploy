@@ -1,5 +1,7 @@
 package com.arabyhost.ant;
 
+import com.arabyhost.cpanel.Account;
+import com.arabyhost.cpanel.NotDone;
 import java.io.BufferedInputStream;
 import java.io.BufferedOutputStream;
 import java.io.ByteArrayOutputStream;
@@ -7,19 +9,14 @@ import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
-import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.TreeMap;
 import java.util.TreeSet;
-import java.util.UUID;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 import java.util.zip.GZIPOutputStream;
 import org.apache.tools.ant.BuildException;
 import org.apache.tools.ant.Project;
@@ -37,15 +34,7 @@ import org.apache.tools.tar.TarOutputStream;
  */
 public class DeployTask extends Task {
 
-    /** Where the archive waits: a folder of ours in the account's home, outside the website. */
-    static final String PARKING = ".cpanel-deploy";
-
     private static final String TOKEN_VARIABLE = "CPANEL_TOKEN";
-
-    /** What tar prints when a file did not reach its place, although cPanel calls the job done. */
-    private static final Pattern BROKEN = Pattern.compile(
-            "[^\\n]*(cannot |not in gzip format|unexpected end|quota exceeded|no space left|permission denied)[^\\n]*",
-            Pattern.CASE_INSENSITIVE);
 
     private final List<ResourceCollection> collections = new ArrayList<>();
     private String host = "";
@@ -71,7 +60,7 @@ public class DeployTask extends Task {
 
     /** The folder that receives the files, inside the account's home. The default is public_html. */
     public void setTarget(String target) {
-        this.target = target.trim().replaceAll("^/+|/+$", "");
+        this.target = target;
     }
 
     /** Whether the build stops when the files do not arrive. The default is true. */
@@ -89,26 +78,28 @@ public class DeployTask extends Task {
         if (host.isEmpty() || username.isEmpty()) {
             throw new BuildException("Give <deploy> the host and the username of the cPanel account.", getLocation());
         }
-        if (target.isEmpty() || !target.matches("[^/\\\\:*?\"<>|]+(/[^/\\\\:*?\"<>|]+)*") || ("/" + target + "/").contains("/../")) {
-            throw new BuildException("The target must be a folder inside the account's home, such as public_html.", getLocation());
+        try {
+            target = Account.folder(target);
+        } catch (NotDone e) {
+            throw new BuildException(e.getMessage(), getLocation());
         }
         try {
             deploy();
         } catch (NotDone e) {
             if (failOnError) {
-                throw new BuildException("Nothing more was deployed. " + e.getMessage(), getLocation());
+                throw new BuildException("The deploy failed. " + e.getMessage(), getLocation());
             }
-            log("Nothing more was deployed. " + e.getMessage(), Project.MSG_WARN);
+            log("The deploy failed. " + e.getMessage(), Project.MSG_WARN);
         }
     }
 
     private void deploy() throws NotDone {
-        Account account = new Account(host, username, readToken(tokenFile));
+        Account account = new Account(host, username, readToken(tokenFile), "ant-cpanel");
         File archive = null;
         try {
             archive = File.createTempFile("cpanel-deploy-", ".tar.gz");
             pack(archive);
-            send(account, archive);
+            account.deploy(archive, target, why -> log(why, Project.MSG_WARN));
         } catch (IOException e) {
             throw new NotDone("The archive could not be written: " + e.getMessage());
         } finally {
@@ -220,52 +211,7 @@ public class DeployTask extends Task {
                 bytes += size;
             }
         }
-        log("Packed " + found.size() + (found.size() == 1 ? " file, " : " files, ") + human(bytes) + ", " + human(archive.length()) + " to upload");
-    }
-
-    private void send(Account account, File archive) throws NotDone {
-        String name = "cpanel-deploy-" + UUID.randomUUID().toString().replace("-", "") + ".tar.gz";
-        String parked = PARKING + "/" + name;
-        folders(account, PARKING, "0700");
-        try {
-            account.upload(PARKING, name, archive);
-        } catch (NotDone e) {
-            throw new NotDone("The upload failed: " + e.getMessage());
-        }
-        try {
-            folders(account, target, "0755");
-            String told;
-            try {
-                told = account.file("fileop", "op", "extract", "sourcefiles", parked, "destfiles", "/" + target, "doubledecode", "0");
-            } catch (NotDone e) {
-                throw new NotDone("The files could not be unpacked in " + target + ": " + e.getMessage());
-            }
-            Matcher broken = BROKEN.matcher(told);
-            if (broken.find()) {
-                throw new NotDone("The files could not be unpacked in " + target + ": " + broken.group().trim());
-            }
-        } finally {
-            try {
-                account.file("fileop", "op", "unlink", "sourcefiles", parked, "doubledecode", "0");
-            } catch (NotDone e) {
-                log("The archive " + parked + " could not be removed, remove it by hand: " + e.getMessage(), Project.MSG_WARN);
-            }
-        }
-    }
-
-    /** Makes a folder and its parents. One that is there already is fine. */
-    private static void folders(Account account, String path, String mode) throws NotDone {
-        String parent = "";
-        for (String name : path.split("/")) {
-            try {
-                account.file("mkdir", "path", parent, "name", name, "permissions", mode);
-            } catch (NotDone e) {
-                if (!e.getMessage().toLowerCase(Locale.ROOT).contains("exist")) {
-                    throw new NotDone("The folder " + path + " could not be made: " + e.getMessage());
-                }
-            }
-            parent = parent.isEmpty() ? name : parent + "/" + name;
-        }
+        log("Packed " + found.size() + (found.size() == 1 ? " file, " : " files, ") + Account.human(bytes) + ", " + Account.human(archive.length()) + " to upload");
     }
 
     private static String readToken(File file) throws NotDone {
@@ -286,20 +232,5 @@ public class DeployTask extends Task {
                     : "The token file " + file + " must hold one cPanel API token and nothing else.");
         }
         return token;
-    }
-
-    private static String human(long bytes) {
-        return bytes < 1024 * 1024
-                ? String.format(Locale.ROOT, "%.1f KB", bytes / 1024.0)
-                : String.format(Locale.ROOT, "%.1f MB", bytes / 1024.0 / 1024.0);
-    }
-
-    /** Why the files did not arrive, in words for the build's log. */
-    static final class NotDone extends Exception {
-        private static final long serialVersionUID = 1L;
-
-        NotDone(String why) {
-            super(why);
-        }
     }
 }
