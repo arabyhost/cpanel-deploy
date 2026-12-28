@@ -38,7 +38,9 @@ jobs:
           timeout 60 $H skills list >> rep/use.txt 2>&1
           timeout 60 $H mcp list >> rep/use.txt 2>&1
           echo "== try the server" >> rep/use.txt
-          timeout 90 $H mcp test website-checks < /dev/null >> rep/use.txt 2>&1; echo "exit $?" >> rep/use.txt
+          $H mcp add --help >> rep/use.txt 2>&1
+          yes | timeout 90 $H mcp add wchecks --url https://panel.arabyhost.com/mcp/website-checks >> rep/use.txt 2>&1; echo "exit $?" >> rep/use.txt
+          timeout 90 $H mcp test wchecks < /dev/null >> rep/use.txt 2>&1; echo "exit $?" >> rep/use.txt
           find $HOME/.hermes -maxdepth 4 | head -60 >> rep/use.txt
       - if: always()
         run: |
