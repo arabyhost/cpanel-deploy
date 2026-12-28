@@ -10,6 +10,7 @@ import subprocess
 import tarfile
 import tempfile
 import threading
+import time
 import unittest
 import urllib.parse
 
@@ -265,9 +266,14 @@ class Builds(unittest.TestCase):
                 self.assertIn("server.example.com", text)
                 (home / name).write_text(text.replace("server.example.com", self.host), encoding="utf-8")
         trust = "-Djavax.net.ssl.trustStore=%s -Djavax.net.ssl.trustStorePassword=changeit -Dfile.encoding=UTF-8" % self.trust_all()
-        done = subprocess.run(command, cwd=home, env=dict(os.environ, LC_ALL="C.UTF-8", JAVA_TOOL_OPTIONS=trust, CPANEL_TOKEN=TOKEN),
-                              stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=400)
-        text = done.stdout.decode("utf-8", "replace")
+        for wait in (15, 45, 0):
+            done = subprocess.run(command, cwd=home, env=dict(os.environ, LC_ALL="C.UTF-8", JAVA_TOOL_OPTIONS=trust, CPANEL_TOKEN=TOKEN),
+                                  stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=400)
+            text = done.stdout.decode("utf-8", "replace")
+            # Maven's plugins come from its repository, which is busy at times. That is not what is tested here.
+            if done.returncode == 0 or not wait or not ("Could not transfer" in text or "could not be resolved" in text):
+                break
+            time.sleep(wait)
         print("\n[%s] %s" % (folder, " | ".join(l.strip() for l in text.splitlines() if "acked " in l or "eployed to" in l)))
         self.assertEqual(0, done.returncode, text[-6000:])
         self.assertNotIn(TOKEN, text)
