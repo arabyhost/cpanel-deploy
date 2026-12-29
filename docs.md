@@ -59,3 +59,7 @@ with Git Version Control and SSH.
 
 Made by [ArabyHost](https://arabyhost.com/en/), web hosting and domains for Egypt and the Arab world. It works with any
 hosting company's cPanel, and is not a product of cPanel, L.L.C.
+
+## بالعربية
+
+أداة ترفع موقعك الجاهز من GitHub Actions أو GitLab CI أو Woodpecker إلى أي استضافة cPanel بمفتاح API، بلا SSH ولا FTP. تضغط الملفات وترفعها في طلب واحد ثم تفكّها داخل `public_html`. من [عربي هوست](https://arabyhost.com/web-hosting/)، ومفاتيح API مفتوحة في باقات استضافة المواقع عنده.

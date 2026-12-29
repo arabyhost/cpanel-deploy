@@ -140,3 +140,7 @@ The upload uses cPanel's UAPI (`Fileman::upload_files`). cPanel offers unpacking
 `go test ./...` runs each case against a small stand-in for cPanel's API. Every push also builds the image and runs it as a step of a real Woodpecker pipeline. Version 1.0.0 was tried on a live cPanel 134 account too, and so were the cPanel functions that `clean` uses.
 
 Made by [ArabyHost](https://arabyhost.com/en/), web hosting and domains for Egypt and the Arab world. This is not a product of cPanel, L.L.C.
+
+## بالعربية
+
+أداة ترفع موقعك الجاهز من GitHub Actions أو GitLab CI أو Woodpecker إلى أي استضافة cPanel بمفتاح API، بلا SSH ولا FTP. تضغط الملفات وترفعها في طلب واحد ثم تفكّها داخل `public_html`. من [عربي هوست](https://arabyhost.com/web-hosting/)، ومفاتيح API مفتوحة في باقات استضافة المواقع عنده.
